@@ -96,7 +96,7 @@ export function StudentIdCardPage() {
         >
           {/* Card Top Jet-Black Banner */}
           <div className="flex items-center justify-between bg-gradient-to-r from-[#050505] via-[#111113] to-[#1f1f23] px-6 py-5 text-white">
-            <BrandMark variant="white" size="md" />
+            <BrandMark variant="white" size="lg" />
             <div className="text-right">
               <h2 className="text-lg font-extrabold tracking-tight">Student ID Card</h2>
               <p className="text-xs text-zinc-400">Bano Qabil</p>

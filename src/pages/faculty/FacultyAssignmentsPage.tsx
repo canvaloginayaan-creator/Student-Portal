@@ -217,7 +217,7 @@ export function FacultyAssignmentsPage() {
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
-          <div className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-md">
+          <div className="flex h-11 w-11 items-center justify-center rounded-full badge-obsidian ">
             <FileCheck2 className="h-5 w-5" />
           </div>
           <div>
@@ -233,7 +233,7 @@ export function FacultyAssignmentsPage() {
         <button
           type="button"
           onClick={() => setShowCreate(true)}
-          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-4 py-2.5 text-xs font-bold text-white shadow-lg shadow-indigo-500/25 hover:brightness-110"
+          className="inline-flex items-center gap-2 rounded-xl btn-platinum px-4 py-2.5 text-xs font-bold "
         >
           <Plus className="h-4 w-4" /> Upload New Assignment
         </button>
@@ -259,12 +259,12 @@ export function FacultyAssignmentsPage() {
                   onClick={() => setSelectedAssignmentId(a.id)}
                   className={`w-full rounded-2xl border p-4 text-left transition ${
                     isSelected
-                      ? 'border-indigo-500 bg-portal-accentSoft ring-1 ring-indigo-500/40'
+                      ? 'border-zinc-900 dark:border-white bg-portal-accentSoft ring-1 ring-zinc-900/15 dark:ring-white/20'
                       : 'border-portal-border bg-portal-card hover:bg-portal-cardHover'
                   }`}
                 >
                   <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider">
-                    <span className="text-indigo-400">
+                    <span className="text-portal-text">
                       {a.code_label} · {a.category}
                     </span>
                     <span className="text-portal-faint">{a.total_marks} marks</span>
@@ -292,13 +292,13 @@ export function FacultyAssignmentsPage() {
           </div>
 
           {/* Right Column: Selected Assignment & Student Submissions Grading */}
-          <div className="lg:col-span-8 space-y-5">
+          <div className="lg:col-span-8">
             {activeAssignment && (
-              <>
+              <div key={activeAssignment.id} className="animate-step-enter space-y-5">
                 <div className="rounded-2xl border border-portal-border bg-portal-card p-6 shadow-portal space-y-3">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
-                      <span className="rounded-md bg-portal-accentSoft px-2.5 py-0.5 text-[10px] font-bold uppercase text-indigo-400">
+                      <span className="rounded-md bg-portal-accentSoft px-2.5 py-0.5 text-[10px] font-bold uppercase text-portal-text">
                         {activeAssignment.category} · {activeAssignment.total_marks} Marks
                       </span>
                       <h2 className="mt-1.5 font-display text-xl font-bold text-portal-text">
@@ -356,7 +356,7 @@ export function FacultyAssignmentsPage() {
                             <div>
                               <p className="text-sm font-bold text-portal-text">
                                 {sub.student?.full_name || 'Student'}{' '}
-                                <span className="ml-1 font-mono text-xs text-indigo-400">
+                                <span className="ml-1 font-mono text-xs text-portal-text">
                                   #{sub.student?.student_id || '—'}
                                 </span>
                               </p>
@@ -392,7 +392,7 @@ export function FacultyAssignmentsPage() {
                                 href={sub.live_url}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="inline-flex items-center gap-1.5 rounded-xl border border-portal-border bg-portal-bg px-3 py-1.5 font-semibold text-indigo-400 hover:border-indigo-500/40"
+                                className="inline-flex items-center gap-1.5 rounded-xl border border-portal-border bg-portal-bg px-3 py-1.5 font-semibold text-portal-text hover:border-portal-borderStrong"
                               >
                                 <ExternalLink className="h-3.5 w-3.5" /> Live Deployment
                               </a>
@@ -402,7 +402,7 @@ export function FacultyAssignmentsPage() {
                                 href={sub.repo_url}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="inline-flex items-center gap-1.5 rounded-xl border border-portal-border bg-portal-bg px-3 py-1.5 font-semibold text-cyan-400 hover:border-cyan-500/40"
+                                className="inline-flex items-center gap-1.5 rounded-xl border border-portal-border bg-portal-bg px-3 py-1.5 font-semibold text-portal-text hover:border-portal-borderStrong"
                               >
                                 <ExternalLink className="h-3.5 w-3.5" /> GitHub Repo
                               </a>
@@ -472,7 +472,7 @@ export function FacultyAssignmentsPage() {
                                 type="button"
                                 disabled={draft.saving}
                                 onClick={() => handleSaveGrade(sub, activeAssignment)}
-                                className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-indigo-600 to-emerald-600 py-2 text-xs font-bold text-white shadow-md hover:brightness-110 disabled:opacity-60"
+                                className="flex w-full items-center justify-center gap-1.5 rounded-xl btn-platinum py-2 text-xs font-bold  disabled:opacity-60"
                               >
                                 <Award className="h-3.5 w-3.5" />
                                 {draft.saving ? 'Saving...' : isGraded ? 'Update Grade' : 'Save Grade'}
@@ -484,7 +484,7 @@ export function FacultyAssignmentsPage() {
                     })
                   )}
                 </div>
-              </>
+              </div>
             )}
           </div>
         </div>
@@ -639,7 +639,7 @@ export function FacultyAssignmentsPage() {
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-dashed border-portal-borderStrong bg-portal-bg/60 px-4 py-3">
-                <label className="inline-flex cursor-pointer items-center gap-2 font-semibold text-indigo-400">
+                <label className="inline-flex cursor-pointer items-center gap-2 font-semibold text-portal-text">
                   <UploadCloud className="h-4 w-4" />
                   <span>
                     {uploadingResource
@@ -676,7 +676,7 @@ export function FacultyAssignmentsPage() {
                 <button
                   type="submit"
                   disabled={creating || uploadingResource}
-                  className="rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-6 py-2 font-bold text-white hover:brightness-110"
+                  className="rounded-xl btn-platinum px-6 py-2 font-bold "
                 >
                   {creating ? 'Publishing...' : 'Publish Assignment'}
                 </button>

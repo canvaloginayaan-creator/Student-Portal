@@ -23,7 +23,7 @@ export function StudentBalancePage() {
     <div className="space-y-6">
       {/* Header (matches Screenshot 6) */}
       <div className="flex items-center gap-3.5">
-        <div className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-md">
+        <div className="flex h-11 w-11 items-center justify-center rounded-full badge-obsidian ">
           <Wallet className="h-5 w-5" />
         </div>
         <div>
@@ -35,7 +35,7 @@ export function StudentBalancePage() {
       {/* Main Balance Hero Card */}
       <div className="rounded-2xl border border-portal-border bg-portal-card p-6 sm:p-7 shadow-portal space-y-5">
         <div className="flex items-center gap-4">
-          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-portal-accentSoft text-indigo-400">
+          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-portal-accentSoft text-portal-text">
             <Wallet className="h-5 w-5" />
           </div>
           <div>
@@ -67,7 +67,7 @@ export function StudentBalancePage() {
         </div>
 
         <div className="rounded-2xl border border-portal-border bg-portal-card p-6 space-y-4 shadow-portal">
-          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-portal-accentSoft text-indigo-400">
+          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-portal-accentSoft text-portal-text">
             <ArrowUp className="h-4 w-4" />
           </div>
           <div>
@@ -84,7 +84,7 @@ export function StudentBalancePage() {
         to="/refund"
         className="flex w-full items-center justify-center gap-2 rounded-2xl border border-portal-border bg-portal-card py-3.5 text-xs font-bold text-portal-text transition hover:border-portal-borderStrong hover:bg-portal-cardHover"
       >
-        <RotateCcw className="h-4 w-4 text-indigo-400" />
+        <RotateCcw className="h-4 w-4 text-portal-text" />
         Request a Refund
       </Link>
 

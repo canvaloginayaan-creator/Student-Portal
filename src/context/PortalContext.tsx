@@ -34,7 +34,7 @@ const PortalContext = createContext<PortalContextValue | undefined>(undefined);
 
 const STUDENT_STORAGE_KEY = 'bq_portal_student_session';
 const FACULTY_STORAGE_KEY = 'bq_portal_faculty_session';
-const THEME_STORAGE_KEY = 'bq_portal_theme';
+const THEME_STORAGE_KEY = 'bq_portal_black_theme_v2';
 
 export function PortalProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
@@ -75,7 +75,16 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
   }, [theme]);
 
   const toggleTheme = useCallback(() => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+    const doc = document as Document & {
+      startViewTransition?: (cb: () => void) => void;
+    };
+    if (typeof doc.startViewTransition === 'function') {
+      doc.startViewTransition(() => {
+        setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+      });
+    } else {
+      setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+    }
   }, []);
 
   const setStudent = useCallback((s: StudentProfile | null) => {
@@ -188,12 +197,12 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
         {toasts.map((t) => (
           <div
             key={t.id}
-            className={`pointer-events-auto flex items-center gap-3 rounded-xl border px-4 py-3 text-sm font-medium shadow-xl backdrop-blur-md transition-all ${
+            className={`animate-toast-enter pointer-events-auto flex items-center gap-3 rounded-xl border px-4 py-3 text-sm font-medium shadow-2xl backdrop-blur-md transition-all ${
               t.type === 'error'
-                ? 'border-rose-500/40 bg-rose-950/90 text-rose-100'
+                ? 'border-rose-500/40 bg-zinc-950/95 text-rose-100'
                 : t.type === 'info'
-                ? 'border-indigo-500/40 bg-indigo-950/90 text-indigo-100'
-                : 'border-emerald-500/40 bg-emerald-950/90 text-emerald-100'
+                ? 'border-white/20 bg-zinc-950/95 text-zinc-100'
+                : 'border-emerald-500/35 bg-zinc-950/95 text-emerald-100'
             }`}
           >
             <span
@@ -201,7 +210,7 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
                 t.type === 'error'
                   ? 'bg-rose-400'
                   : t.type === 'info'
-                  ? 'bg-indigo-400'
+                  ? 'bg-white'
                   : 'bg-emerald-400'
               }`}
             />

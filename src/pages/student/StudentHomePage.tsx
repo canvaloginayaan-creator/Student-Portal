@@ -73,7 +73,7 @@ export function StudentHomePage() {
   });
 
   const dayOfWeek = now.getDay();
-  const isClassDay = dayOfWeek === 0 || dayOfWeek === 6; // Sun or Sat
+  const isClassDay = dayOfWeek === 0 || dayOfWeek === 6;
 
   const shortcuts = [
     { label: 'View ID card', to: '/id-card', icon: CreditCard },
@@ -88,9 +88,9 @@ export function StudentHomePage() {
     <div className="space-y-8">
       {/* Greeting Hero Card */}
       <div className="relative overflow-hidden rounded-2xl border border-portal-border bg-portal-card p-6 sm:p-8 shadow-portal">
-        <div className="pointer-events-none absolute -right-12 -top-12 h-56 w-56 rounded-full bg-gradient-to-br from-indigo-500/20 via-violet-500/15 to-cyan-400/10 blur-2xl" />
+        <div className="pointer-events-none absolute -right-12 -top-12 h-56 w-56 rounded-full bg-white/[0.045] blur-2xl" />
         <div className="relative flex flex-col sm:flex-row sm:items-center gap-5">
-          <div className="relative h-16 w-16 shrink-0 rounded-full bg-gradient-to-tr from-indigo-500 via-violet-500 to-cyan-400 p-[2.5px] shadow-md shadow-indigo-500/25">
+          <div className="relative h-16 w-16 shrink-0 rounded-full bg-gradient-to-tr from-zinc-700 via-zinc-400 to-white p-[2px] shadow-glow">
             {student?.avatar_url ? (
               <img
                 src={student.avatar_url}
@@ -98,7 +98,7 @@ export function StudentHomePage() {
                 className="h-full w-full rounded-full object-cover bg-portal-card"
               />
             ) : (
-              <div className="flex h-full w-full items-center justify-center rounded-full bg-portal-card text-lg font-bold text-indigo-500 dark:text-indigo-300">
+              <div className="flex h-full w-full items-center justify-center rounded-full bg-portal-card text-lg font-bold text-portal-text">
                 {student?.full_name
                   .split(' ')
                   .map((w) => w[0])
@@ -113,7 +113,7 @@ export function StudentHomePage() {
               {greeting}, {firstName}
             </h1>
             <div className="mt-1.5 flex items-center gap-2 font-mono text-xs text-portal-muted">
-              <span className="h-2 w-2 rounded-full bg-indigo-500 animate-pulse" />
+              <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
               <span>
                 {formattedDate} · {formattedTime}
               </span>
@@ -142,13 +142,13 @@ export function StudentHomePage() {
             className="flex w-full items-center justify-between p-5 text-left"
           >
             <div className="flex items-center gap-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-md shadow-indigo-500/20">
+              <div className="badge-obsidian flex h-12 w-12 shrink-0 items-center justify-center rounded-xl">
                 <GraduationCap className="h-6 w-6" />
               </div>
               <div>
                 <p className="text-xs font-medium text-portal-muted">Up next</p>
                 <p className="mt-0.5 flex items-center gap-2 text-[15px] font-bold text-portal-text">
-                  <CalendarCheck className="h-4 w-4 text-indigo-500 dark:text-indigo-400" />
+                  <CalendarCheck className="h-4 w-4 text-portal-text" />
                   <span>
                     {isClassDay
                       ? 'Your next class is today'
@@ -158,41 +158,60 @@ export function StudentHomePage() {
               </div>
             </div>
             <ChevronDown
-              className={`h-4 w-4 text-portal-muted transition-transform ${
+              className={`h-4 w-4 text-portal-muted transition-transform duration-300 ease-out-expo ${
                 upNextOpen ? 'rotate-180' : ''
               }`}
             />
           </button>
 
-          {upNextOpen && currentBatch && (
-            <div className="border-t border-portal-border px-5 py-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs bg-portal-cardHover/50 rounded-b-2xl">
-              <div className="flex items-center gap-2 text-portal-muted">
-                <GraduationCap className="h-4 w-4 text-indigo-500 shrink-0" />
-                <div>
-                  <span className="block text-[10px] uppercase text-portal-faint">Course</span>
-                  <span className="font-semibold text-portal-text">
-                    {currentBatch.course_title}
-                  </span>
+          {/* Smooth CSS Grid Accordion */}
+          <div
+            className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out-expo ${
+              upNextOpen && currentBatch
+                ? 'grid-rows-[1fr] opacity-100'
+                : 'grid-rows-[0fr] opacity-0'
+            }`}
+          >
+            <div className="overflow-hidden">
+              {currentBatch && (
+                <div className="border-t border-portal-border px-5 py-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs bg-portal-cardHover/60 rounded-b-2xl">
+                  <div className="flex items-center gap-2 text-portal-muted">
+                    <GraduationCap className="h-4 w-4 text-portal-text shrink-0" />
+                    <div>
+                      <span className="block text-[10px] uppercase text-portal-faint">
+                        Course
+                      </span>
+                      <span className="font-semibold text-portal-text">
+                        {currentBatch.course_title}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2 text-portal-muted">
+                    <User className="h-4 w-4 text-zinc-400 shrink-0" />
+                    <div>
+                      <span className="block text-[10px] uppercase text-portal-faint">
+                        Instructor
+                      </span>
+                      <span className="font-semibold text-portal-text">
+                        {currentBatch.instructor_name} · {currentBatch.class_time_short}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2 text-portal-muted">
+                    <MapPin className="h-4 w-4 text-emerald-400 shrink-0" />
+                    <div>
+                      <span className="block text-[10px] uppercase text-portal-faint">
+                        Campus
+                      </span>
+                      <span className="font-semibold text-portal-text">
+                        {currentBatch.campus}
+                      </span>
+                    </div>
+                  </div>
                 </div>
-              </div>
-              <div className="flex items-center gap-2 text-portal-muted">
-                <User className="h-4 w-4 text-cyan-500 shrink-0" />
-                <div>
-                  <span className="block text-[10px] uppercase text-portal-faint">Instructor</span>
-                  <span className="font-semibold text-portal-text">
-                    {currentBatch.instructor_name} · {currentBatch.class_time_short}
-                  </span>
-                </div>
-              </div>
-              <div className="flex items-center gap-2 text-portal-muted">
-                <MapPin className="h-4 w-4 text-emerald-500 shrink-0" />
-                <div>
-                  <span className="block text-[10px] uppercase text-portal-faint">Campus</span>
-                  <span className="font-semibold text-portal-text">{currentBatch.campus}</span>
-                </div>
-              </div>
+              )}
             </div>
-          )}
+          </div>
         </div>
       </section>
 
@@ -212,7 +231,7 @@ export function StudentHomePage() {
         >
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3.5">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-portal-accentSoft text-indigo-500 dark:text-indigo-400">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-portal-accentSoft text-portal-text ring-1 ring-portal-border">
                 <CalendarCheck className="h-5 w-5" />
               </div>
               <div>
@@ -231,9 +250,9 @@ export function StudentHomePage() {
             </div>
           </div>
 
-          <div className="mt-5 h-2.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-white/10">
+          <div className="mt-5 h-2.5 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-white/10">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-400 transition-all duration-500"
+              className="h-full rounded-full bg-gradient-to-r from-zinc-500 via-zinc-300 to-white dark:from-zinc-500 dark:via-zinc-200 dark:to-white transition-all duration-700 ease-out-expo"
               style={{ width: `${Math.min(100, attendanceStats.pct)}%` }}
             />
           </div>
@@ -258,9 +277,9 @@ export function StudentHomePage() {
             <Link
               key={to}
               to={to}
-              className="group flex flex-col items-center justify-center gap-2.5 rounded-2xl border border-portal-border bg-portal-card px-3 py-5 text-center transition-all hover:-translate-y-0.5 hover:border-portal-borderStrong hover:bg-portal-cardHover hover:shadow-portal"
+              className="group flex flex-col items-center justify-center gap-2.5 rounded-2xl border border-portal-border bg-portal-card px-3 py-5 text-center transition-all hover:border-portal-borderStrong hover:bg-portal-cardHover hover:shadow-portal"
             >
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-portal-accentSoft text-indigo-500 dark:text-indigo-400 transition-transform group-hover:scale-105">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-portal-accentSoft text-portal-text ring-1 ring-portal-border transition-transform duration-200 group-hover:scale-110">
                 <Icon className="h-5 w-5" />
               </div>
               <span className="text-xs font-semibold text-portal-text">{label}</span>

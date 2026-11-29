@@ -185,7 +185,6 @@ export function StudentLoginPage() {
         full_name: regForm.full_name.trim(),
       });
       if (res.student) {
-        // Pre-fill login inputs too so user can test logging in or jump straight in
         setStudentIdInput(res.student_id);
         setPinDigits(res.pin.split(''));
       }
@@ -237,24 +236,27 @@ export function StudentLoginPage() {
 
   const activeBatches = batches.filter((b) => b.is_active);
 
+  const inputBase =
+    'w-full rounded-xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-[#050505] text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-zinc-600 focus:border-zinc-900 dark:focus:border-white/50 focus:outline-none focus:ring-2 focus:ring-zinc-900/10 dark:focus:ring-white/15';
+
   return (
-    <div className="flex min-h-screen flex-col lg:flex-row bg-slate-50 dark:bg-[#080B14]">
-      {/* Left Aesthetic Hero Panel */}
-      <div className="relative flex flex-col justify-between overflow-hidden bg-gradient-to-br from-[#0B1026] via-[#131B42] to-[#1E1B4B] p-8 text-white lg:w-[46%] lg:p-14 bg-register-lines">
-        {/* Decorative floating ambient glows & vector icons */}
-        <div className="pointer-events-none absolute -left-20 -top-20 h-72 w-72 rounded-full bg-indigo-500/20 blur-3xl" />
-        <div className="pointer-events-none absolute bottom-10 right-10 h-64 w-64 rounded-full bg-cyan-400/15 blur-3xl" />
-        <GraduationCap className="pointer-events-none absolute left-10 top-16 h-16 w-16 -rotate-12 text-white/[0.06]" />
-        <Star className="pointer-events-none absolute right-16 top-28 h-10 w-10 rotate-12 text-indigo-300/[0.12]" />
-        <Sparkles className="pointer-events-none absolute right-24 bottom-44 h-8 w-8 text-cyan-300/[0.15]" />
-        <BookOpen className="pointer-events-none absolute left-8 bottom-24 h-14 w-14 -rotate-6 text-white/[0.05]" />
+    <div className="flex min-h-screen flex-col lg:flex-row bg-portal-bg">
+      {/* Left Obsidian Showcase Panel */}
+      <div className="relative flex flex-col justify-between overflow-hidden border-b lg:border-b-0 lg:border-r border-white/10 bg-[#030303] p-8 text-white lg:w-[46%] lg:p-14 bg-carbon-grid">
+        {/* Subtle platinum spotlight glows */}
+        <div className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-white/[0.06] blur-3xl" />
+        <div className="pointer-events-none absolute bottom-6 right-6 h-72 w-72 rounded-full bg-zinc-400/[0.05] blur-3xl" />
+        <GraduationCap className="pointer-events-none absolute left-10 top-16 h-16 w-16 -rotate-12 text-white/[0.035]" />
+        <Star className="pointer-events-none absolute right-16 top-28 h-10 w-10 rotate-12 text-white/[0.06]" />
+        <Sparkles className="pointer-events-none absolute right-24 bottom-44 h-8 w-8 text-white/[0.07]" />
+        <BookOpen className="pointer-events-none absolute left-8 bottom-24 h-14 w-14 -rotate-6 text-white/[0.035]" />
 
         <div className="relative z-10 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <BrandMark variant="white" size="md" />
             <div>
               <span className="text-base font-bold tracking-tight">Bano Qabil</span>
-              <span className="block text-[10px] uppercase tracking-[0.22em] text-indigo-300">
+              <span className="block text-[10px] uppercase tracking-[0.22em] text-zinc-500">
                 Academic Cloud
               </span>
             </div>
@@ -262,543 +264,563 @@ export function StudentLoginPage() {
 
           <Link
             to="/faculty/login"
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-indigo-100 backdrop-blur-sm transition hover:bg-white/20"
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-xs font-semibold text-zinc-200 backdrop-blur-sm hover:border-white/30 hover:bg-white/[0.12]"
           >
-            <ShieldCheck className="h-3.5 w-3.5 text-cyan-300" />
+            <ShieldCheck className="h-3.5 w-3.5 text-white" />
             Faculty Portal
           </Link>
         </div>
 
         <div className="relative z-10 my-12 max-w-md">
           <div className="mb-4 flex items-center gap-3">
-            <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-amber-300/90">
+            <span className="h-1.5 w-1.5 rounded-full bg-white" />
+            <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-zinc-400">
               Student Access
             </span>
-            <span className="h-px flex-1 bg-white/15" />
+            <span className="h-px flex-1 bg-white/10" />
           </div>
 
           <h1 className="font-display text-3xl font-bold leading-tight tracking-tight text-white sm:text-[40px]">
             Pick up where you left off.
           </h1>
-          <p className="mt-4 text-[15px] leading-relaxed text-indigo-100/80">
+          <p className="mt-4 text-[15px] leading-relaxed text-zinc-400">
             Your courses, your classroom, your progress — all waiting on the other side.
           </p>
 
-          {/* Course Preview Glass Card */}
-          <div className="mt-8 flex items-center justify-between gap-4 rounded-2xl border border-white/15 bg-white/[0.07] p-4 backdrop-blur-md">
+          {/* Course Preview Carbon Glass Card */}
+          <div className="mt-8 flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-[#0b0b0d]/90 p-4 shadow-2xl backdrop-blur-md">
             <div className="flex items-center gap-3.5">
-              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-indigo-500/25 ring-2 ring-amber-400/60">
-                <GraduationCap className="h-5 w-5 text-indigo-200" />
+              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-white/[0.07] ring-1 ring-white/20">
+                <GraduationCap className="h-5 w-5 text-white" />
               </div>
               <div>
                 <p className="text-sm font-bold text-white">Frontend Web Development</p>
-                <p className="text-xs text-indigo-200/75">
+                <p className="text-xs text-zinc-400">
                   BanoQabil 5.0 · Class Enrolled
                 </p>
               </div>
             </div>
-            <span className="inline-flex items-center gap-1 rounded-full bg-amber-400/15 px-3 py-1 text-[11px] font-semibold text-amber-300 ring-1 ring-amber-400/30">
+            <span className="inline-flex items-center gap-1 rounded-full bg-amber-400/10 px-3 py-1 text-[11px] font-semibold text-amber-300 ring-1 ring-amber-400/25">
               <Flame className="h-3.5 w-3.5" /> 4 day streak
             </span>
           </div>
         </div>
 
-        <div className="relative z-10 flex items-center justify-between text-xs text-indigo-200/60">
+        <div className="relative z-10 flex items-center justify-between text-xs text-zinc-500">
           <span>© 2026 Bano Qabil · Powered by Supabase</span>
           <span>Karachi Campuses</span>
         </div>
       </div>
 
       {/* Right Interactive Auth Panel */}
-      <div className="flex flex-1 items-center justify-center p-6 sm:p-12 bg-slate-50 dark:bg-[#0B0F1C]">
-        <div className="w-full max-w-[430px]">
-          <div className="rounded-3xl border border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#111627] p-7 sm:p-9 shadow-2xl shadow-indigo-950/10">
-            {/* STEP 1: STUDENT ID */}
-            {mode === 'id_step' && (
-              <>
-                <div className="mb-6 flex flex-col items-center text-center">
-                  <BrandMark size="lg" />
-                  <h2 className="mt-5 font-display text-2xl font-bold text-slate-900 dark:text-white">
-                    Welcome back!
-                  </h2>
-                  <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                    Let&apos;s get you learning again.
-                  </p>
-                </div>
-
-                {error && (
-                  <div className="mb-4 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-xs font-medium text-rose-600 dark:text-rose-300">
-                    {error}
-                  </div>
-                )}
-
-                <form onSubmit={handleContinueId} className="space-y-4">
-                  <div>
-                    <label className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                      Student ID
-                    </label>
-                    <input
-                      type="text"
-                      value={studentIdInput}
-                      onChange={(e) => {
-                        setError(null);
-                        setStudentIdInput(e.target.value);
-                      }}
-                      placeholder="Enter your student ID (e.g. 504096)"
-                      className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0B0F1C] px-4 py-3 font-mono text-sm text-slate-900 dark:text-white placeholder:font-sans placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/25"
-                    />
+      <div className="relative flex flex-1 items-center justify-center p-6 sm:p-12 bg-portal-bg">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(255,255,255,0.04),transparent_60%)]" />
+        <div className="relative w-full max-w-[430px]">
+          <div className="rounded-3xl border border-portal-border bg-portal-card p-7 sm:p-9 shadow-portal">
+            <div key={mode} className="animate-step-enter">
+              {/* STEP 1: STUDENT ID */}
+              {mode === 'id_step' && (
+                <>
+                  <div className="mb-6 flex flex-col items-center text-center">
+                    <BrandMark size="lg" />
+                    <h2 className="mt-5 font-display text-2xl font-bold text-portal-text">
+                      Welcome back!
+                    </h2>
+                    <p className="mt-1 text-sm text-portal-muted">
+                      Let&apos;s get you learning again.
+                    </p>
                   </div>
 
-                  <button
-                    type="submit"
-                    disabled={loading}
-                    className="w-full rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 transition hover:from-indigo-500 hover:to-violet-500 disabled:opacity-60"
-                  >
-                    {loading ? 'Checking ID...' : 'Continue'}
-                  </button>
-                </form>
-
-                <div className="mt-5 text-center text-xs text-slate-500 dark:text-slate-400">
-                  New here?{' '}
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setError(null);
-                      setMode('register');
-                    }}
-                    className="font-semibold text-indigo-600 dark:text-indigo-400 underline underline-offset-4 hover:text-indigo-500"
-                  >
-                    Create account
-                  </button>
-                </div>
-
-                <div className="mt-6 border-t border-slate-100 dark:border-white/10 pt-4">
-                  <button
-                    type="button"
-                    onClick={fillDemoStudent}
-                    className="flex w-full items-center justify-between rounded-xl border border-indigo-500/20 bg-indigo-500/[0.06] px-3.5 py-2.5 text-left text-xs transition hover:bg-indigo-500/10"
-                  >
-                    <div>
-                      <span className="font-semibold text-indigo-600 dark:text-indigo-300">
-                        Quick Demo Student Login
-                      </span>
-                      <span className="block font-mono text-[11px] text-slate-500 dark:text-slate-400">
-                        ID: 504096 · PIN: 1234 (Syed Muhammad Aayan)
-                      </span>
+                  {error && (
+                    <div className="mb-4 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-xs font-medium text-rose-500 dark:text-rose-300">
+                      {error}
                     </div>
-                    <span className="rounded-lg bg-indigo-600 px-2.5 py-1 text-[11px] font-semibold text-white">
-                      Autofill
-                    </span>
-                  </button>
-                </div>
-              </>
-            )}
+                  )}
 
-            {/* STEP 2: 4-DIGIT PIN */}
-            {mode === 'pin_step' && (
-              <>
-                <div className="mb-5 flex justify-center">
-                  <BrandMark size="lg" />
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    setError(null);
-                    setMode('id_step');
-                  }}
-                  className="mb-4 inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-indigo-500"
-                >
-                  <ArrowLeft className="h-3.5 w-3.5" />
-                  <span className="font-mono font-semibold text-slate-700 dark:text-slate-200">
-                    {studentIdInput}
-                  </span>
-                  <span>· change</span>
-                </button>
-
-                <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white">
-                  Enter your PIN
-                </h2>
-                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                  {verifiedName ? `Hi ${verifiedName.split(' ')[0]} — ` : ''}Just 4 digits to go 🔒
-                </p>
-
-                {error && (
-                  <div className="mt-4 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-xs font-medium text-rose-600 dark:text-rose-300">
-                    {error}
-                  </div>
-                )}
-
-                <form onSubmit={handlePinLogin} className="mt-6 space-y-5">
-                  <div className="flex items-center justify-between gap-2.5">
-                    <div className="flex flex-1 gap-2.5">
-                      {pinDigits.map((digit, idx) => (
-                        <input
-                          key={idx}
-                          ref={pinRefs[idx]}
-                          type={showPin ? 'text' : 'password'}
-                          inputMode="numeric"
-                          maxLength={4}
-                          value={digit}
-                          onChange={(e) => handlePinChange(idx, e.target.value)}
-                          onKeyDown={(e) => handlePinKeyDown(idx, e)}
-                          className="h-14 w-full rounded-xl border-2 border-slate-200 dark:border-white/15 bg-slate-50 dark:bg-[#0B0F1C] text-center font-mono text-xl font-bold text-slate-900 dark:text-white focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/25"
-                        />
-                      ))}
+                  <form onSubmit={handleContinueId} className="space-y-4">
+                    <div>
+                      <label className="mb-1.5 block text-xs font-semibold text-portal-muted">
+                        Student ID
+                      </label>
+                      <input
+                        type="text"
+                        value={studentIdInput}
+                        onChange={(e) => {
+                          setError(null);
+                          setStudentIdInput(e.target.value);
+                        }}
+                        placeholder="Enter your student ID (e.g. 504096)"
+                        className={`${inputBase} px-4 py-3 font-mono text-sm placeholder:font-sans`}
+                      />
                     </div>
 
                     <button
-                      type="button"
-                      onClick={() => setShowPin((s) => !s)}
-                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0B0F1C] text-slate-500 hover:text-slate-800 dark:hover:text-white"
-                      title={showPin ? 'Hide PIN' : 'Show PIN'}
+                      type="submit"
+                      disabled={loading}
+                      className="btn-platinum w-full rounded-xl py-3 text-sm disabled:opacity-60"
                     >
-                      {showPin ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                      {loading ? 'Checking ID...' : 'Continue'}
+                    </button>
+                  </form>
+
+                  <div className="mt-5 text-center text-xs text-portal-muted">
+                    New here?{' '}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setError(null);
+                        setMode('register');
+                      }}
+                      className="font-semibold text-portal-text underline underline-offset-4 hover:opacity-80"
+                    >
+                      Create account
                     </button>
                   </div>
 
-                  <button
-                    type="submit"
-                    disabled={loading}
-                    className="w-full rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 transition hover:from-indigo-500 hover:to-violet-500 disabled:opacity-60"
-                  >
-                    {loading ? 'Signing in...' : 'Log in'}
-                  </button>
-                </form>
+                  <div className="mt-6 border-t border-portal-border pt-4">
+                    <button
+                      type="button"
+                      onClick={fillDemoStudent}
+                      className="flex w-full items-center justify-between rounded-xl border border-portal-border bg-portal-elevated/60 px-3.5 py-2.5 text-left text-xs hover:border-portal-borderStrong hover:bg-portal-elevated"
+                    >
+                      <div>
+                        <span className="font-semibold text-portal-text">
+                          Quick Demo Student Login
+                        </span>
+                        <span className="block font-mono text-[11px] text-portal-muted">
+                          ID: 504096 · PIN: 1234 (Syed Muhammad Aayan)
+                        </span>
+                      </div>
+                      <span className="btn-platinum rounded-lg px-2.5 py-1 text-[11px]">
+                        Autofill
+                      </span>
+                    </button>
+                  </div>
+                </>
+              )}
 
-                <div className="mt-4 text-center">
+              {/* STEP 2: 4-DIGIT PIN */}
+              {mode === 'pin_step' && (
+                <>
+                  <div className="mb-5 flex justify-center">
+                    <BrandMark size="lg" />
+                  </div>
+
                   <button
                     type="button"
                     onClick={() => {
                       setError(null);
-                      setMode('forgot_pin');
+                      setMode('id_step');
                     }}
-                    className="text-xs font-medium text-slate-500 dark:text-slate-400 underline underline-offset-4 hover:text-indigo-500"
+                    className="mb-4 inline-flex items-center gap-1.5 text-xs font-medium text-portal-muted hover:text-portal-text"
                   >
-                    Forgot PIN?
+                    <ArrowLeft className="h-3.5 w-3.5" />
+                    <span className="font-mono font-semibold text-portal-text">
+                      {studentIdInput}
+                    </span>
+                    <span>· change</span>
                   </button>
-                </div>
-              </>
-            )}
 
-            {/* FORGOT PIN */}
-            {mode === 'forgot_pin' && (
-              <>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setError(null);
-                    setMode('pin_step');
-                  }}
-                  className="mb-4 inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-indigo-500"
-                >
-                  <ArrowLeft className="h-3.5 w-3.5" /> Back to PIN login
-                </button>
-                <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white">
-                  Reset 4-digit PIN
-                </h2>
-                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                  Verify your registered Email or CNIC for Student ID{' '}
-                  <span className="font-mono font-semibold">{studentIdInput}</span>.
-                </p>
+                  <h2 className="font-display text-2xl font-bold text-portal-text">
+                    Enter your PIN
+                  </h2>
+                  <p className="mt-1 text-sm text-portal-muted">
+                    {verifiedName ? `Hi ${verifiedName.split(' ')[0]} — ` : ''}Just 4 digits to go 🔒
+                  </p>
 
-                {error && (
-                  <div className="mt-3 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2 text-xs text-rose-500">
-                    {error}
-                  </div>
-                )}
-
-                <form onSubmit={handleResetPin} className="mt-4 space-y-3.5">
-                  <div>
-                    <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                      Registered Email or CNIC
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={resetIdentifier}
-                      onChange={(e) => setResetIdentifier(e.target.value)}
-                      placeholder="e.g. canvalogin.ayaan@gmail.com"
-                      className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0B0F1C] px-3.5 py-2.5 text-sm text-slate-900 dark:text-white"
-                    />
-                  </div>
-                  <div>
-                    <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                      New 4-Digit PIN
-                    </label>
-                    <input
-                      type="text"
-                      inputMode="numeric"
-                      maxLength={4}
-                      required
-                      value={resetNewPin}
-                      onChange={(e) => setResetNewPin(e.target.value.replace(/\D/g, ''))}
-                      placeholder="e.g. 4321"
-                      className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0B0F1C] px-3.5 py-2.5 font-mono text-sm text-slate-900 dark:text-white"
-                    />
-                  </div>
-                  <button
-                    type="submit"
-                    disabled={loading}
-                    className="w-full rounded-xl bg-indigo-600 py-2.5 text-sm font-semibold text-white hover:bg-indigo-500"
-                  >
-                    {loading ? 'Updating PIN...' : 'Update PIN'}
-                  </button>
-                </form>
-              </>
-            )}
-
-            {/* REGISTER NEW STUDENT */}
-            {mode === 'register' && (
-              <>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setError(null);
-                    setMode('id_step');
-                  }}
-                  className="mb-3 inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-indigo-500"
-                >
-                  <ArrowLeft className="h-3.5 w-3.5" /> Back to login
-                </button>
-                <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white">
-                  Student Registration
-                </h2>
-                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                  Register to receive your official 6-digit Student ID &amp; 4-digit PIN.
-                </p>
-
-                {error && (
-                  <div className="mt-3 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2 text-xs text-rose-500">
-                    {error}
-                  </div>
-                )}
-
-                <form onSubmit={handleRegister} className="mt-4 space-y-3 max-h-[62vh] overflow-y-auto pr-1">
-                  <div>
-                    <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                      Full Name *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={regForm.full_name}
-                      onChange={(e) => setRegForm({ ...regForm, full_name: e.target.value })}
-                      placeholder="e.g. Muhammad Bilal Khan"
-                      className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0B0F1C] px-3.5 py-2.5 text-sm text-slate-900 dark:text-white"
-                    />
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                      <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                        Email *
-                      </label>
-                      <input
-                        type="email"
-                        required
-                        value={regForm.email}
-                        onChange={(e) => setRegForm({ ...regForm, email: e.target.value })}
-                        placeholder="you@gmail.com"
-                        className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0B0F1C] px-3 py-2 text-sm text-slate-900 dark:text-white"
-                      />
+                  {error && (
+                    <div className="mt-4 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-xs font-medium text-rose-500 dark:text-rose-300">
+                      {error}
                     </div>
-                    <div>
-                      <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                        Phone
-                      </label>
-                      <input
-                        type="text"
-                        value={regForm.phone}
-                        onChange={(e) => setRegForm({ ...regForm, phone: e.target.value })}
-                        placeholder="+923001234567"
-                        className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0B0F1C] px-3 py-2 text-sm text-slate-900 dark:text-white"
-                      />
-                    </div>
-                  </div>
+                  )}
 
-                  <div className="grid grid-cols-2 gap-3">
-                    <div>
-                      <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                        CNIC
-                      </label>
-                      <input
-                        type="text"
-                        value={regForm.cnic}
-                        onChange={(e) => setRegForm({ ...regForm, cnic: e.target.value })}
-                        placeholder="42101-1234567-1"
-                        className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0B0F1C] px-3 py-2 font-mono text-xs text-slate-900 dark:text-white"
-                      />
-                    </div>
-                    <div>
-                      <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                        Gender
-                      </label>
-                      <select
-                        value={regForm.gender}
-                        onChange={(e) => setRegForm({ ...regForm, gender: e.target.value })}
-                        className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0B0F1C] px-3 py-2 text-sm text-slate-900 dark:text-white"
+                  <form onSubmit={handlePinLogin} className="mt-6 space-y-5">
+                    <div className="flex items-center justify-between gap-2.5">
+                      <div className="flex flex-1 gap-2.5">
+                        {pinDigits.map((digit, idx) => (
+                          <input
+                            key={idx}
+                            ref={pinRefs[idx]}
+                            type={showPin ? 'text' : 'password'}
+                            inputMode="numeric"
+                            maxLength={4}
+                            value={digit}
+                            onChange={(e) => handlePinChange(idx, e.target.value)}
+                            onKeyDown={(e) => handlePinKeyDown(idx, e)}
+                            className="h-14 w-full rounded-xl border border-zinc-300 dark:border-white/15 bg-zinc-50 dark:bg-[#050505] text-center font-mono text-xl font-bold text-portal-text focus:border-zinc-900 dark:focus:border-white focus:scale-[1.03] focus:outline-none focus:ring-2 focus:ring-zinc-900/10 dark:focus:ring-white/20"
+                          />
+                        ))}
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => setShowPin((s) => !s)}
+                        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-portal-border bg-portal-elevated text-portal-muted hover:border-portal-borderStrong hover:text-portal-text"
+                        title={showPin ? 'Hide PIN' : 'Show PIN'}
                       >
-                        <option value="Male">Male</option>
-                        <option value="Female">Female</option>
-                      </select>
+                        {showPin ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                      </button>
                     </div>
-                  </div>
 
-                  <div>
-                    <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                      Select Course &amp; Batch
-                    </label>
-                    <select
-                      value={regForm.batch_id}
-                      onChange={(e) => setRegForm({ ...regForm, batch_id: e.target.value })}
-                      className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0B0F1C] px-3 py-2 text-xs text-slate-900 dark:text-white"
+                    <button
+                      type="submit"
+                      disabled={loading}
+                      className="btn-platinum w-full rounded-xl py-3 text-sm disabled:opacity-60"
                     >
-                      {activeBatches.map((b) => (
-                        <option key={b.id} value={b.id}>
-                          {b.course_title} — {b.batch_name} ({b.campus})
-                        </option>
-                      ))}
-                    </select>
-                  </div>
+                      {loading ? 'Signing in...' : 'Log in'}
+                    </button>
+                  </form>
 
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="mt-4 text-center">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setError(null);
+                        setMode('forgot_pin');
+                      }}
+                      className="text-xs font-medium text-portal-muted underline underline-offset-4 hover:text-portal-text"
+                    >
+                      Forgot PIN?
+                    </button>
+                  </div>
+                </>
+              )}
+
+              {/* FORGOT PIN */}
+              {mode === 'forgot_pin' && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setError(null);
+                      setMode('pin_step');
+                    }}
+                    className="mb-4 inline-flex items-center gap-1.5 text-xs font-medium text-portal-muted hover:text-portal-text"
+                  >
+                    <ArrowLeft className="h-3.5 w-3.5" /> Back to PIN login
+                  </button>
+                  <h2 className="font-display text-xl font-bold text-portal-text">
+                    Reset 4-digit PIN
+                  </h2>
+                  <p className="mt-1 text-xs text-portal-muted">
+                    Verify your registered Email or CNIC for Student ID{' '}
+                    <span className="font-mono font-semibold text-portal-text">
+                      {studentIdInput}
+                    </span>
+                    .
+                  </p>
+
+                  {error && (
+                    <div className="mt-3 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2 text-xs text-rose-400">
+                      {error}
+                    </div>
+                  )}
+
+                  <form onSubmit={handleResetPin} className="mt-4 space-y-3.5">
                     <div>
-                      <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                        Area / City
+                      <label className="mb-1 block text-xs font-semibold text-portal-muted">
+                        Registered Email or CNIC
                       </label>
                       <input
                         type="text"
-                        value={regForm.area}
-                        onChange={(e) => setRegForm({ ...regForm, area: e.target.value })}
-                        placeholder="North Karachi"
-                        className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0B0F1C] px-3 py-2 text-xs text-slate-900 dark:text-white"
+                        required
+                        value={resetIdentifier}
+                        onChange={(e) => setResetIdentifier(e.target.value)}
+                        placeholder="e.g. canvalogin.ayaan@gmail.com"
+                        className={`${inputBase} px-3.5 py-2.5 text-sm`}
                       />
                     </div>
                     <div>
-                      <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                        4-Digit PIN (Optional)
+                      <label className="mb-1 block text-xs font-semibold text-portal-muted">
+                        New 4-Digit PIN
                       </label>
                       <input
                         type="text"
                         inputMode="numeric"
                         maxLength={4}
-                        value={regForm.custom_pin}
-                        onChange={(e) =>
-                          setRegForm({
-                            ...regForm,
-                            custom_pin: e.target.value.replace(/\D/g, ''),
-                          })
-                        }
-                        placeholder="Auto-generate"
-                        className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0B0F1C] px-3 py-2 font-mono text-xs text-slate-900 dark:text-white"
+                        required
+                        value={resetNewPin}
+                        onChange={(e) => setResetNewPin(e.target.value.replace(/\D/g, ''))}
+                        placeholder="e.g. 4321"
+                        className={`${inputBase} px-3.5 py-2.5 font-mono text-sm`}
                       />
                     </div>
-                  </div>
+                    <button
+                      type="submit"
+                      disabled={loading}
+                      className="btn-platinum w-full rounded-xl py-2.5 text-sm"
+                    >
+                      {loading ? 'Updating PIN...' : 'Update PIN'}
+                    </button>
+                  </form>
+                </>
+              )}
 
-                  <div>
-                    <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                      Address &amp; Education
-                    </label>
-                    <input
-                      type="text"
-                      value={regForm.education}
-                      onChange={(e) => setRegForm({ ...regForm, education: e.target.value })}
-                      placeholder="e.g. Intermediate · Adamjee Science College · 2026"
-                      className="w-full rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0B0F1C] px-3 py-2 text-xs text-slate-900 dark:text-white"
-                    />
+              {/* REGISTER NEW STUDENT */}
+              {mode === 'register' && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setError(null);
+                      setMode('id_step');
+                    }}
+                    className="mb-3 inline-flex items-center gap-1.5 text-xs font-medium text-portal-muted hover:text-portal-text"
+                  >
+                    <ArrowLeft className="h-3.5 w-3.5" /> Back to login
+                  </button>
+                  <h2 className="font-display text-2xl font-bold text-portal-text">
+                    Student Registration
+                  </h2>
+                  <p className="mt-1 text-xs text-portal-muted">
+                    Register to receive your official 6-digit Student ID &amp; 4-digit PIN.
+                  </p>
+
+                  {error && (
+                    <div className="mt-3 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2 text-xs text-rose-400">
+                      {error}
+                    </div>
+                  )}
+
+                  <form
+                    onSubmit={handleRegister}
+                    className="mt-4 space-y-3 max-h-[62vh] overflow-y-auto pr-1"
+                  >
+                    <div>
+                      <label className="mb-1 block text-xs font-semibold text-portal-muted">
+                        Full Name *
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={regForm.full_name}
+                        onChange={(e) =>
+                          setRegForm({ ...regForm, full_name: e.target.value })
+                        }
+                        placeholder="e.g. Muhammad Bilal Khan"
+                        className={`${inputBase} px-3.5 py-2.5 text-sm`}
+                      />
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <label className="mb-1 block text-xs font-semibold text-portal-muted">
+                          Email *
+                        </label>
+                        <input
+                          type="email"
+                          required
+                          value={regForm.email}
+                          onChange={(e) => setRegForm({ ...regForm, email: e.target.value })}
+                          placeholder="you@gmail.com"
+                          className={`${inputBase} px-3 py-2 text-sm`}
+                        />
+                      </div>
+                      <div>
+                        <label className="mb-1 block text-xs font-semibold text-portal-muted">
+                          Phone
+                        </label>
+                        <input
+                          type="text"
+                          value={regForm.phone}
+                          onChange={(e) => setRegForm({ ...regForm, phone: e.target.value })}
+                          placeholder="+923001234567"
+                          className={`${inputBase} px-3 py-2 text-sm`}
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-3">
+                      <div>
+                        <label className="mb-1 block text-xs font-semibold text-portal-muted">
+                          CNIC
+                        </label>
+                        <input
+                          type="text"
+                          value={regForm.cnic}
+                          onChange={(e) => setRegForm({ ...regForm, cnic: e.target.value })}
+                          placeholder="42101-1234567-1"
+                          className={`${inputBase} px-3 py-2 font-mono text-xs`}
+                        />
+                      </div>
+                      <div>
+                        <label className="mb-1 block text-xs font-semibold text-portal-muted">
+                          Gender
+                        </label>
+                        <select
+                          value={regForm.gender}
+                          onChange={(e) =>
+                            setRegForm({ ...regForm, gender: e.target.value })
+                          }
+                          className={`${inputBase} px-3 py-2 text-sm`}
+                        >
+                          <option value="Male">Male</option>
+                          <option value="Female">Female</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="mb-1 block text-xs font-semibold text-portal-muted">
+                        Select Course &amp; Batch
+                      </label>
+                      <select
+                        value={regForm.batch_id}
+                        onChange={(e) =>
+                          setRegForm({ ...regForm, batch_id: e.target.value })
+                        }
+                        className={`${inputBase} px-3 py-2 text-xs`}
+                      >
+                        {activeBatches.map((b) => (
+                          <option key={b.id} value={b.id}>
+                            {b.course_title} — {b.batch_name} ({b.campus})
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-3">
+                      <div>
+                        <label className="mb-1 block text-xs font-semibold text-portal-muted">
+                          Area / City
+                        </label>
+                        <input
+                          type="text"
+                          value={regForm.area}
+                          onChange={(e) => setRegForm({ ...regForm, area: e.target.value })}
+                          placeholder="North Karachi"
+                          className={`${inputBase} px-3 py-2 text-xs`}
+                        />
+                      </div>
+                      <div>
+                        <label className="mb-1 block text-xs font-semibold text-portal-muted">
+                          4-Digit PIN (Optional)
+                        </label>
+                        <input
+                          type="text"
+                          inputMode="numeric"
+                          maxLength={4}
+                          value={regForm.custom_pin}
+                          onChange={(e) =>
+                            setRegForm({
+                              ...regForm,
+                              custom_pin: e.target.value.replace(/\D/g, ''),
+                            })
+                          }
+                          placeholder="Auto-generate"
+                          className={`${inputBase} px-3 py-2 font-mono text-xs`}
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="mb-1 block text-xs font-semibold text-portal-muted">
+                        Address &amp; Education
+                      </label>
+                      <input
+                        type="text"
+                        value={regForm.education}
+                        onChange={(e) =>
+                          setRegForm({ ...regForm, education: e.target.value })
+                        }
+                        placeholder="e.g. Intermediate · Adamjee Science College · 2026"
+                        className={`${inputBase} px-3 py-2 text-xs`}
+                      />
+                    </div>
+
+                    <button
+                      type="submit"
+                      disabled={loading}
+                      className="btn-platinum mt-2 w-full rounded-xl py-3 text-sm disabled:opacity-60"
+                    >
+                      {loading
+                        ? 'Generating Student ID & PIN...'
+                        : 'Register & Get Student ID + PIN'}
+                    </button>
+                  </form>
+                </>
+              )}
+
+              {/* ISSUED STUDENT ID & PIN CREDENTIALS SCREEN */}
+              {mode === 'issued_credentials' && issuedCreds && (
+                <div className="text-center">
+                  <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/15 text-emerald-500 ring-1 ring-emerald-500/30">
+                    <KeyRound className="h-6 w-6" />
+                  </div>
+                  <h2 className="font-display text-2xl font-bold text-portal-text">
+                    Registration Complete!
+                  </h2>
+                  <p className="mt-1 text-xs text-portal-muted">
+                    Save your Student ID and 4-digit PIN below to sign in anytime.
+                  </p>
+
+                  <div className="mt-5 space-y-3 rounded-2xl border border-portal-border bg-portal-elevated/60 p-4 text-left">
+                    <div className="flex items-center justify-between rounded-xl bg-portal-card px-3.5 py-2.5 border border-portal-border">
+                      <div>
+                        <span className="block text-[10px] font-bold uppercase tracking-wider text-portal-faint">
+                          Student ID
+                        </span>
+                        <span className="font-mono text-lg font-bold text-portal-text">
+                          {issuedCreds.student_id}
+                        </span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => copyValue('id', issuedCreds.student_id)}
+                        className="inline-flex items-center gap-1 rounded-lg border border-portal-border px-2.5 py-1 text-xs font-semibold text-portal-muted hover:text-portal-text"
+                      >
+                        {copiedField === 'id' ? (
+                          <>
+                            <Check className="h-3.5 w-3.5 text-emerald-500" /> Copied
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-3.5 w-3.5" /> Copy
+                          </>
+                        )}
+                      </button>
+                    </div>
+
+                    <div className="flex items-center justify-between rounded-xl bg-portal-card px-3.5 py-2.5 border border-portal-border">
+                      <div>
+                        <span className="block text-[10px] font-bold uppercase tracking-wider text-portal-faint">
+                          4-Digit Login PIN
+                        </span>
+                        <span className="font-mono text-lg font-bold text-emerald-500 dark:text-emerald-400 tracking-widest">
+                          {issuedCreds.pin}
+                        </span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => copyValue('pin', issuedCreds.pin)}
+                        className="inline-flex items-center gap-1 rounded-lg border border-portal-border px-2.5 py-1 text-xs font-semibold text-portal-muted hover:text-portal-text"
+                      >
+                        {copiedField === 'pin' ? (
+                          <>
+                            <Check className="h-3.5 w-3.5 text-emerald-500" /> Copied
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-3.5 w-3.5" /> Copy
+                          </>
+                        )}
+                      </button>
+                    </div>
                   </div>
 
                   <button
-                    type="submit"
-                    disabled={loading}
-                    className="mt-2 w-full rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-500 hover:to-violet-500 disabled:opacity-60"
+                    type="button"
+                    onClick={() => {
+                      setVerifiedName(issuedCreds.full_name);
+                      setMode('pin_step');
+                    }}
+                    className="btn-platinum mt-5 w-full rounded-xl py-3 text-sm"
                   >
-                    {loading ? 'Generating Student ID & PIN...' : 'Register & Get Student ID + PIN'}
+                    Continue to PIN Sign In →
                   </button>
-                </form>
-              </>
-            )}
-
-            {/* ISSUED STUDENT ID & PIN CREDENTIALS SCREEN */}
-            {mode === 'issued_credentials' && issuedCreds && (
-              <div className="text-center">
-                <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/15 text-emerald-500 ring-1 ring-emerald-500/30">
-                  <KeyRound className="h-6 w-6" />
                 </div>
-                <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white">
-                  Registration Complete!
-                </h2>
-                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                  Save your Student ID and 4-digit PIN below to sign in anytime.
-                </p>
-
-                <div className="mt-5 space-y-3 rounded-2xl border border-indigo-500/25 bg-indigo-500/[0.06] p-4 text-left">
-                  <div className="flex items-center justify-between rounded-xl bg-white dark:bg-[#0B0F1C] px-3.5 py-2.5 border border-slate-200/70 dark:border-white/10">
-                    <div>
-                      <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                        Student ID
-                      </span>
-                      <span className="font-mono text-lg font-bold text-indigo-600 dark:text-indigo-300">
-                        {issuedCreds.student_id}
-                      </span>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => copyValue('id', issuedCreds.student_id)}
-                      className="inline-flex items-center gap-1 rounded-lg border border-slate-200 dark:border-white/10 px-2.5 py-1 text-xs font-semibold text-slate-600 dark:text-slate-300"
-                    >
-                      {copiedField === 'id' ? (
-                        <>
-                          <Check className="h-3.5 w-3.5 text-emerald-500" /> Copied
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="h-3.5 w-3.5" /> Copy
-                        </>
-                      )}
-                    </button>
-                  </div>
-
-                  <div className="flex items-center justify-between rounded-xl bg-white dark:bg-[#0B0F1C] px-3.5 py-2.5 border border-slate-200/70 dark:border-white/10">
-                    <div>
-                      <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                        4-Digit Login PIN
-                      </span>
-                      <span className="font-mono text-lg font-bold text-emerald-600 dark:text-emerald-400 tracking-widest">
-                        {issuedCreds.pin}
-                      </span>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => copyValue('pin', issuedCreds.pin)}
-                      className="inline-flex items-center gap-1 rounded-lg border border-slate-200 dark:border-white/10 px-2.5 py-1 text-xs font-semibold text-slate-600 dark:text-slate-300"
-                    >
-                      {copiedField === 'pin' ? (
-                        <>
-                          <Check className="h-3.5 w-3.5 text-emerald-500" /> Copied
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="h-3.5 w-3.5" /> Copy
-                        </>
-                      )}
-                    </button>
-                  </div>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    setVerifiedName(issuedCreds.full_name);
-                    setMode('pin_step');
-                  }}
-                  className="mt-5 w-full rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-500 hover:to-violet-500"
-                >
-                  Continue to PIN Sign In →
-                </button>
-              </div>
-            )}
+              )}
+            </div>
           </div>
         </div>
       </div>

@@ -170,7 +170,7 @@ export function FacultyBatchesPage() {
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
-          <div className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-cyan-500 text-white shadow-md">
+          <div className="flex h-11 w-11 items-center justify-center rounded-full badge-obsidian ">
             <Users className="h-5 w-5" />
           </div>
           <div>
@@ -189,12 +189,12 @@ export function FacultyBatchesPage() {
             onClick={() => setShowBatchModal(true)}
             className="inline-flex items-center gap-1.5 rounded-xl border border-portal-border bg-portal-card px-3.5 py-2.5 text-xs font-bold text-portal-text hover:border-portal-borderStrong"
           >
-            <GraduationCap className="h-4 w-4 text-cyan-400" /> + New Batch
+            <GraduationCap className="h-4 w-4 text-portal-text" /> + New Batch
           </button>
           <button
             type="button"
             onClick={() => setShowEnrollModal(true)}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-4 py-2.5 text-xs font-bold text-white shadow-md shadow-indigo-500/20 hover:brightness-110"
+            className="inline-flex items-center gap-1.5 rounded-xl btn-platinum px-4 py-2.5 text-xs font-bold "
           >
             <Plus className="h-4 w-4" /> Enroll Student (Issue ID &amp; PIN)
           </button>
@@ -251,7 +251,7 @@ export function FacultyBatchesPage() {
               }
               className={`rounded-2xl border p-5 text-left transition ${
                 selectedBatchFilter === b.id
-                  ? 'border-indigo-500 bg-portal-accentSoft/60 ring-1 ring-indigo-500/40'
+                  ? 'border-zinc-900 dark:border-white bg-portal-accentSoft/60 ring-1 ring-zinc-900/15 dark:ring-white/20'
                   : 'border-portal-border bg-portal-card hover:border-portal-borderStrong'
               }`}
             >
@@ -265,12 +265,12 @@ export function FacultyBatchesPage() {
                 >
                   {b.status}
                 </span>
-                <span className="font-mono text-xs font-bold text-indigo-400">
+                <span className="font-mono text-xs font-bold text-portal-text">
                   {count} students
                 </span>
               </div>
               <h3 className="mt-2.5 text-sm font-bold text-portal-text">{b.batch_name}</h3>
-              <p className="text-xs text-indigo-400 font-semibold mt-0.5">
+              <p className="text-xs text-portal-text font-semibold mt-0.5">
                 {b.course_title}
               </p>
               <p className="mt-2 text-[11px] text-portal-muted">
@@ -294,7 +294,7 @@ export function FacultyBatchesPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search name, Student ID, email..."
-              className="w-full rounded-xl border border-portal-border bg-portal-bg py-2 pl-9 pr-3 text-xs text-portal-text focus:border-indigo-500 focus:outline-none"
+              className="w-full rounded-xl border border-portal-border bg-portal-bg py-2 pl-9 pr-3 text-xs text-portal-text focus:border-zinc-900 dark:focus:border-white/50 focus:outline-none"
             />
           </div>
         </div>
@@ -328,7 +328,7 @@ export function FacultyBatchesPage() {
                         </div>
                       </td>
                       <td className="px-4 py-4">
-                        <span className="rounded-lg bg-portal-accentSoft px-2.5 py-1 font-mono font-bold text-indigo-400">
+                        <span className="rounded-lg bg-portal-accentSoft px-2.5 py-1 font-mono font-bold text-portal-text">
                           {st.student_id}
                         </span>
                       </td>
@@ -348,9 +348,9 @@ export function FacultyBatchesPage() {
                         <button
                           type="button"
                           onClick={() => handleQuickResetPin(st)}
-                          className="inline-flex items-center gap-1 rounded-lg border border-portal-border bg-portal-bg px-2.5 py-1.5 text-[11px] font-semibold text-portal-text hover:border-indigo-500/40"
+                          className="inline-flex items-center gap-1 rounded-lg border border-portal-border bg-portal-bg px-2.5 py-1.5 text-[11px] font-semibold text-portal-text hover:border-portal-borderStrong"
                         >
-                          <KeyRound className="h-3 w-3 text-indigo-400" /> Reset PIN
+                          <KeyRound className="h-3 w-3 text-portal-text" /> Reset PIN
                         </button>
                       </td>
                     </tr>
@@ -463,7 +463,7 @@ export function FacultyBatchesPage() {
                 </button>
                 <button
                   type="submit"
-                  className="rounded-xl bg-indigo-600 px-5 py-2 font-bold text-white hover:bg-indigo-500"
+                  className="rounded-xl btn-platinum px-5 py-2 font-bold "
                 >
                   Generate Student ID &amp; PIN
                 </button>
@@ -569,7 +569,7 @@ export function FacultyBatchesPage() {
                 </button>
                 <button
                   type="submit"
-                  className="rounded-xl bg-indigo-600 px-5 py-2 font-bold text-white hover:bg-indigo-500"
+                  className="rounded-xl btn-platinum px-5 py-2 font-bold "
                 >
                   Create Batch
                 </button>

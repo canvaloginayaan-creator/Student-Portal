@@ -85,10 +85,10 @@ export function FacultyDashboardPage() {
     <div className="space-y-8">
       {/* Faculty Hero Banner */}
       <div className="relative overflow-hidden rounded-2xl border border-portal-border bg-portal-card p-6 sm:p-8 shadow-portal">
-        <div className="pointer-events-none absolute -right-14 -top-14 h-64 w-64 rounded-full bg-gradient-to-br from-cyan-500/20 via-indigo-500/15 to-transparent blur-2xl" />
+        <div className="pointer-events-none absolute -right-14 -top-14 h-64 w-64 rounded-full bg-gradient-to-br from-white/[0.06] via-zinc-400/[0.03] to-transparent blur-2xl" />
         <div className="relative flex flex-wrap items-center justify-between gap-6">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-cyan-500/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-cyan-400 ring-1 ring-cyan-500/30">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-portal-accentSoft px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-portal-text ring-1 ring-zinc-900/15 dark:ring-white/20">
               {faculty?.role || 'Instructor'} · {faculty?.department || 'Academic Faculty'}
             </span>
             <h1 className="mt-3 font-display text-2xl sm:text-3xl font-bold text-portal-text">
@@ -108,13 +108,13 @@ export function FacultyDashboardPage() {
           <div className="flex flex-wrap gap-2.5">
             <Link
               to="/faculty/assignments"
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-4 py-2.5 text-xs font-bold text-white shadow-lg shadow-indigo-500/25 hover:brightness-110"
+              className="inline-flex items-center gap-2 rounded-xl btn-platinum px-4 py-2.5 text-xs font-bold "
             >
               <PlusCircle className="h-4 w-4" /> Upload Assignment
             </Link>
             <Link
               to="/faculty/quizzes"
-              className="inline-flex items-center gap-2 rounded-xl border border-portal-borderStrong bg-portal-elevated px-4 py-2.5 text-xs font-bold text-indigo-400 hover:bg-indigo-500/20"
+              className="inline-flex items-center gap-2 rounded-xl border border-portal-borderStrong bg-portal-elevated px-4 py-2.5 text-xs font-bold text-portal-text hover:bg-portal-accentSoft"
             >
               <HelpCircle className="h-4 w-4" /> Create Quiz
             </Link>
@@ -130,7 +130,7 @@ export function FacultyDashboardPage() {
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-portal-muted">Enrolled Students</span>
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-500/15 text-indigo-400">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-portal-accentSoft text-portal-text">
               <Users className="h-4 w-4" />
             </div>
           </div>
@@ -166,7 +166,7 @@ export function FacultyDashboardPage() {
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-portal-muted">Active Quizzes</span>
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-400">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-portal-accentSoft text-portal-text">
               <HelpCircle className="h-4 w-4" />
             </div>
           </div>
@@ -210,7 +210,7 @@ export function FacultyDashboardPage() {
             </div>
             <Link
               to="/faculty/assignments"
-              className="inline-flex items-center gap-1 text-xs font-bold text-indigo-400 hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-bold text-portal-text hover:underline"
             >
               Open Grading Studio <ArrowRight className="h-3.5 w-3.5" />
             </Link>
@@ -226,7 +226,7 @@ export function FacultyDashboardPage() {
                 <Link
                   key={sub.id}
                   to={`/faculty/assignments?assignment=${sub.assignment_id}`}
-                  className="flex items-center justify-between gap-3 rounded-xl border border-portal-border bg-portal-bg/60 px-4 py-3 transition hover:border-indigo-500/40"
+                  className="flex items-center justify-between gap-3 rounded-xl border border-portal-border bg-portal-bg/60 px-4 py-3 transition hover:border-portal-borderStrong"
                 >
                   <div className="min-w-0">
                     <p className="truncate text-xs font-bold text-portal-text">
@@ -260,7 +260,7 @@ export function FacultyDashboardPage() {
               <h2 className="text-base font-bold text-portal-text">Teaching Register</h2>
               <Link
                 to="/faculty/attendance"
-                className="text-xs font-bold text-cyan-400 hover:underline"
+                className="text-xs font-bold text-portal-text hover:underline"
               >
                 Mark Attendance →
               </Link>
@@ -283,13 +283,13 @@ export function FacultyDashboardPage() {
                   className="flex items-center justify-between rounded-xl border border-portal-border bg-portal-bg/60 px-4 py-3 text-xs"
                 >
                   <div className="flex items-center gap-2.5">
-                    <Clock className="h-4 w-4 text-indigo-400" />
+                    <Clock className="h-4 w-4 text-portal-text" />
                     <div>
                       <p className="font-bold text-portal-text">{slot.course}</p>
                       <p className="text-[11px] text-portal-muted">{slot.room}</p>
                     </div>
                   </div>
-                  <span className="font-mono text-[11px] font-semibold text-cyan-400">
+                  <span className="font-mono text-[11px] font-semibold text-portal-text">
                     {slot.time}
                   </span>
                 </div>
@@ -309,7 +309,7 @@ export function FacultyDashboardPage() {
               to="/faculty/announcements"
               className="flex items-center gap-2.5 rounded-xl border border-portal-border bg-portal-card p-3.5 text-xs font-bold text-portal-text hover:border-portal-borderStrong"
             >
-              <Megaphone className="h-4 w-4 text-indigo-400" /> Broadcast Alert
+              <Megaphone className="h-4 w-4 text-portal-text" /> Broadcast Alert
             </Link>
           </div>
         </div>

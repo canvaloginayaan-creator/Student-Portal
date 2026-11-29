@@ -59,7 +59,7 @@ export function FacultyTeamPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
-          <div className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-cyan-500 text-white shadow-md">
+          <div className="flex h-11 w-11 items-center justify-center rounded-full badge-obsidian ">
             <UserCog className="h-5 w-5" />
           </div>
           <div>
@@ -75,16 +75,16 @@ export function FacultyTeamPage() {
         <button
           type="button"
           onClick={() => setShowAdd(true)}
-          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 px-4 py-2.5 text-xs font-bold text-white shadow-md hover:brightness-110"
+          className="inline-flex items-center gap-2 rounded-xl btn-platinum px-4 py-2.5 text-xs font-bold "
         >
           <Plus className="h-4 w-4" /> Issue New Faculty Login
         </button>
       </div>
 
       {issuedFaculty && (
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-cyan-500/35 bg-cyan-500/10 p-4 text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-portal-borderStrong bg-portal-accentSoft p-4 text-xs">
           <div>
-            <span className="font-bold text-cyan-400">
+            <span className="font-bold text-portal-text">
               ✓ Instructor Account Created ({issuedFaculty.name}):
             </span>{' '}
             <span className="ml-2 font-mono font-bold text-portal-text">
@@ -100,7 +100,7 @@ export function FacultyTeamPage() {
               setCopied(true);
               setTimeout(() => setCopied(false), 1800);
             }}
-            className="inline-flex items-center gap-1 rounded-lg bg-cyan-500/20 px-3 py-1.5 font-bold text-cyan-300"
+            className="inline-flex items-center gap-1 rounded-lg bg-portal-accentSoft px-3 py-1.5 font-bold text-portal-text"
           >
             {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
             {copied ? 'Copied' : 'Copy Login'}
@@ -116,7 +116,7 @@ export function FacultyTeamPage() {
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-cyan-500 text-sm font-bold text-white">
+                <div className="flex h-11 w-11 items-center justify-center rounded-full badge-obsidian text-sm font-bold ">
                   {m.full_name
                     .split(' ')
                     .map((n) => n[0])
@@ -125,15 +125,15 @@ export function FacultyTeamPage() {
                 </div>
                 <div>
                   <h3 className="text-sm font-bold text-portal-text">{m.full_name}</h3>
-                  <p className="text-xs text-cyan-400 font-semibold">{m.role}</p>
+                  <p className="text-xs text-portal-text font-semibold">{m.role}</p>
                 </div>
               </div>
-              <ShieldCheck className="h-5 w-5 text-indigo-400" />
+              <ShieldCheck className="h-5 w-5 text-portal-text" />
             </div>
 
             <div className="space-y-1 text-xs text-portal-muted border-t border-portal-border pt-3">
               <p className="flex items-center gap-2 font-mono text-portal-text">
-                <Mail className="h-3.5 w-3.5 text-indigo-400" /> {m.email}
+                <Mail className="h-3.5 w-3.5 text-portal-text" /> {m.email}
               </p>
               <p>{m.department} · {m.campus}</p>
             </div>
@@ -242,7 +242,7 @@ export function FacultyTeamPage() {
                 </button>
                 <button
                   type="submit"
-                  className="rounded-xl bg-indigo-600 px-5 py-2 font-bold text-white"
+                  className="rounded-xl btn-platinum px-5 py-2 font-bold "
                 >
                   Create Faculty Account
                 </button>

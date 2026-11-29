@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { PortalProvider, usePortal } from './context/PortalContext';
 import { StudentLayout } from './components/StudentLayout';
 import { FacultyLayout } from './components/FacultyLayout';
+import { GlobalClickFeedback } from './components/ClickMotionSystem';
 
 // Student Pages
 import { StudentLoginPage } from './pages/student/StudentLoginPage';
@@ -57,6 +58,7 @@ function RequireFaculty({ children }: { children: React.ReactElement }) {
 export function App() {
   return (
     <PortalProvider>
+      <GlobalClickFeedback />
       <BrowserRouter>
         <Routes>
           {/* Public Auth Routes */}

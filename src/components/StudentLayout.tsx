@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import { usePortal } from '../context/PortalContext';
 import { BrandMark } from './BrandMark';
+import { PageTransition } from './ClickMotionSystem';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Home', icon: Home, end: true },
@@ -60,7 +61,7 @@ export function StudentLayout() {
                 <span className="text-[15px] font-bold tracking-tight text-portal-text">
                   Bano Qabil
                 </span>
-                <span className="text-[10px] font-semibold uppercase tracking-widest text-indigo-500 dark:text-indigo-400">
+                <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-portal-faint">
                   Student Portal
                 </span>
               </div>
@@ -84,20 +85,23 @@ export function StudentLayout() {
               end={end}
               onClick={() => isMobile && setMobileOpen(false)}
               className={({ isActive }) =>
-                `group flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-medium transition-all ${
+                `group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] font-medium transition-all duration-200 ${
                   isActive
-                    ? 'bg-portal-accentSoft text-indigo-600 dark:text-indigo-300 ring-1 ring-portal-accentBorder font-semibold shadow-sm'
-                    : 'text-portal-muted hover:bg-portal-cardHover hover:text-portal-text'
+                    ? 'bg-zinc-900 text-white dark:bg-white/[0.09] dark:text-white ring-1 ring-black/10 dark:ring-white/15 font-semibold shadow-sm'
+                    : 'text-portal-muted hover:bg-portal-cardHover hover:text-portal-text hover:translate-x-0.5'
                 } ${collapsed && !isMobile ? 'justify-center px-2' : ''}`
               }
               title={collapsed && !isMobile ? label : undefined}
             >
               {({ isActive }) => (
                 <>
+                  {isActive && (!collapsed || isMobile) && (
+                    <span className="absolute left-0 top-1/2 h-4 w-[3px] -translate-y-1/2 rounded-r-full bg-white dark:bg-white" />
+                  )}
                   <Icon
-                    className={`h-[18px] w-[18px] shrink-0 transition-colors ${
+                    className={`h-[18px] w-[18px] shrink-0 transition-transform duration-200 group-hover:scale-105 ${
                       isActive
-                        ? 'text-indigo-500 dark:text-indigo-400'
+                        ? 'text-white'
                         : 'text-portal-faint group-hover:text-portal-text'
                     }`}
                   />
@@ -117,7 +121,7 @@ export function StudentLayout() {
           className={({ isActive }) =>
             `flex w-full items-center justify-center gap-2.5 rounded-xl border px-3 py-2.5 text-xs font-semibold transition-all ${
               isActive
-                ? 'border-portal-accentBorder bg-portal-accentSoft text-indigo-500 dark:text-indigo-300'
+                ? 'border-portal-accentBorder bg-zinc-900 text-white dark:bg-white/10 dark:text-white'
                 : 'border-portal-border bg-portal-card text-portal-text hover:border-portal-borderStrong hover:bg-portal-cardHover'
             }`
           }
@@ -125,7 +129,7 @@ export function StudentLayout() {
           <div className="relative">
             <Bell className="h-4 w-4" />
             {unreadCount > 0 && (
-              <span className="absolute -right-1.5 -top-1.5 flex h-3.5 min-w-[14px] items-center justify-center rounded-full bg-indigo-500 px-1 text-[9px] font-bold text-white">
+              <span className="absolute -right-1.5 -top-1.5 flex h-3.5 min-w-[14px] items-center justify-center rounded-full bg-white text-black dark:bg-white dark:text-black px-1 text-[9px] font-extrabold ring-1 ring-black">
                 {unreadCount}
               </span>
             )}
@@ -140,20 +144,20 @@ export function StudentLayout() {
         >
           {theme === 'dark' ? (
             <>
-              <Sun className="h-4 w-4 text-amber-400" />
+              <Sun className="h-4 w-4 text-zinc-300 transition-transform duration-300 hover:rotate-45" />
               {(!collapsed || isMobile) && <span>Light mode</span>}
             </>
           ) : (
             <>
-              <Moon className="h-4 w-4 text-indigo-600" />
-              {(!collapsed || isMobile) && <span>Dark mode</span>}
+              <Moon className="h-4 w-4 text-zinc-900 transition-transform duration-300 hover:-rotate-12" />
+              {(!collapsed || isMobile) && <span>Black mode</span>}
             </>
           )}
         </button>
 
         <Link
           to="/faculty"
-          className="flex w-full items-center justify-center gap-2 rounded-xl border border-indigo-500/20 bg-indigo-500/5 px-3 py-2 text-[11.5px] font-semibold text-indigo-500 dark:text-indigo-300 transition-all hover:bg-indigo-500/15"
+          className="flex w-full items-center justify-center gap-2 rounded-xl border border-portal-border bg-portal-elevated/60 px-3 py-2 text-[11.5px] font-semibold text-portal-muted transition-all hover:border-portal-borderStrong hover:text-portal-text"
           title="Open Faculty Portal"
         >
           <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
@@ -176,7 +180,7 @@ export function StudentLayout() {
     <div className="flex min-h-screen bg-portal-bg text-portal-text">
       {/* Desktop Sidebar */}
       <aside
-        className={`relative hidden md:block shrink-0 transition-all duration-200 ${
+        className={`relative hidden md:block shrink-0 transition-[width] duration-300 ease-out-expo ${
           collapsed ? 'w-[76px]' : 'w-[244px]'
         }`}
       >
@@ -185,7 +189,7 @@ export function StudentLayout() {
           <button
             type="button"
             onClick={() => setCollapsed((c) => !c)}
-            className="absolute -right-3 top-7 z-20 flex h-6 w-6 items-center justify-center rounded-full border border-portal-border bg-portal-card text-portal-muted shadow-md hover:text-portal-text"
+            className="absolute -right-3 top-7 z-20 flex h-6 w-6 items-center justify-center rounded-full border border-portal-border bg-portal-card text-portal-muted shadow-md hover:border-portal-borderStrong hover:text-portal-text"
             aria-label="Toggle sidebar"
           >
             {collapsed ? (
@@ -199,7 +203,7 @@ export function StudentLayout() {
 
       {/* Mobile Top Bar */}
       <div className="flex flex-1 flex-col min-w-0">
-        <header className="sticky top-0 z-30 flex items-center justify-between border-b border-portal-border bg-portal-sidebar/90 px-4 py-3 backdrop-blur-md md:hidden">
+        <header className="sticky top-0 z-30 flex items-center justify-between border-b border-portal-border bg-portal-sidebar/90 px-4 py-3 backdrop-blur-xl md:hidden">
           <div className="flex items-center gap-2.5">
             <button
               type="button"
@@ -218,7 +222,7 @@ export function StudentLayout() {
             >
               <Bell className="h-4 w-4" />
               {unreadCount > 0 && (
-                <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full bg-indigo-500" />
+                <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full bg-white ring-2 ring-black" />
               )}
             </Link>
           </div>
@@ -228,7 +232,7 @@ export function StudentLayout() {
         {mobileOpen && (
           <div className="fixed inset-0 z-50 flex md:hidden">
             <div
-              className="fixed inset-0 bg-black/60 backdrop-blur-xs"
+              className="fixed inset-0 bg-black/80 backdrop-blur-sm"
               onClick={() => setMobileOpen(false)}
             />
             <div className="relative z-10 w-64 max-w-[80vw]">
@@ -239,10 +243,12 @@ export function StudentLayout() {
 
         {/* Main Content Canvas */}
         <main className="relative flex-1 overflow-x-hidden">
-          {/* Ambient aesthetic top glow */}
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-gradient-to-b from-indigo-500/[0.06] via-violet-500/[0.02] to-transparent" />
+          {/* Subtle Obsidian radial spotlight */}
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-[radial-gradient(ellipse_60%_50%_at_50%_-15%,rgba(255,255,255,0.055),transparent)]" />
           <div className="relative mx-auto w-full max-w-4xl px-4 py-7 sm:px-8 sm:py-10">
-            <Outlet />
+            <PageTransition>
+              <Outlet />
+            </PageTransition>
           </div>
         </main>
       </div>

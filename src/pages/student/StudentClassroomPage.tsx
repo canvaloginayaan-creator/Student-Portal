@@ -109,7 +109,7 @@ export function StudentClassroomPage() {
           : 'All caught up',
       to: '/classroom/assignments',
       icon: ClipboardCheck,
-      tone: 'text-indigo-500 dark:text-indigo-400 bg-portal-accentSoft',
+      tone: 'text-zinc-800 dark:text-zinc-200 bg-portal-accentSoft',
     },
     {
       title: 'Quiz',
@@ -119,7 +119,7 @@ export function StudentClassroomPage() {
           : `${stats.quizzesCompleted} completed`,
       to: '/classroom/quizzes',
       icon: HelpCircle,
-      tone: 'text-cyan-500 dark:text-cyan-400 bg-cyan-500/10',
+      tone: 'text-zinc-800 dark:text-zinc-200 bg-portal-accentSoft',
     },
     {
       title: 'Attendance',
@@ -134,14 +134,14 @@ export function StudentClassroomPage() {
         stats.forumCount > 0 ? `${stats.forumCount} active threads` : 'Start the conversation',
       to: '/classroom/forum',
       icon: MessageSquare,
-      tone: 'text-violet-500 dark:text-violet-400 bg-violet-500/10',
+      tone: 'text-zinc-800 dark:text-zinc-200 bg-portal-accentSoft',
     },
     {
       title: 'Progress Report',
       subtitle: `Overall ${stats.overallPct}%`,
       to: '/classroom/progress-report',
       icon: FileBarChart2,
-      tone: 'text-indigo-500 dark:text-indigo-400 bg-portal-accentSoft',
+      tone: 'text-zinc-800 dark:text-zinc-200 bg-portal-accentSoft',
     },
     {
       title: `${stats.studyGuidesCount} Study Guide${stats.studyGuidesCount === 1 ? '' : 's'}`,
@@ -156,7 +156,7 @@ export function StudentClassroomPage() {
     <div className="space-y-6">
       {/* Header */}
       <div className="flex items-center gap-3.5">
-        <div className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-md shadow-indigo-500/25">
+        <div className="flex h-11 w-11 items-center justify-center rounded-full badge-obsidian ">
           <MonitorPlay className="h-5 w-5" />
         </div>
         <div>
@@ -167,7 +167,7 @@ export function StudentClassroomPage() {
 
       {/* Batch Subheader */}
       <div className="flex items-center gap-2 pt-1">
-        <GraduationCap className="h-4 w-4 text-indigo-500 dark:text-indigo-400" />
+        <GraduationCap className="h-4 w-4 text-zinc-800 dark:text-zinc-200" />
         <h2 className="text-base font-bold text-portal-text">
           {currentBatch?.batch_name || 'BanoQabil 5.0 Fall Session'}
         </h2>
@@ -176,7 +176,7 @@ export function StudentClassroomPage() {
       {/* 3-Row Class Info Card */}
       <div className="divide-y divide-portal-border rounded-2xl border border-portal-border bg-portal-card shadow-portal">
         <div className="flex items-center gap-4 p-5">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl badge-obsidian ">
             <User className="h-5 w-5" />
           </div>
           <div>
@@ -188,7 +188,7 @@ export function StudentClassroomPage() {
         </div>
 
         <div className="flex items-center gap-4 p-5">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl badge-obsidian ">
             <Clock className="h-5 w-5" />
           </div>
           <div>
@@ -201,12 +201,12 @@ export function StudentClassroomPage() {
         </div>
 
         <div className="flex items-center gap-4 p-5">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl badge-obsidian ">
             <BookOpen className="h-5 w-5" />
           </div>
           <div>
             <p className="text-xs text-portal-muted">Course</p>
-            <p className="text-sm font-bold text-indigo-500 dark:text-indigo-400">
+            <p className="text-sm font-bold text-zinc-800 dark:text-zinc-200">
               {currentBatch?.course_title || 'Frontend Web Development'}
             </p>
           </div>
@@ -225,7 +225,7 @@ export function StudentClassroomPage() {
               <Icon className="h-5 w-5" />
             </div>
             <div className="min-w-0">
-              <p className="truncate text-sm font-bold text-portal-text group-hover:text-indigo-500 dark:group-hover:text-indigo-300 transition-colors">
+              <p className="truncate text-sm font-bold text-portal-text group-hover:text-zinc-950 dark:group-hover:text-white transition-colors">
                 {title}
               </p>
               <p className="truncate text-xs text-portal-muted mt-0.5">{subtitle}</p>

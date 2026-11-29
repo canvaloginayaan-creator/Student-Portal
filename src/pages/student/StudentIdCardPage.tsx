@@ -77,9 +77,9 @@ export function StudentIdCardPage() {
 
   return (
     <div className="space-y-8">
-      {/* Header (matches Screenshot 7) */}
+      {/* Header */}
       <div className="flex items-center gap-3.5">
-        <div className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-md">
+        <div className="badge-obsidian flex h-11 w-11 items-center justify-center rounded-full">
           <CreditCard className="h-5 w-5" />
         </div>
         <div>
@@ -88,27 +88,27 @@ export function StudentIdCardPage() {
         </div>
       </div>
 
-      {/* Centered Vertical Official ID Card */}
+      {/* Centered Vertical Official ID Card — Executive Jet Black & Platinum Edition */}
       <div className="flex flex-col items-center">
         <div
           ref={cardRef}
-          className="w-full max-w-[360px] overflow-hidden rounded-3xl border border-indigo-500/30 bg-white text-slate-900 shadow-2xl"
+          className="w-full max-w-[360px] overflow-hidden rounded-3xl border border-white/15 bg-white text-zinc-900 shadow-2xl transition-transform duration-300 hover:scale-[1.01]"
         >
-          {/* Card Top Royal-Indigo Banner */}
-          <div className="flex items-center justify-between bg-gradient-to-r from-[#1E1B4B] via-[#312E81] to-[#4338CA] px-6 py-5 text-white">
+          {/* Card Top Jet-Black Banner */}
+          <div className="flex items-center justify-between bg-gradient-to-r from-[#050505] via-[#111113] to-[#1f1f23] px-6 py-5 text-white">
             <BrandMark variant="white" size="md" />
             <div className="text-right">
               <h2 className="text-lg font-extrabold tracking-tight">Student ID Card</h2>
-              <p className="text-xs text-indigo-200">Bano Qabil</p>
-              <span className="mt-1.5 inline-block rounded-full bg-white/15 px-3 py-0.5 text-[10px] font-bold text-white ring-1 ring-white/25">
+              <p className="text-xs text-zinc-400">Bano Qabil</p>
+              <span className="mt-1.5 inline-block rounded-full bg-white/10 px-3 py-0.5 text-[10px] font-bold text-white ring-1 ring-white/20">
                 {currentBatch?.batch_name || 'BanoQabil 5.0 Fall Session'}
               </span>
             </div>
           </div>
 
           {/* Student Photo & ID Row */}
-          <div className="flex items-center gap-4 bg-indigo-50/70 px-6 py-4 border-b border-slate-100">
-            <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-indigo-200 bg-indigo-100/70 text-indigo-600">
+          <div className="flex items-center gap-4 bg-zinc-50 px-6 py-4 border-b border-zinc-200/80">
+            <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-100 text-zinc-800">
               {student?.avatar_url ? (
                 <img
                   src={student.avatar_url}
@@ -120,10 +120,10 @@ export function StudentIdCardPage() {
               )}
             </div>
             <div>
-              <h3 className="text-base font-extrabold text-slate-900">
+              <h3 className="text-base font-extrabold text-zinc-900">
                 {student?.full_name || 'Syed Muhammad Aayan'}
               </h3>
-              <span className="mt-1 inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-white px-2.5 py-0.5 font-mono text-xs font-bold text-indigo-700">
+              <span className="mt-1 inline-flex items-center gap-1.5 rounded-full border border-zinc-300 bg-white px-2.5 py-0.5 font-mono text-xs font-bold text-zinc-900">
                 <CreditCard className="h-3 w-3" />
                 {student?.student_id || '504096'}
               </span>
@@ -134,65 +134,65 @@ export function StudentIdCardPage() {
           <div className="space-y-4 px-6 py-5 text-xs">
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <span className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                  <BookOpen className="h-3 w-3 text-indigo-500" /> Course
+                <span className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+                  <BookOpen className="h-3 w-3 text-zinc-700" /> Course
                 </span>
-                <p className="mt-1 font-bold text-slate-900 leading-snug">
+                <p className="mt-1 font-bold text-zinc-900 leading-snug">
                   {currentBatch?.course_title || 'Frontend Web Development'}
                 </p>
               </div>
               <div>
-                <span className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                  <Layers className="h-3 w-3 text-indigo-500" /> Batch
+                <span className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+                  <Layers className="h-3 w-3 text-zinc-700" /> Batch
                 </span>
-                <p className="mt-1 font-bold text-slate-900 leading-snug">
+                <p className="mt-1 font-bold text-zinc-900 leading-snug">
                   {currentBatch?.batch_name || 'BanoQabil 5.0 Fall Session'}
                 </p>
               </div>
             </div>
 
             <div>
-              <span className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                <Building2 className="h-3 w-3 text-indigo-500" /> Campus
+              <span className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+                <Building2 className="h-3 w-3 text-zinc-700" /> Campus
               </span>
-              <p className="mt-1 font-bold text-slate-900">
+              <p className="mt-1 font-bold text-zinc-900">
                 {currentBatch?.campus || 'Anjuman Complex Campus (Sakhi Hasan)'}
               </p>
             </div>
 
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <span className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                  <Calendar className="h-3 w-3 text-indigo-500" /> Class Days
+                <span className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+                  <Calendar className="h-3 w-3 text-zinc-700" /> Class Days
                 </span>
-                <p className="mt-1 font-bold text-slate-900">
+                <p className="mt-1 font-bold text-zinc-900">
                   {currentBatch?.class_days || 'Sat-Sun'}
                 </p>
               </div>
               <div>
-                <span className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                  <Clock className="h-3 w-3 text-indigo-500" /> Class Time
+                <span className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+                  <Clock className="h-3 w-3 text-zinc-700" /> Class Time
                 </span>
-                <p className="mt-1 font-bold text-slate-900">
+                <p className="mt-1 font-bold text-zinc-900">
                   {currentBatch?.class_time || '6:00 PM - 8:00 PM'}
                 </p>
               </div>
             </div>
 
-            <div className="border-b border-dashed border-slate-200 pb-4">
-              <span className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                <Calendar className="h-3 w-3 text-indigo-500" /> Class Start
+            <div className="border-b border-dashed border-zinc-200 pb-4">
+              <span className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+                <Calendar className="h-3 w-3 text-zinc-700" /> Class Start
               </span>
-              <p className="mt-1 font-bold text-slate-900">
+              <p className="mt-1 font-bold text-zinc-900">
                 {currentBatch?.class_start_card || '12 September 2026'}
               </p>
             </div>
           </div>
 
-          {/* Card Bottom Banner */}
-          <div className="bg-gradient-to-r from-[#1E1B4B] via-[#312E81] to-[#4338CA] px-5 py-3.5 text-center text-[10px] text-indigo-100">
+          {/* Card Bottom Jet-Black Banner */}
+          <div className="bg-gradient-to-r from-[#050505] via-[#111113] to-[#1f1f23] px-5 py-3.5 text-center text-[10px] text-zinc-200">
             <p>Generated on {generatedDate}</p>
-            <p className="mt-0.5 text-indigo-200/80">
+            <p className="mt-0.5 text-zinc-400">
               www.banoqabil.pk | banoqabil.khi@alkhidmat.com
             </p>
           </div>
@@ -204,7 +204,7 @@ export function StudentIdCardPage() {
             type="button"
             disabled={downloading !== null}
             onClick={handleDownloadPdf}
-            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-5 py-3 text-xs font-bold text-white shadow-lg shadow-indigo-500/25 hover:brightness-110 disabled:opacity-60"
+            className="btn-platinum inline-flex items-center gap-2 rounded-xl px-5 py-3 text-xs font-bold disabled:opacity-60"
           >
             <FileDown className="h-4 w-4" />
             {downloading === 'pdf' ? 'Generating PDF...' : 'Download PDF'}
@@ -216,7 +216,7 @@ export function StudentIdCardPage() {
             onClick={handleDownloadImage}
             className="inline-flex items-center gap-2 rounded-xl border border-portal-border bg-portal-card px-5 py-3 text-xs font-bold text-portal-text hover:border-portal-borderStrong hover:bg-portal-cardHover disabled:opacity-60"
           >
-            <ImageDown className="h-4 w-4 text-indigo-400" />
+            <ImageDown className="h-4 w-4 text-portal-muted" />
             {downloading === 'img' ? 'Rendering...' : 'Download Image'}
           </button>
         </div>

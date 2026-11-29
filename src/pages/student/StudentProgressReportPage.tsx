@@ -172,7 +172,7 @@ export function StudentProgressReportPage() {
         >
           <ArrowLeft className="h-4 w-4" />
         </button>
-        <div className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-md">
+        <div className="flex h-11 w-11 items-center justify-center rounded-full badge-obsidian ">
           <FileBarChart2 className="h-5 w-5" />
         </div>
         <div>
@@ -215,7 +215,7 @@ export function StudentProgressReportPage() {
                   />
                   <defs>
                     <linearGradient id="scoreGrad" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stopColor="#6366f1" />
+                      <stop offset="0%" stopColor="#e4e4e7" />
                       <stop offset="100%" stopColor="#10b981" />
                     </linearGradient>
                   </defs>
@@ -295,11 +295,11 @@ export function StudentProgressReportPage() {
               </div>
 
               <div
-                className="pointer-events-none absolute inset-x-0 flex items-center gap-2 text-[10px] text-indigo-400/80"
+                className="pointer-events-none absolute inset-x-0 flex items-center gap-2 text-[10px] text-portal-text"
                 style={{ top: '44%' }}
               >
                 <span className="w-6">60</span>
-                <div className="h-px flex-1 border-t border-dashed border-indigo-400/50" />
+                <div className="h-px flex-1 border-t border-dashed border-zinc-500/60" />
               </div>
 
               <div className="pointer-events-none absolute inset-x-0 bottom-6 flex items-center gap-2 text-[10px] text-portal-faint">
@@ -330,7 +330,7 @@ export function StudentProgressReportPage() {
                         <div
                           className={`w-6 sm:w-7 rounded-t-md transition-all group-hover:brightness-110 ${
                             item.status === 'Pass'
-                              ? 'bg-gradient-to-t from-indigo-600 to-emerald-400'
+                              ? 'bg-gradient-to-t from-zinc-500 to-emerald-400'
                               : 'bg-gradient-to-t from-rose-600 to-rose-400'
                           }`}
                           style={{ height: `${Math.max(8, pct)}%` }}
@@ -340,7 +340,7 @@ export function StudentProgressReportPage() {
                           ⏳
                         </div>
                       )}
-                      <span className="mt-2 font-mono text-[10px] font-semibold text-portal-muted group-hover:text-indigo-400">
+                      <span className="mt-2 font-mono text-[10px] font-semibold text-portal-muted group-hover:text-portal-text">
                         {item.code}
                       </span>
                     </Link>
@@ -360,7 +360,7 @@ export function StudentProgressReportPage() {
                 <span className="h-2.5 w-2.5 rounded-xs bg-amber-400/70" /> Pending
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="w-4 border-t border-dashed border-indigo-400" /> Pass mark (60%)
+                <span className="w-4 border-t border-dashed border-zinc-400" /> Pass mark (60%)
               </span>
             </div>
           </div>
@@ -395,7 +395,7 @@ export function StudentProgressReportPage() {
               )}
               {stillToComeMarks > 0 && (
                 <div
-                  className="bg-indigo-500/35"
+                  className="bg-portal-accentSoft"
                   style={{ width: `${(stillToComeMarks / grandTotalMarks) * 100}%` }}
                 />
               )}
@@ -415,7 +415,7 @@ export function StudentProgressReportPage() {
                 Awaiting grading <strong className="text-portal-text">{awaitingMarks}</strong>
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-xs bg-indigo-400/50" />
+                <span className="h-2.5 w-2.5 rounded-xs bg-zinc-400/50" />
                 Still to come <strong className="text-portal-text">{stillToComeMarks}</strong>
               </span>
             </div>
@@ -443,7 +443,7 @@ export function StudentProgressReportPage() {
                     }}
                     className={`rounded-lg px-3 py-1 text-xs font-semibold transition ${
                       filter === key
-                        ? 'bg-portal-elevated text-indigo-500 dark:text-indigo-300 ring-1 ring-portal-accentBorder'
+                        ? 'bg-portal-elevated text-zinc-900 dark:text-zinc-100 ring-1 ring-portal-accentBorder'
                         : 'text-portal-muted hover:bg-portal-card'
                     }`}
                   >
@@ -475,7 +475,7 @@ export function StudentProgressReportPage() {
                         ? 'border-l-rose-500'
                         : item.status === 'Pending'
                         ? 'border-l-amber-500'
-                        : 'border-l-indigo-500'
+                        : 'border-l-zinc-900 dark:border-l-white'
                     } bg-portal-card p-4 sm:p-5 transition hover:bg-portal-cardHover`}
                   >
                     <div className="flex items-center gap-3.5 min-w-0">
@@ -515,7 +515,7 @@ export function StudentProgressReportPage() {
                           </span>
                         </div>
                         {item.feedback && (
-                          <p className="mt-1 truncate text-xs text-cyan-400">
+                          <p className="mt-1 truncate text-xs text-portal-text">
                             Feedback: &ldquo;{item.feedback}&rdquo;
                           </p>
                         )}
@@ -562,7 +562,7 @@ export function StudentProgressReportPage() {
                     onClick={() => setPage(idx + 1)}
                     className={`h-8 w-8 rounded-lg text-xs font-bold ${
                       page === idx + 1
-                        ? 'bg-indigo-600 text-white'
+                        ? 'btn-platinum '
                         : 'border border-portal-border bg-portal-card text-portal-muted'
                     }`}
                   >

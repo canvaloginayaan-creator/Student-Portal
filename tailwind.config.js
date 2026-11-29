@@ -1,3 +1,5 @@
+import colors from 'tailwindcss/colors';
+
 /** @type {import('tailwindcss').Config} */
 export default {
   darkMode: 'class',
@@ -10,6 +12,8 @@ export default {
         mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       colors: {
+        // Strip blue tint from slate across the whole UI -> pure neutral zinc/carbon
+        slate: colors.zinc,
         portal: {
           bg: 'var(--portal-bg)',
           sidebar: 'var(--portal-sidebar)',
@@ -29,7 +33,11 @@ export default {
       },
       boxShadow: {
         portal: 'var(--portal-shadow)',
-        glow: '0 0 32px -8px rgba(99, 102, 241, 0.35)',
+        glow: '0 0 32px -8px rgba(255, 255, 255, 0.22)',
+      },
+      transitionTimingFunction: {
+        'out-expo': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        spring: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
       },
     },
   },

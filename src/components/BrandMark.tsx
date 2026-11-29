@@ -12,10 +12,10 @@ export function BrandMark({
 
   return (
     <div
-      className={`${dims} relative flex shrink-0 items-center justify-center rounded-xl ${
+      className={`${dims} relative flex shrink-0 items-center justify-center rounded-xl transition-transform duration-200 group-hover:scale-105 ${
         variant === 'white'
-          ? 'bg-white/15 text-white ring-1 ring-white/25'
-          : 'bg-gradient-to-br from-indigo-500 via-violet-500 to-cyan-400 text-white shadow-md shadow-indigo-500/25'
+          ? 'bg-white/[0.08] text-white ring-1 ring-white/20 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12)]'
+          : 'bg-zinc-950 text-white dark:bg-white dark:text-black ring-1 ring-black/10 dark:ring-white/25 shadow-[0_0_20px_-4px_rgba(255,255,255,0.22)]'
       }`}
     >
       <svg

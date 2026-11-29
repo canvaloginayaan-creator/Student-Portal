@@ -50,7 +50,7 @@ export function FacultyAnnouncementsPage() {
   return (
     <div className="space-y-6">
       <div className="flex items-center gap-3.5">
-        <div className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-md">
+        <div className="flex h-11 w-11 items-center justify-center rounded-full badge-obsidian ">
           <Megaphone className="h-5 w-5" />
         </div>
         <div>
@@ -149,7 +149,7 @@ export function FacultyAnnouncementsPage() {
           <button
             type="submit"
             disabled={sending}
-            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-6 py-2.5 font-bold text-white shadow-md hover:brightness-110"
+            className="inline-flex items-center gap-2 rounded-xl btn-platinum px-6 py-2.5 font-bold "
           >
             <Send className="h-3.5 w-3.5" />
             {sending ? 'Broadcasting...' : 'Broadcast Notification'}

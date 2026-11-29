@@ -20,7 +20,7 @@ export function StudentCoursesPage() {
     <div className="space-y-6">
       {/* Header (matches Screenshot 4) */}
       <div className="flex items-center gap-3.5">
-        <div className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-md">
+        <div className="flex h-11 w-11 items-center justify-center rounded-full badge-obsidian ">
           <BookOpen className="h-5 w-5" />
         </div>
         <div>
@@ -49,7 +49,7 @@ export function StudentCoursesPage() {
                 <div
                   key={en.id}
                   className={`rounded-2xl border border-portal-border border-l-4 ${
-                    isFailed ? 'border-l-rose-500' : 'border-l-indigo-500'
+                    isFailed ? 'border-l-rose-500' : 'border-l-zinc-900 dark:border-l-white'
                   } bg-portal-card p-6 shadow-portal`}
                 >
                   <div className="flex items-start gap-4">
@@ -57,7 +57,7 @@ export function StudentCoursesPage() {
                       className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${
                         isFailed
                           ? 'bg-rose-500/15 text-rose-400'
-                          : 'bg-portal-accentSoft text-indigo-400'
+                          : 'bg-portal-accentSoft text-portal-text'
                       }`}
                     >
                       <BookOpen className="h-5 w-5" />

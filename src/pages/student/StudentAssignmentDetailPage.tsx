@@ -80,7 +80,7 @@ export function StudentAssignmentDetailPage() {
         <p className="text-sm font-semibold">Assignment not found</p>
         <button
           onClick={() => navigate('/classroom/assignments')}
-          className="mt-3 text-xs text-indigo-400 underline"
+          className="mt-3 text-xs text-portal-text underline"
         >
           Back to Assignments
         </button>
@@ -159,7 +159,7 @@ export function StudentAssignmentDetailPage() {
         >
           <ArrowLeft className="h-4 w-4" />
         </button>
-        <div className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-md">
+        <div className="flex h-11 w-11 items-center justify-center rounded-full badge-obsidian ">
           <Award className="h-5 w-5" />
         </div>
         <div>
@@ -172,15 +172,15 @@ export function StudentAssignmentDetailPage() {
 
       {/* Instructor Grade Card (if Graded!) */}
       {isGraded && submission && (
-        <div className="rounded-2xl border border-cyan-500/35 bg-gradient-to-r from-cyan-500/10 via-indigo-500/10 to-transparent p-6 shadow-portal">
+        <div className="rounded-2xl border border-portal-borderStrong bg-gradient-to-r from-white/[0.06] via-zinc-500/[0.03] to-transparent p-6 shadow-portal">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-cyan-500/20 px-3 py-1 text-xs font-bold text-cyan-400">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-portal-accentSoft px-3 py-1 text-xs font-bold text-portal-text">
                 <Award className="h-3.5 w-3.5" /> Graded by Instructor
               </span>
               <h2 className="mt-2 text-2xl font-extrabold text-portal-text">
                 {submission.marks_obtained} / {assignment.total_marks} marks{' '}
-                <span className="text-base font-semibold text-indigo-400">
+                <span className="text-base font-semibold text-portal-text">
                   ({Math.round((Number(submission.marks_obtained) / assignment.total_marks) * 100)}%)
                 </span>
               </h2>
@@ -213,7 +213,7 @@ export function StudentAssignmentDetailPage() {
               submission
                 ? 'bg-emerald-500/15 text-emerald-500 dark:text-emerald-300 ring-1 ring-emerald-500/30'
                 : canSubmit
-                ? 'bg-indigo-500/15 text-indigo-500 dark:text-indigo-300 ring-1 ring-indigo-500/30'
+                ? 'bg-portal-accentSoft text-zinc-900 dark:text-zinc-100 ring-1 ring-zinc-900/15 dark:ring-white/20'
                 : 'bg-rose-500/15 text-rose-400 ring-1 ring-rose-500/30'
             }`}
           >
@@ -233,7 +233,7 @@ export function StudentAssignmentDetailPage() {
               href={assignment.reference_url}
               target="_blank"
               rel="noreferrer"
-              className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-500 dark:text-indigo-400 hover:underline break-all"
+              className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-800 dark:text-zinc-200 hover:underline break-all"
             >
               <ExternalLink className="h-3.5 w-3.5 shrink-0" />
               {assignment.reference_url}
@@ -247,9 +247,9 @@ export function StudentAssignmentDetailPage() {
                 target="_blank"
                 rel="noreferrer"
                 download={assignment.attachment_name || true}
-                className="inline-flex items-center gap-2 rounded-xl border border-portal-border bg-portal-cardHover px-3.5 py-2 text-xs font-semibold text-portal-text hover:border-indigo-500/40"
+                className="inline-flex items-center gap-2 rounded-xl border border-portal-border bg-portal-cardHover px-3.5 py-2 text-xs font-semibold text-portal-text hover:border-portal-borderStrong"
               >
-                <Paperclip className="h-3.5 w-3.5 text-indigo-400" />
+                <Paperclip className="h-3.5 w-3.5 text-portal-text" />
                 Instructor Resource: {assignment.attachment_name || 'Download Attachment'}
               </a>
             </div>
@@ -298,7 +298,7 @@ export function StudentAssignmentDetailPage() {
                     href={submission.live_url}
                     target="_blank"
                     rel="noreferrer"
-                    className="font-medium text-indigo-500 dark:text-indigo-400 hover:underline break-all"
+                    className="font-medium text-zinc-800 dark:text-zinc-200 hover:underline break-all"
                   >
                     {submission.live_url}
                   </a>
@@ -311,7 +311,7 @@ export function StudentAssignmentDetailPage() {
                     href={submission.repo_url}
                     target="_blank"
                     rel="noreferrer"
-                    className="font-medium text-indigo-500 dark:text-indigo-400 hover:underline break-all"
+                    className="font-medium text-zinc-800 dark:text-zinc-200 hover:underline break-all"
                   >
                     {submission.repo_url}
                   </a>
@@ -324,7 +324,7 @@ export function StudentAssignmentDetailPage() {
                     target="_blank"
                     rel="noreferrer"
                     download={submission.file_name || true}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-500/10 px-2.5 py-1.5 font-semibold text-indigo-400 hover:bg-indigo-500/20"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-portal-accentSoft px-2.5 py-1.5 font-semibold text-portal-text hover:bg-portal-accentSoft"
                   >
                     <FileCheck className="h-3.5 w-3.5" />
                     Uploaded File: {submission.file_name || 'View Attachment'}
@@ -351,8 +351,8 @@ export function StudentAssignmentDetailPage() {
             </div>
 
             {/* File Upload Dropzone */}
-            <label className="flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-portal-borderStrong bg-portal-bg/50 px-6 py-6 text-center transition hover:border-indigo-500 hover:bg-portal-accentSoft/30">
-              <UploadCloud className="h-8 w-8 text-indigo-500 dark:text-indigo-400" />
+            <label className="flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-portal-borderStrong bg-portal-bg/50 px-6 py-6 text-center transition hover:border-portal-borderStrong hover:bg-portal-accentSoft/30">
+              <UploadCloud className="h-8 w-8 text-zinc-800 dark:text-zinc-200" />
               <span className="mt-2 text-xs font-semibold text-portal-text">
                 {uploading
                   ? 'Uploading file to Supabase Storage...'
@@ -381,7 +381,7 @@ export function StudentAssignmentDetailPage() {
                   value={repoUrl}
                   onChange={(e) => setRepoUrl(e.target.value)}
                   placeholder="https://github.com/username/project"
-                  className="w-full rounded-xl border border-portal-border bg-portal-bg px-3.5 py-2.5 text-xs text-portal-text focus:border-indigo-500 focus:outline-none"
+                  className="w-full rounded-xl border border-portal-border bg-portal-bg px-3.5 py-2.5 text-xs text-portal-text focus:border-zinc-900 dark:focus:border-white/50 focus:outline-none"
                 />
               </div>
               <div>
@@ -393,7 +393,7 @@ export function StudentAssignmentDetailPage() {
                   value={liveUrl}
                   onChange={(e) => setLiveUrl(e.target.value)}
                   placeholder="https://your-project.vercel.app"
-                  className="w-full rounded-xl border border-portal-border bg-portal-bg px-3.5 py-2.5 text-xs text-portal-text focus:border-indigo-500 focus:outline-none"
+                  className="w-full rounded-xl border border-portal-border bg-portal-bg px-3.5 py-2.5 text-xs text-portal-text focus:border-zinc-900 dark:focus:border-white/50 focus:outline-none"
                 />
               </div>
             </div>
@@ -407,14 +407,14 @@ export function StudentAssignmentDetailPage() {
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Any notes, credentials, or features you built..."
-                className="w-full rounded-xl border border-portal-border bg-portal-bg px-3.5 py-2.5 text-xs text-portal-text focus:border-indigo-500 focus:outline-none"
+                className="w-full rounded-xl border border-portal-border bg-portal-bg px-3.5 py-2.5 text-xs text-portal-text focus:border-zinc-900 dark:focus:border-white/50 focus:outline-none"
               />
             </div>
 
             <button
               type="submit"
               disabled={submitting || uploading}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-6 py-3 text-xs font-bold text-white shadow-lg shadow-indigo-500/25 transition hover:from-indigo-500 hover:to-violet-500 disabled:opacity-60"
+              className="inline-flex items-center justify-center gap-2 rounded-xl btn-platinum px-6 py-3 text-xs font-bold  disabled:opacity-60"
             >
               <Send className="h-3.5 w-3.5" />
               {submitting

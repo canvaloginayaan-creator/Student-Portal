@@ -52,7 +52,7 @@ export function FacultyRequestsComplaintsPage() {
   return (
     <div className="space-y-8">
       <div className="flex items-center gap-3.5">
-        <div className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-md">
+        <div className="flex h-11 w-11 items-center justify-center rounded-full badge-obsidian ">
           <Inbox className="h-5 w-5" />
         </div>
         <div>
@@ -85,12 +85,12 @@ export function FacultyRequestsComplaintsPage() {
                   <span className="font-bold text-portal-text">
                     {r.student?.full_name || 'Student'}
                   </span>{' '}
-                  <span className="font-mono text-indigo-400">
+                  <span className="font-mono text-portal-text">
                     #{r.student?.student_id}
                   </span>{' '}
-                  · <span className="text-cyan-400 font-semibold">{r.request_type}</span>
+                  · <span className="text-portal-text font-semibold">{r.request_type}</span>
                 </div>
-                <span className="rounded-full bg-portal-accentSoft px-3 py-0.5 font-bold text-indigo-400">
+                <span className="rounded-full bg-portal-accentSoft px-3 py-0.5 font-bold text-portal-text">
                   {r.status}
                 </span>
               </div>
@@ -149,12 +149,12 @@ export function FacultyRequestsComplaintsPage() {
                   <span className="font-bold text-portal-text">
                     {c.student?.full_name || 'Student'}
                   </span>{' '}
-                  <span className="font-mono text-indigo-400">
+                  <span className="font-mono text-portal-text">
                     #{c.student?.student_id}
                   </span>{' '}
                   · <span className="text-amber-400 font-semibold">{c.category}</span>
                 </div>
-                <span className="rounded-full bg-portal-accentSoft px-3 py-0.5 font-bold text-indigo-400">
+                <span className="rounded-full bg-portal-accentSoft px-3 py-0.5 font-bold text-portal-text">
                   {c.status}
                 </span>
               </div>

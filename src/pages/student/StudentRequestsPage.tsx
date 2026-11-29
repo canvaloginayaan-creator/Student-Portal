@@ -58,7 +58,7 @@ export function StudentRequestsPage() {
       {/* Header (matches Screenshot 9) */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
-          <div className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-md">
+          <div className="flex h-11 w-11 items-center justify-center rounded-full badge-obsidian ">
             <ClipboardList className="h-5 w-5" />
           </div>
           <div>
@@ -74,7 +74,7 @@ export function StudentRequestsPage() {
           onClick={() => setOpenModal(true)}
           className="inline-flex items-center gap-2 rounded-xl border border-portal-border bg-portal-card px-4 py-2.5 text-xs font-bold text-portal-text transition hover:border-portal-borderStrong hover:bg-portal-cardHover"
         >
-          <Plus className="h-4 w-4 text-indigo-400" /> Request Course/Campus Change
+          <Plus className="h-4 w-4 text-portal-text" /> Request Course/Campus Change
         </button>
       </div>
 
@@ -154,7 +154,7 @@ export function StudentRequestsPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="rounded-xl bg-indigo-600 px-5 py-2 text-xs font-bold text-white hover:bg-indigo-500"
+                  className="rounded-xl btn-platinum px-5 py-2 text-xs font-bold "
                 >
                   {submitting ? 'Submitting...' : 'Submit Request'}
                 </button>
@@ -170,7 +170,7 @@ export function StudentRequestsPage() {
         </div>
       ) : requests.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-20 text-center">
-          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-portal-accentSoft text-indigo-400">
+          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-portal-accentSoft text-portal-text">
             <ClipboardList className="h-7 w-7" />
           </div>
           <h2 className="mt-5 text-base font-bold text-portal-text">Nothing here yet</h2>
@@ -186,7 +186,7 @@ export function StudentRequestsPage() {
               className="rounded-2xl border border-portal-border bg-portal-card p-5 space-y-2.5 shadow-portal"
             >
               <div className="flex items-center justify-between">
-                <span className="rounded-md bg-portal-accentSoft px-2.5 py-0.5 text-[10px] font-bold uppercase text-indigo-400">
+                <span className="rounded-md bg-portal-accentSoft px-2.5 py-0.5 text-[10px] font-bold uppercase text-portal-text">
                   {r.request_type}
                 </span>
                 <span
@@ -206,7 +206,7 @@ export function StudentRequestsPage() {
               </p>
               <p className="text-xs text-portal-muted">{r.reason}</p>
               {r.reviewer_notes && (
-                <div className="rounded-xl border border-indigo-500/25 bg-portal-accentSoft/40 p-3 text-xs text-portal-text">
+                <div className="rounded-xl border border-portal-borderStrong bg-portal-accentSoft/40 p-3 text-xs text-portal-text">
                   <strong>Coordinator Note:</strong> {r.reviewer_notes}
                 </div>
               )}

@@ -51,7 +51,7 @@ export function StudentAttendancePage() {
         >
           <ArrowLeft className="h-4 w-4" />
         </button>
-        <div className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-emerald-500 text-white shadow-md">
+        <div className="flex h-11 w-11 items-center justify-center rounded-full badge-obsidian ">
           <CalendarCheck className="h-5 w-5" />
         </div>
         <div>
@@ -91,7 +91,7 @@ export function StudentAttendancePage() {
 
         <div className="mt-5 h-2.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-white/10">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-indigo-500 via-violet-500 to-emerald-400"
+            className="h-full rounded-full bg-gradient-to-r from-zinc-500 via-zinc-200 to-emerald-400"
             style={{ width: `${Math.min(100, pct)}%` }}
           />
         </div>
@@ -113,7 +113,7 @@ export function StudentAttendancePage() {
                 className="flex items-center justify-between gap-4 rounded-2xl border border-portal-border bg-portal-card px-5 py-4"
               >
                 <div className="flex items-center gap-3.5 min-w-0">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-portal-accentSoft font-mono text-xs font-bold text-indigo-400">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-portal-accentSoft font-mono text-xs font-bold text-portal-text">
                     #{s.session_number}
                   </span>
                   <div className="min-w-0">

@@ -69,7 +69,7 @@ export function FacultyForumPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
-          <div className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-cyan-500 text-white shadow-md">
+          <div className="flex h-11 w-11 items-center justify-center rounded-full badge-obsidian ">
             <MessageSquare className="h-5 w-5" />
           </div>
           <div>
@@ -85,7 +85,7 @@ export function FacultyForumPage() {
         <button
           type="button"
           onClick={() => setShowNew((v) => !v)}
-          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 px-4 py-2.5 text-xs font-bold text-white shadow-md hover:brightness-110"
+          className="inline-flex items-center gap-2 rounded-xl btn-platinum px-4 py-2.5 text-xs font-bold "
         >
           <Plus className="h-4 w-4" /> Post Instructor Thread
         </button>
@@ -123,7 +123,7 @@ export function FacultyForumPage() {
             </label>
             <button
               type="submit"
-              className="rounded-xl bg-indigo-600 px-5 py-2 font-bold text-white"
+              className="rounded-xl btn-platinum px-5 py-2 font-bold "
             >
               Publish
             </button>
@@ -141,11 +141,11 @@ export function FacultyForumPage() {
               <div className="flex items-center gap-2 text-xs">
                 <span className="font-bold text-portal-text">{post.author_name}</span>
                 {post.author_type === 'faculty' ? (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-cyan-500/15 px-2 py-0.5 text-[10px] font-bold text-cyan-400">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-portal-accentSoft px-2 py-0.5 text-[10px] font-bold text-portal-text">
                     <ShieldCheck className="h-3 w-3" /> Instructor
                   </span>
                 ) : (
-                  <span className="font-mono text-[11px] text-indigo-400">
+                  <span className="font-mono text-[11px] text-portal-text">
                     #{post.author_badge}
                   </span>
                 )}
@@ -192,7 +192,7 @@ export function FacultyForumPage() {
               <button
                 type="button"
                 onClick={() => handleReply(post.id)}
-                className="inline-flex items-center gap-1 rounded-xl bg-cyan-500/15 px-4 py-2 text-xs font-bold text-cyan-400 hover:bg-cyan-500/25"
+                className="inline-flex items-center gap-1 rounded-xl bg-portal-accentSoft px-4 py-2 text-xs font-bold text-portal-text hover:bg-portal-accentSoft"
               >
                 <Send className="h-3.5 w-3.5" /> Reply
               </button>

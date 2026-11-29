@@ -78,7 +78,7 @@ export function FacultyAttendancePage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
-          <div className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-emerald-500 text-white shadow-md">
+          <div className="flex h-11 w-11 items-center justify-center rounded-full badge-obsidian ">
             <CalendarCheck2 className="h-5 w-5" />
           </div>
           <div>
@@ -178,7 +178,7 @@ export function FacultyAttendancePage() {
               >
                 <div>
                   <span className="font-bold text-portal-text">{st.full_name}</span>
-                  <span className="ml-2 font-mono text-indigo-400">#{st.student_id}</span>
+                  <span className="ml-2 font-mono text-portal-text">#{st.student_id}</span>
                 </div>
 
                 <div className="flex items-center gap-1.5">
@@ -212,7 +212,7 @@ export function FacultyAttendancePage() {
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-emerald-600 px-6 py-2.5 text-xs font-bold text-white shadow-lg hover:brightness-110 disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-xl btn-platinum px-6 py-2.5 text-xs font-bold  disabled:opacity-60"
           >
             <Save className="h-4 w-4" />
             {saving ? 'Saving Register...' : 'Sign & Save Attendance Register'}

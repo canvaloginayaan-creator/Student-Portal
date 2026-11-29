@@ -74,7 +74,7 @@ export function StudentQuizzesPage() {
         >
           <ArrowLeft className="h-4 w-4" />
         </button>
-        <div className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-cyan-500 text-white shadow-md">
+        <div className="flex h-11 w-11 items-center justify-center rounded-full badge-obsidian ">
           <HelpCircle className="h-5 w-5" />
         </div>
         <div>
@@ -100,7 +100,7 @@ export function StudentQuizzesPage() {
             onClick={() => setFilter(key)}
             className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-all ${
               filter === key
-                ? 'bg-portal-elevated text-indigo-600 dark:text-indigo-300 ring-1 ring-portal-accentBorder'
+                ? 'bg-portal-elevated text-zinc-900 dark:text-white ring-1 ring-portal-accentBorder'
                 : 'text-portal-muted hover:bg-portal-card hover:text-portal-text'
             }`}
           >
@@ -121,7 +121,7 @@ export function StudentQuizzesPage() {
           </p>
         </div>
       ) : (
-        <div className="space-y-4">
+        <div key={filter} className="animate-step-enter space-y-4">
           <div className="flex items-center gap-2">
             <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-portal-faint">
               {filter === 'attempted' ? 'My Attempts' : 'Class Quizzes'}
@@ -151,7 +151,7 @@ export function StudentQuizzesPage() {
                   state === 'attempted'
                     ? 'border-l-emerald-500'
                     : state === 'open'
-                    ? 'border-l-indigo-500'
+                    ? 'border-l-zinc-900 dark:border-l-white'
                     : 'border-l-amber-500'
                 } bg-portal-card p-5 transition-all hover:border-portal-borderStrong hover:bg-portal-cardHover`}
               >
@@ -160,7 +160,7 @@ export function StudentQuizzesPage() {
                     className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${
                       state === 'attempted'
                         ? 'bg-emerald-500/15 text-emerald-400'
-                        : 'bg-portal-accentSoft text-indigo-400'
+                        : 'bg-portal-accentSoft text-portal-text'
                     }`}
                   >
                     {state === 'attempted' ? (
@@ -176,7 +176,7 @@ export function StudentQuizzesPage() {
                     <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-portal-faint">
                       Quiz · {quiz.duration_minutes} mins
                     </span>
-                    <h3 className="truncate text-[15px] font-bold text-portal-text group-hover:text-indigo-400 transition-colors">
+                    <h3 className="truncate text-[15px] font-bold text-portal-text group-hover:text-portal-text transition-colors">
                       {quiz.title}
                     </h3>
                     <div className="mt-1.5 flex flex-wrap items-center gap-3 text-xs text-portal-muted">
@@ -198,7 +198,7 @@ export function StudentQuizzesPage() {
                       Scored {att.score}/{att.total_marks}
                     </span>
                   ) : state === 'open' ? (
-                    <span className="rounded-full bg-indigo-500/20 px-3.5 py-1 text-xs font-bold text-indigo-400 ring-1 ring-indigo-500/30">
+                    <span className="rounded-full bg-portal-accentSoft px-3.5 py-1 text-xs font-bold text-portal-text ring-1 ring-zinc-900/15 dark:ring-white/20">
                       Attempt Now
                     </span>
                   ) : (

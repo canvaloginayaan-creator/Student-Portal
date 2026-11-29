@@ -52,7 +52,7 @@ export function StudentComplaintsPage() {
       {/* Header (matches Screenshot 5) */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
-          <div className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-md">
+          <div className="flex h-11 w-11 items-center justify-center rounded-full badge-obsidian ">
             <Megaphone className="h-5 w-5" />
           </div>
           <div>
@@ -66,7 +66,7 @@ export function StudentComplaintsPage() {
         <button
           type="button"
           onClick={() => setOpenModal(true)}
-          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-4 py-2.5 text-xs font-bold text-white shadow-md shadow-indigo-500/25 hover:brightness-110"
+          className="inline-flex items-center gap-2 rounded-xl btn-platinum px-4 py-2.5 text-xs font-bold "
         >
           <Plus className="h-4 w-4" /> New Complaint
         </button>
@@ -162,7 +162,7 @@ export function StudentComplaintsPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="rounded-xl bg-indigo-600 px-5 py-2 text-xs font-bold text-white hover:bg-indigo-500"
+                  className="rounded-xl btn-platinum px-5 py-2 text-xs font-bold "
                 >
                   {submitting ? 'Submitting...' : 'Submit Complaint'}
                 </button>
@@ -178,7 +178,7 @@ export function StudentComplaintsPage() {
         </div>
       ) : complaints.length === 0 ? (
         <div className="flex flex-col items-center justify-center rounded-2xl py-20 text-center">
-          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-portal-accentSoft text-indigo-400">
+          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-portal-accentSoft text-portal-text">
             <Megaphone className="h-7 w-7" />
           </div>
           <h2 className="mt-5 text-base font-bold text-portal-text">Nothing here yet</h2>
@@ -202,7 +202,7 @@ export function StudentComplaintsPage() {
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="rounded-md bg-portal-accentSoft px-2.5 py-0.5 text-[10px] font-bold uppercase text-indigo-400">
+                  <span className="rounded-md bg-portal-accentSoft px-2.5 py-0.5 text-[10px] font-bold uppercase text-portal-text">
                     {c.category}
                   </span>
                   <span className="text-xs text-portal-faint">
@@ -215,7 +215,7 @@ export function StudentComplaintsPage() {
                       ? 'bg-emerald-500/15 text-emerald-400'
                       : c.status === 'In Review'
                       ? 'bg-amber-500/15 text-amber-400'
-                      : 'bg-indigo-500/15 text-indigo-400'
+                      : 'bg-portal-accentSoft text-portal-text'
                   }`}
                 >
                   {c.status}
@@ -228,8 +228,8 @@ export function StudentComplaintsPage() {
               </div>
 
               {c.faculty_response && (
-                <div className="rounded-xl border border-cyan-500/30 bg-cyan-500/10 p-3.5 text-xs">
-                  <div className="flex items-center gap-1.5 font-bold text-cyan-400 mb-1">
+                <div className="rounded-xl border border-portal-borderStrong bg-portal-accentSoft p-3.5 text-xs">
+                  <div className="flex items-center gap-1.5 font-bold text-portal-text mb-1">
                     <MessageSquareReply className="h-3.5 w-3.5" /> Official Faculty Response
                   </div>
                   <p className="text-portal-text">{c.faculty_response}</p>

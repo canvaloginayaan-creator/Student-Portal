@@ -175,7 +175,7 @@ export function FacultyQuizzesPage() {
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
-          <div className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-cyan-500 text-white shadow-md">
+          <div className="flex h-11 w-11 items-center justify-center rounded-full badge-obsidian ">
             <HelpCircle className="h-5 w-5" />
           </div>
           <div>
@@ -191,7 +191,7 @@ export function FacultyQuizzesPage() {
         <button
           type="button"
           onClick={() => setShowBuilder(true)}
-          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 px-4 py-2.5 text-xs font-bold text-white shadow-lg shadow-indigo-500/25 hover:brightness-110"
+          className="inline-flex items-center gap-2 rounded-xl btn-platinum px-4 py-2.5 text-xs font-bold "
         >
           <Plus className="h-4 w-4" /> Upload New Quiz
         </button>
@@ -215,12 +215,12 @@ export function FacultyQuizzesPage() {
                   onClick={() => setSelectedQuizId(qz.id)}
                   className={`w-full rounded-2xl border p-4 text-left transition ${
                     isSelected
-                      ? 'border-indigo-500 bg-portal-accentSoft ring-1 ring-indigo-500/40'
+                      ? 'border-zinc-900 dark:border-white bg-portal-accentSoft ring-1 ring-zinc-900/15 dark:ring-white/20'
                       : 'border-portal-border bg-portal-card hover:bg-portal-cardHover'
                   }`}
                 >
                   <div className="flex items-center justify-between text-[10px] font-bold uppercase">
-                    <span className="text-cyan-400">
+                    <span className="text-portal-text">
                       {qz.code_label} · {qz.duration_minutes} mins
                     </span>
                     <span className={isOpen ? 'text-emerald-400' : 'text-portal-faint'}>
@@ -241,9 +241,9 @@ export function FacultyQuizzesPage() {
           </div>
 
           {/* Right Quiz Analytics & Questions */}
-          <div className="lg:col-span-8 space-y-5">
+          <div className="lg:col-span-8">
             {activeQuiz && (
-              <>
+              <div key={activeQuiz.id} className="animate-step-enter space-y-5">
                 <div className="rounded-2xl border border-portal-border bg-portal-card p-6 shadow-portal space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-4">
                     <div>
@@ -258,7 +258,7 @@ export function FacultyQuizzesPage() {
 
                     <div className="flex gap-3 text-xs">
                       <div className="rounded-xl border border-portal-border bg-portal-bg px-4 py-2 text-center">
-                        <p className="text-base font-extrabold text-indigo-400">
+                        <p className="text-base font-extrabold text-portal-text">
                           {attempts.length}
                         </p>
                         <p className="text-[10px] text-portal-muted">Attempts</p>
@@ -276,7 +276,7 @@ export function FacultyQuizzesPage() {
                 {/* Student Attempts Table */}
                 <div className="rounded-2xl border border-portal-border bg-portal-card p-6 shadow-portal space-y-3">
                   <h3 className="flex items-center gap-2 text-sm font-bold text-portal-text">
-                    <Users className="h-4 w-4 text-indigo-400" /> Student Attempts (
+                    <Users className="h-4 w-4 text-portal-text" /> Student Attempts (
                     {attempts.length})
                   </h3>
 
@@ -294,7 +294,7 @@ export function FacultyQuizzesPage() {
                           <div>
                             <p className="font-bold text-portal-text">
                               {att.student?.full_name || 'Student'}{' '}
-                              <span className="font-mono text-indigo-400">
+                              <span className="font-mono text-portal-text">
                                 #{att.student?.student_id || '—'}
                               </span>
                             </p>
@@ -335,7 +335,7 @@ export function FacultyQuizzesPage() {
                           <span>
                             Q{idx + 1}. {q.question_text}
                           </span>
-                          <span className="font-mono text-[11px] text-indigo-400">
+                          <span className="font-mono text-[11px] text-portal-text">
                             {q.marks}m
                           </span>
                         </div>
@@ -362,7 +362,7 @@ export function FacultyQuizzesPage() {
                     ))}
                   </div>
                 </div>
-              </>
+              </div>
             )}
           </div>
         </div>
@@ -443,7 +443,7 @@ export function FacultyQuizzesPage() {
                   <button
                     type="button"
                     onClick={addDraftQuestion}
-                    className="inline-flex items-center gap-1 rounded-lg bg-portal-accentSoft px-3 py-1.5 font-bold text-indigo-400 hover:bg-indigo-500/25"
+                    className="inline-flex items-center gap-1 rounded-lg bg-portal-accentSoft px-3 py-1.5 font-bold text-portal-text hover:bg-portal-accentSoft"
                   >
                     <Plus className="h-3.5 w-3.5" /> Add Question
                   </button>
@@ -455,7 +455,7 @@ export function FacultyQuizzesPage() {
                     className="rounded-2xl border border-portal-border bg-portal-bg/60 p-4 space-y-3"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono font-bold text-indigo-400">
+                      <span className="font-mono font-bold text-portal-text">
                         Question {qIdx + 1}
                       </span>
                       <div className="flex items-center gap-2">
@@ -547,7 +547,7 @@ export function FacultyQuizzesPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 px-6 py-2 font-bold text-white hover:brightness-110"
+                  className="rounded-xl btn-platinum px-6 py-2 font-bold "
                 >
                   {saving ? 'Publishing Quiz...' : 'Publish Quiz to Classroom'}
                 </button>

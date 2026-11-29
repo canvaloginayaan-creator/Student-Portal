@@ -85,7 +85,7 @@ export function StudentProfilePage() {
       {/* Top Profile Hero Card (matches Screenshot 10) */}
       <div className="rounded-2xl border border-portal-border bg-portal-card p-8 text-center shadow-portal">
         <div className="relative mx-auto h-24 w-24">
-          <div className="h-24 w-24 overflow-hidden rounded-full bg-gradient-to-tr from-indigo-500 via-violet-500 to-cyan-400 p-[3px]">
+          <div className="h-24 w-24 overflow-hidden rounded-full bg-gradient-to-tr from-zinc-700 via-zinc-400 to-white p-[3px]">
             {student.avatar_url ? (
               <img
                 src={student.avatar_url}
@@ -93,7 +93,7 @@ export function StudentProfilePage() {
                 className="h-full w-full rounded-full object-cover bg-portal-card"
               />
             ) : (
-              <div className="flex h-full w-full items-center justify-center rounded-full bg-portal-card text-2xl font-extrabold text-indigo-400">
+              <div className="flex h-full w-full items-center justify-center rounded-full bg-portal-card text-2xl font-extrabold text-portal-text">
                 {student.full_name
                   .split(' ')
                   .map((w) => w[0])
@@ -104,7 +104,7 @@ export function StudentProfilePage() {
           </div>
           <label
             title="Upload profile photo"
-            className="absolute bottom-0 right-0 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-indigo-600 text-white shadow-md ring-2 ring-portal-card hover:bg-indigo-500"
+            className="btn-platinum absolute bottom-0 right-0 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full ring-2 ring-portal-card"
           >
             <Camera className="h-4 w-4" />
             <input
@@ -140,7 +140,7 @@ export function StudentProfilePage() {
           }}
           className="mt-4 inline-flex items-center gap-2 rounded-full border border-portal-border bg-portal-bg/80 px-4 py-1.5 text-xs font-semibold text-portal-text hover:border-portal-borderStrong"
         >
-          <Pencil className="h-3.5 w-3.5 text-indigo-400" />
+          <Pencil className="h-3.5 w-3.5 text-portal-text" />
           Complete / Edit Profile
         </button>
       </div>
@@ -149,7 +149,7 @@ export function StudentProfilePage() {
       <div className="divide-y divide-portal-border rounded-2xl border border-portal-border bg-portal-card shadow-portal">
         <div className="flex items-center justify-between gap-4 px-6 py-4 text-xs">
           <span className="inline-flex items-center gap-3 text-portal-muted">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-portal-accentSoft text-indigo-400">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-portal-accentSoft text-portal-text">
               <Mail className="h-4 w-4" />
             </span>
             Email
@@ -159,7 +159,7 @@ export function StudentProfilePage() {
 
         <div className="flex items-center justify-between gap-4 px-6 py-4 text-xs">
           <span className="inline-flex items-center gap-3 text-portal-muted">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-portal-accentSoft text-indigo-400">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-portal-accentSoft text-portal-text">
               <Phone className="h-4 w-4" />
             </span>
             Phone
@@ -171,7 +171,7 @@ export function StudentProfilePage() {
 
         <div className="flex items-center justify-between gap-4 px-6 py-4 text-xs">
           <span className="inline-flex items-center gap-3 text-portal-muted">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-portal-accentSoft text-indigo-400">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-portal-accentSoft text-portal-text">
               <User className="h-4 w-4" />
             </span>
             Gender
@@ -190,7 +190,7 @@ export function StudentProfilePage() {
 
         <div className="flex items-center justify-between gap-4 px-6 py-4 text-xs">
           <span className="inline-flex items-center gap-3 text-portal-muted">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-portal-accentSoft text-indigo-400">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-portal-accentSoft text-portal-text">
               <CreditCard className="h-4 w-4" />
             </span>
             CNIC
@@ -202,7 +202,7 @@ export function StudentProfilePage() {
 
         <div className="flex items-center justify-between gap-4 px-6 py-4 text-xs">
           <span className="inline-flex items-center gap-3 text-portal-muted">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-portal-accentSoft text-indigo-400">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-portal-accentSoft text-portal-text">
               <MapPin className="h-4 w-4" />
             </span>
             Address
@@ -214,7 +214,7 @@ export function StudentProfilePage() {
 
         <div className="flex items-center justify-between gap-4 px-6 py-4 text-xs">
           <span className="inline-flex items-center gap-3 text-portal-muted">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-portal-accentSoft text-indigo-400">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-portal-accentSoft text-portal-text">
               <Map className="h-4 w-4" />
             </span>
             Area
@@ -224,7 +224,7 @@ export function StudentProfilePage() {
 
         <div className="flex items-center justify-between gap-4 px-6 py-4 text-xs">
           <span className="inline-flex items-center gap-3 text-portal-muted">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-portal-accentSoft text-indigo-400">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-portal-accentSoft text-portal-text">
               <GraduationCap className="h-4 w-4" />
             </span>
             Education
@@ -356,7 +356,7 @@ export function StudentProfilePage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="rounded-xl bg-indigo-600 px-5 py-2 font-bold text-white hover:bg-indigo-500"
+                  className="rounded-xl btn-platinum px-5 py-2 font-bold "
                 >
                   {saving ? 'Saving...' : 'Save Changes'}
                 </button>

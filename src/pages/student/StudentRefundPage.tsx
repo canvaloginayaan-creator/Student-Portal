@@ -9,7 +9,7 @@ export function StudentRefundPage() {
     <div className="space-y-6">
       {/* Header (matches Screenshot 8) */}
       <div className="flex items-center gap-3.5">
-        <div className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-md">
+        <div className="flex h-11 w-11 items-center justify-center rounded-full badge-obsidian ">
           <RotateCcw className="h-5 w-5" />
         </div>
         <div>
@@ -22,7 +22,7 @@ export function StudentRefundPage() {
 
       {/* Centered Status Notice */}
       <div className="flex flex-col items-center justify-center py-24 text-center">
-        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-portal-accentSoft text-indigo-400">
+        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-portal-accentSoft text-portal-text">
           <RotateCcw className="h-7 w-7" />
         </div>
         <h2 className="mt-5 text-base font-bold text-portal-text">

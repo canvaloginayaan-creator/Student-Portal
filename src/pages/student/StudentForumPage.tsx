@@ -99,7 +99,7 @@ export function StudentForumPage() {
           >
             <ArrowLeft className="h-4 w-4" />
           </button>
-          <div className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-md">
+          <div className="flex h-11 w-11 items-center justify-center rounded-full badge-obsidian ">
             <MessageSquare className="h-5 w-5" />
           </div>
           <div>
@@ -113,7 +113,7 @@ export function StudentForumPage() {
         <button
           type="button"
           onClick={() => setShowNewModal((v) => !v)}
-          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-4 py-2.5 text-xs font-bold text-white shadow-md shadow-indigo-500/20 hover:brightness-110"
+          className="inline-flex items-center gap-2 rounded-xl btn-platinum px-4 py-2.5 text-xs font-bold "
         >
           <Plus className="h-4 w-4" /> New Discussion
         </button>
@@ -165,7 +165,7 @@ export function StudentForumPage() {
             </button>
             <button
               type="submit"
-              className="rounded-xl bg-indigo-600 px-5 py-2 text-xs font-bold text-white hover:bg-indigo-500"
+              className="rounded-xl btn-platinum px-5 py-2 text-xs font-bold "
             >
               Publish Thread
             </button>
@@ -183,16 +183,16 @@ export function StudentForumPage() {
             <div
               key={post.id}
               className={`rounded-2xl border ${
-                post.is_pinned ? 'border-indigo-500/35' : 'border-portal-border'
+                post.is_pinned ? 'border-portal-borderStrong' : 'border-portal-border'
               } bg-portal-card p-6 space-y-4 shadow-portal`}
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">
                   <div
-                    className={`flex h-9 w-9 items-center justify-center rounded-full text-xs font-bold text-white ${
+                    className={`flex h-9 w-9 items-center justify-center rounded-full text-xs font-bold ${
                       post.author_type === 'faculty'
-                        ? 'bg-gradient-to-br from-cyan-500 to-indigo-600'
-                        : 'bg-gradient-to-br from-indigo-500 to-violet-600'
+                        ? 'bg-zinc-950 text-white dark:bg-white dark:text-black ring-1 ring-white/20'
+                        : 'badge-obsidian'
                     }`}
                   >
                     {post.author_name
@@ -207,7 +207,7 @@ export function StudentForumPage() {
                         {post.author_name}
                       </span>
                       {post.author_type === 'faculty' ? (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-cyan-500/15 px-2 py-0.5 text-[10px] font-bold text-cyan-400">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-portal-accentSoft px-2 py-0.5 text-[10px] font-bold text-portal-text">
                           <ShieldCheck className="h-3 w-3" /> Instructor
                         </span>
                       ) : (
@@ -232,7 +232,7 @@ export function StudentForumPage() {
                       <Pin className="h-3 w-3" /> Pinned
                     </span>
                   )}
-                  <span className="rounded-full bg-portal-accentSoft px-2.5 py-0.5 text-[10px] font-semibold text-indigo-400">
+                  <span className="rounded-full bg-portal-accentSoft px-2.5 py-0.5 text-[10px] font-semibold text-portal-text">
                     {post.tag}
                   </span>
                 </div>
@@ -256,7 +256,7 @@ export function StudentForumPage() {
                       <div className="flex items-center gap-2 mb-1">
                         <span className="font-bold text-portal-text">{r.author_name}</span>
                         {r.author_type === 'faculty' && (
-                          <span className="rounded-full bg-cyan-500/15 px-2 py-0.5 text-[10px] font-bold text-cyan-400">
+                          <span className="rounded-full bg-portal-accentSoft px-2 py-0.5 text-[10px] font-bold text-portal-text">
                             Instructor
                           </span>
                         )}
@@ -277,12 +277,12 @@ export function StudentForumPage() {
                   }
                   onKeyDown={(e) => e.key === 'Enter' && handleReply(post.id)}
                   placeholder="Write a reply..."
-                  className="flex-1 rounded-xl border border-portal-border bg-portal-bg px-3.5 py-2 text-xs text-portal-text focus:border-indigo-500 focus:outline-none"
+                  className="flex-1 rounded-xl border border-portal-border bg-portal-bg px-3.5 py-2 text-xs text-portal-text focus:border-zinc-900 dark:focus:border-white/50 focus:outline-none"
                 />
                 <button
                   type="button"
                   onClick={() => handleReply(post.id)}
-                  className="inline-flex items-center gap-1 rounded-xl bg-portal-accentSoft px-3.5 py-2 text-xs font-bold text-indigo-400 hover:bg-indigo-500 hover:text-white transition"
+                  className="inline-flex items-center gap-1 rounded-xl bg-portal-accentSoft px-3.5 py-2 text-xs font-bold text-portal-text hover:bg-zinc-900 hover:text-white dark:hover:bg-white dark:hover:text-black transition"
                 >
                   <Send className="h-3.5 w-3.5" /> Reply
                 </button>

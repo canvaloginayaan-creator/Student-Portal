@@ -61,7 +61,7 @@ export function StudentAssignmentsPage() {
         >
           <ArrowLeft className="h-4 w-4" />
         </button>
-        <div className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-md shadow-indigo-500/25">
+        <div className="flex h-11 w-11 items-center justify-center rounded-full badge-obsidian ">
           <ClipboardList className="h-5 w-5" />
         </div>
         <div>
@@ -83,7 +83,7 @@ export function StudentAssignmentsPage() {
             onClick={() => setFilter(tab.key as 'all' | 'pending' | 'submitted')}
             className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-all ${
               filter === tab.key
-                ? 'bg-portal-elevated text-indigo-600 dark:text-indigo-300 ring-1 ring-portal-accentBorder'
+                ? 'bg-portal-elevated text-zinc-900 dark:text-white ring-1 ring-portal-accentBorder'
                 : 'text-portal-muted hover:bg-portal-card hover:text-portal-text'
             }`}
           >
@@ -105,7 +105,7 @@ export function StudentAssignmentsPage() {
           </p>
         </div>
       ) : (
-        <div className="space-y-3.5">
+        <div key={filter} className="animate-step-enter space-y-3.5">
           {filtered.map((item) => {
             const sub = submissions[item.id];
             const isPastDue = new Date(item.due_at).getTime() < Date.now() && !item.allow_late;
@@ -113,11 +113,11 @@ export function StudentAssignmentsPage() {
             const isGraded = sub?.status === 'Graded' && sub.marks_obtained !== null && sub.marks_obtained !== undefined;
 
             const borderColor = isGraded
-              ? 'border-l-cyan-400'
+              ? 'border-l-zinc-500 dark:border-l-zinc-300'
               : sub
               ? 'border-l-emerald-500'
               : isOpen
-              ? 'border-l-indigo-500'
+              ? 'border-l-zinc-900 dark:border-l-white'
               : 'border-l-rose-500';
 
             const dueFormatted = new Date(item.due_at).toLocaleString('en-GB', {
@@ -139,10 +139,10 @@ export function StudentAssignmentsPage() {
                   <div
                     className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${
                       isGraded
-                        ? 'bg-cyan-500/15 text-cyan-400'
+                        ? 'bg-portal-accentSoft text-portal-text'
                         : sub
                         ? 'bg-emerald-500/15 text-emerald-400'
-                        : 'bg-portal-accentSoft text-indigo-400'
+                        : 'bg-portal-accentSoft text-portal-text'
                     }`}
                   >
                     {isGraded ? (
@@ -158,7 +158,7 @@ export function StudentAssignmentsPage() {
                     <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-portal-faint">
                       {item.category}
                     </span>
-                    <h3 className="truncate text-[15px] font-bold text-portal-text group-hover:text-indigo-500 dark:group-hover:text-indigo-300 transition-colors">
+                    <h3 className="truncate text-[15px] font-bold text-portal-text group-hover:text-zinc-950 dark:group-hover:text-white transition-colors">
                       {item.title}
                     </h3>
                     <div className="mt-1.5 flex flex-wrap items-center gap-3 text-xs text-portal-muted">
@@ -176,7 +176,7 @@ export function StudentAssignmentsPage() {
 
                 <div className="flex items-center gap-3 shrink-0">
                   {isGraded ? (
-                    <span className="rounded-full bg-cyan-500/15 px-3 py-1 text-xs font-bold text-cyan-500 dark:text-cyan-300 ring-1 ring-cyan-500/30">
+                    <span className="rounded-full bg-portal-accentSoft px-3 py-1 text-xs font-bold text-zinc-900 dark:text-zinc-100 ring-1 ring-zinc-900/15 dark:ring-white/20">
                       Graded · {sub.marks_obtained}/{item.total_marks}
                     </span>
                   ) : sub ? (
@@ -184,7 +184,7 @@ export function StudentAssignmentsPage() {
                       Submitted
                     </span>
                   ) : isOpen ? (
-                    <span className="rounded-full bg-indigo-500/15 px-3 py-1 text-xs font-semibold text-indigo-500 dark:text-indigo-300 ring-1 ring-indigo-500/30">
+                    <span className="rounded-full bg-portal-accentSoft px-3 py-1 text-xs font-semibold text-zinc-900 dark:text-zinc-100 ring-1 ring-zinc-900/15 dark:ring-white/20">
                       Open · Submit
                     </span>
                   ) : (

@@ -69,12 +69,12 @@ export function StudentStudyGuidesPage() {
                   }}
                   className={`flex w-full items-center justify-between gap-2.5 rounded-xl border p-3.5 text-left transition ${
                     isSelected
-                      ? 'border-portal-accentBorder bg-portal-accentSoft text-indigo-500 dark:text-indigo-200'
+                      ? 'border-portal-accentBorder bg-portal-accentSoft text-zinc-900 dark:text-white'
                       : 'border-portal-border bg-portal-card text-portal-text hover:bg-portal-cardHover'
                   }`}
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-portal-bg font-mono text-xs font-bold text-indigo-400">
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-portal-bg font-mono text-xs font-bold text-portal-text">
                       {topic.number}
                     </span>
                     <div className="min-w-0">
@@ -93,9 +93,12 @@ export function StudentStudyGuidesPage() {
           {/* Topic Reader & Self-Check */}
           <div className="lg:col-span-8">
             {current && (
-              <div className="rounded-2xl border border-portal-border bg-portal-card p-6 sm:p-8 space-y-6 shadow-portal">
+              <div
+                key={current.id}
+                className="animate-step-enter rounded-2xl border border-portal-border bg-portal-card p-6 sm:p-8 space-y-6 shadow-portal"
+              >
                 <div className="flex items-center justify-between">
-                  <span className="rounded-full bg-portal-accentSoft px-3 py-1 font-mono text-xs font-bold text-indigo-400">
+                  <span className="rounded-full bg-portal-accentSoft px-3 py-1 font-mono text-xs font-bold text-portal-text">
                     Topic {current.number} · {current.duration}
                   </span>
                   <button
@@ -127,14 +130,14 @@ export function StudentStudyGuidesPage() {
                 </div>
 
                 {current.code && (
-                  <div className="overflow-x-auto rounded-xl border border-portal-border bg-[#090D1A] p-4 font-mono text-xs text-indigo-200">
+                  <div className="overflow-x-auto rounded-xl border border-white/10 bg-[#050505] p-4 font-mono text-xs text-zinc-100">
                     <pre>{current.code}</pre>
                   </div>
                 )}
 
                 {current.checkQ && current.checkOptions && (
-                  <div className="rounded-2xl border border-indigo-500/25 bg-portal-accentSoft/40 p-5 space-y-3">
-                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-400">
+                  <div className="rounded-2xl border border-portal-borderStrong bg-portal-accentSoft/40 p-5 space-y-3">
+                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-portal-text">
                       <HelpCircle className="h-4 w-4" /> Self-Check Question
                     </div>
                     <p className="text-sm font-bold text-portal-text">{current.checkQ}</p>
@@ -160,7 +163,7 @@ export function StudentStudyGuidesPage() {
                                 ? isRight
                                   ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-300'
                                   : 'border-rose-500/50 bg-rose-500/15 text-rose-300'
-                                : 'border-portal-border bg-portal-card text-portal-text hover:border-indigo-500/40'
+                                : 'border-portal-border bg-portal-card text-portal-text hover:border-portal-borderStrong'
                             }`}
                           >
                             <span>{opt}</span>
@@ -185,7 +188,7 @@ export function StudentStudyGuidesPage() {
     <div className="space-y-6">
       {/* Header (matches Screenshot 3) */}
       <div className="flex items-center gap-3.5">
-        <div className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-md">
+        <div className="flex h-11 w-11 items-center justify-center rounded-full badge-obsidian ">
           <BookOpen className="h-5 w-5" />
         </div>
         <div>
@@ -211,7 +214,7 @@ export function StudentStudyGuidesPage() {
                 className="group flex w-full items-center justify-between gap-4 rounded-2xl border border-portal-border bg-portal-card p-6 text-left shadow-portal transition-all hover:border-portal-borderStrong hover:bg-portal-cardHover"
               >
                 <div className="flex items-start sm:items-center gap-4 min-w-0">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-portal-accentSoft font-mono text-sm font-bold text-indigo-500 dark:text-indigo-300">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-portal-accentSoft font-mono text-sm font-bold text-zinc-900 dark:text-zinc-100">
                     {String(guide.order_num || idx + 1).padStart(2, '0')}
                   </div>
 
@@ -219,7 +222,7 @@ export function StudentStudyGuidesPage() {
                     <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.15em] text-amber-500 dark:text-amber-400">
                       <BookOpen className="h-3 w-3" /> {guide.category}
                     </span>
-                    <h2 className="mt-1 text-base font-bold text-portal-text group-hover:text-indigo-400 transition-colors">
+                    <h2 className="mt-1 text-base font-bold text-portal-text group-hover:text-portal-text transition-colors">
                       {guide.title}
                     </h2>
                     <p className="mt-1 text-xs text-portal-muted line-clamp-2">

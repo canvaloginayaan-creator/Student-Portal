@@ -150,7 +150,7 @@ export function StudentQuizDetailPage() {
           >
             <ArrowLeft className="h-4 w-4" />
           </button>
-          <div className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-cyan-500 text-white shadow-md">
+          <div className="flex h-11 w-11 items-center justify-center rounded-full badge-obsidian ">
             <HelpCircle className="h-5 w-5" />
           </div>
           <div>
@@ -164,13 +164,13 @@ export function StudentQuizDetailPage() {
           <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-portal-faint">
             Your Result
           </p>
-          <p className="mt-2 text-5xl font-extrabold tracking-tight text-indigo-500 dark:text-indigo-400">
+          <p className="mt-2 text-5xl font-extrabold tracking-tight text-zinc-800 dark:text-zinc-200">
             {pct}%
           </p>
 
           <div className="mx-auto mt-4 h-2 max-w-xs overflow-hidden rounded-full bg-slate-200 dark:bg-white/10">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-indigo-500 via-violet-500 to-emerald-400"
+              className="h-full rounded-full bg-gradient-to-r from-zinc-500 via-zinc-200 to-emerald-400"
               style={{ width: `${Math.min(100, pct)}%` }}
             />
           </div>
@@ -234,7 +234,7 @@ export function StudentQuizDetailPage() {
                   onClick={() => setReviewFilter(key)}
                   className={`rounded-lg px-3 py-1 text-xs font-semibold transition ${
                     reviewFilter === key
-                      ? 'bg-portal-elevated text-indigo-500 dark:text-indigo-300 ring-1 ring-portal-accentBorder'
+                      ? 'bg-portal-elevated text-zinc-900 dark:text-zinc-100 ring-1 ring-portal-accentBorder'
                       : 'text-portal-muted hover:bg-portal-card'
                   }`}
                 >
@@ -375,7 +375,7 @@ export function StudentQuizDetailPage() {
         </div>
 
         {started && (
-          <div className="inline-flex items-center gap-2 rounded-xl border border-indigo-500/30 bg-indigo-500/15 px-3.5 py-2 font-mono text-sm font-bold text-indigo-300">
+          <div className="inline-flex items-center gap-2 rounded-xl border border-portal-borderStrong bg-portal-accentSoft px-3.5 py-2 font-mono text-sm font-bold text-portal-text">
             <Clock className="h-4 w-4 animate-pulse" />
             {String(mins).padStart(2, '0')}:{String(secs).padStart(2, '0')}
           </div>
@@ -384,7 +384,7 @@ export function StudentQuizDetailPage() {
 
       {!started ? (
         <div className="rounded-2xl border border-portal-border bg-portal-card p-8 text-center shadow-portal space-y-4">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-portal-accentSoft text-indigo-400">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-portal-accentSoft text-portal-text">
             <HelpCircle className="h-7 w-7" />
           </div>
           <h2 className="font-display text-xl font-bold text-portal-text">{quiz.title}</h2>
@@ -412,7 +412,7 @@ export function StudentQuizDetailPage() {
             <button
               type="button"
               onClick={() => setStarted(true)}
-              className="mt-4 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-7 py-3 text-sm font-bold text-white shadow-lg shadow-indigo-500/25 hover:from-indigo-500 hover:to-violet-500"
+              className="mt-4 inline-flex items-center gap-2 rounded-xl btn-platinum px-7 py-3 text-sm font-bold "
             >
               <Play className="h-4 w-4" /> Start Quiz Attempt
             </button>
@@ -426,7 +426,7 @@ export function StudentQuizDetailPage() {
             </span>
             <div className="h-2 w-40 overflow-hidden rounded-full bg-slate-200 dark:bg-white/10">
               <div
-                className="h-full bg-indigo-500 transition-all"
+                className="h-full bg-zinc-900 dark:bg-white transition-all"
                 style={{
                   width: `${questions.length ? (answeredCount / questions.length) * 100 : 0}%`,
                 }}
@@ -441,7 +441,7 @@ export function StudentQuizDetailPage() {
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-start gap-3">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-portal-accentSoft font-mono text-xs font-bold text-indigo-400">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-portal-accentSoft font-mono text-xs font-bold text-portal-text">
                     Q{idx + 1}
                   </span>
                   <p className="text-sm font-bold text-portal-text pt-0.5">{q.question_text}</p>
@@ -464,14 +464,14 @@ export function StudentQuizDetailPage() {
                       }
                       className={`flex items-center gap-3 rounded-xl border p-3.5 text-left text-xs font-medium transition ${
                         chosen
-                          ? 'border-indigo-500 bg-indigo-500/15 text-indigo-500 dark:text-indigo-200 ring-1 ring-indigo-500/40 font-semibold'
+                          ? 'border-zinc-900 dark:border-white bg-portal-accentSoft text-zinc-900 dark:text-white ring-1 ring-zinc-900/15 dark:ring-white/20 font-semibold'
                           : 'border-portal-border bg-portal-bg/60 text-portal-text hover:border-portal-borderStrong'
                       }`}
                     >
                       <span
                         className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-mono text-[11px] font-bold ${
                           chosen
-                            ? 'bg-indigo-500 text-white'
+                            ? 'btn-platinum'
                             : 'border border-portal-border text-portal-muted'
                         }`}
                       >
@@ -490,7 +490,7 @@ export function StudentQuizDetailPage() {
               type="button"
               disabled={submitting}
               onClick={handleSubmitQuiz}
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-emerald-600 px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-indigo-500/25 hover:brightness-110 disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-xl btn-platinum px-7 py-3.5 text-sm font-bold  disabled:opacity-60"
             >
               <Send className="h-4 w-4" />
               {submitting

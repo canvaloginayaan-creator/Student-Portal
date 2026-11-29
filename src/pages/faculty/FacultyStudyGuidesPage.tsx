@@ -106,7 +106,7 @@ export function FacultyStudyGuidesPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
-          <div className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-amber-500 text-white shadow-md">
+          <div className="flex h-11 w-11 items-center justify-center rounded-full badge-obsidian ">
             <BookOpen className="h-5 w-5" />
           </div>
           <div>
@@ -122,7 +122,7 @@ export function FacultyStudyGuidesPage() {
         <button
           type="button"
           onClick={() => setShowNewGuide(true)}
-          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-4 py-2.5 text-xs font-bold text-white shadow-md hover:brightness-110"
+          className="inline-flex items-center gap-2 rounded-xl btn-platinum px-4 py-2.5 text-xs font-bold "
         >
           <Plus className="h-4 w-4" /> New Study Guide
         </button>
@@ -142,7 +142,7 @@ export function FacultyStudyGuidesPage() {
                 <h2 className="mt-1 text-lg font-bold text-portal-text">{g.title}</h2>
                 <p className="mt-1 text-xs text-portal-muted">{g.subtitle}</p>
                 <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-portal-faint">
-                  <span className="inline-flex items-center gap-1 font-semibold text-indigo-400">
+                  <span className="inline-flex items-center gap-1 font-semibold text-portal-text">
                     <Layers className="h-3.5 w-3.5" /> {g.topics?.length || 0} topics
                   </span>
                   {(g.tags || []).map((t) => (
@@ -159,7 +159,7 @@ export function FacultyStudyGuidesPage() {
               <button
                 type="button"
                 onClick={() => setTopicModalGuide(g)}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-500/30 bg-portal-accentSoft px-3.5 py-2 text-xs font-bold text-indigo-400 hover:bg-indigo-500/25"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-portal-borderStrong bg-portal-accentSoft px-3.5 py-2 text-xs font-bold text-portal-text hover:bg-portal-accentSoft"
               >
                 <Plus className="h-3.5 w-3.5" /> Add Topic
               </button>
@@ -243,7 +243,7 @@ export function FacultyStudyGuidesPage() {
                 </button>
                 <button
                   type="submit"
-                  className="rounded-xl bg-indigo-600 px-5 py-2 font-bold text-white"
+                  className="rounded-xl btn-platinum px-5 py-2 font-bold "
                 >
                   Create Guide
                 </button>
@@ -335,7 +335,7 @@ export function FacultyStudyGuidesPage() {
                 </button>
                 <button
                   type="submit"
-                  className="rounded-xl bg-indigo-600 px-5 py-2 font-bold text-white"
+                  className="rounded-xl btn-platinum px-5 py-2 font-bold "
                 >
                   Save Topic
                 </button>

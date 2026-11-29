@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --portal-bg: #f5f7fc;
+    --portal-sidebar: #ffffff;
+    --portal-card: #ffffff;
+    --portal-card-hover: #f8faff;
+    --portal-elevated: #eef2ff;
+    --portal-border: rgba(15, 23, 42, 0.08);
+    --portal-border-strong: rgba(79, 70, 229, 0.22);
+    --portal-text: #0f172a;
+    --portal-muted: #475569;
+    --portal-faint: #94a3b8;
+    --portal-accent: #4f46e5;
+    --portal-accent-hover: #4338ca;
+    --portal-accent-soft: rgba(79, 70, 229, 0.1);
+    --portal-accent-border: rgba(79, 70, 229, 0.28);
+    --portal-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.07);
+  }
+
+  .dark {
+    --portal-bg: #080b14;
+    --portal-sidebar: #0c101d;
+    --portal-card: #111627;
+    --portal-card-hover: #161d33;
+    --portal-elevated: #19213a;
+    --portal-border: rgba(148, 163, 255, 0.09);
+    --portal-border-strong: rgba(129, 140, 248, 0.28);
+    --portal-text: #f1f5f9;
+    --portal-muted: #94a3b8;
+    --portal-faint: #64748b;
+    --portal-accent: #6366f1;
+    --portal-accent-hover: #818cf8;
+    --portal-accent-soft: rgba(99, 102, 241, 0.14);
+    --portal-accent-border: rgba(129, 140, 248, 0.32);
+    --portal-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.55);
+  }
+
+  body {
+    background-color: var(--portal-bg);
+    color: var(--portal-text);
+    font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+  }
+}
+
+/* Subtle diagonal stripe pattern for "Awaiting grading" bars & placeholders */
+.bg-awaiting-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(245, 158, 11, 0.65),
+    rgba(245, 158, 11, 0.65) 5px,
+    rgba(245, 158, 11, 0.22) 5px,
+    rgba(245, 158, 11, 0.22) 10px
+  );
+}
+
+.bg-register-lines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 43px,
+    rgba(255, 255, 255, 0.045) 44px
+  );
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.38);
+}

@@ -1,0 +1,213 @@
+import React, { useState } from 'react';
+import { NavLink, Outlet, useNavigate, Link } from 'react-router-dom';
+import {
+  LayoutDashboard,
+  Users,
+  FileCheck2,
+  HelpCircle,
+  CalendarCheck2,
+  BookOpen,
+  MessageSquare,
+  Megaphone,
+  Inbox,
+  UserCog,
+  Sun,
+  Moon,
+  LogOut,
+  Menu,
+  X,
+  GraduationCap,
+} from 'lucide-react';
+import { usePortal } from '../context/PortalContext';
+import { BrandMark } from './BrandMark';
+
+const FACULTY_NAV = [
+  { to: '/faculty', label: 'Overview', icon: LayoutDashboard, end: true },
+  { to: '/faculty/batches', label: 'Batches & Students', icon: Users },
+  { to: '/faculty/assignments', label: 'Assignments & Grading', icon: FileCheck2 },
+  { to: '/faculty/quizzes', label: 'Quizzes & Builder', icon: HelpCircle },
+  { to: '/faculty/attendance', label: 'Attendance Register', icon: CalendarCheck2 },
+  { to: '/faculty/study-guides', label: 'Study Guides', icon: BookOpen },
+  { to: '/faculty/forum', label: 'Class Forum', icon: MessageSquare },
+  { to: '/faculty/announcements', label: 'Announcements', icon: Megaphone },
+  { to: '/faculty/requests', label: 'Requests & Complaints', icon: Inbox },
+  { to: '/faculty/team', label: 'Faculty Team', icon: UserCog },
+];
+
+export function FacultyLayout() {
+  const { theme, toggleTheme, faculty, logoutFaculty } = usePortal();
+  const navigate = useNavigate();
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const handleLogout = () => {
+    logoutFaculty();
+    navigate('/faculty/login');
+  };
+
+  const SidebarInner = ({ isMobile = false }: { isMobile?: boolean }) => (
+    <div className="flex h-full flex-col justify-between bg-portal-sidebar border-r border-portal-border select-none">
+      <div className="flex flex-col overflow-y-auto px-3 pt-5 pb-3">
+        <div className="mb-5 flex items-center justify-between px-2">
+          <Link to="/faculty" className="flex items-center gap-3">
+            <BrandMark size="md" />
+            <div className="flex flex-col">
+              <span className="text-[15px] font-bold tracking-tight text-portal-text">
+                Bano Qabil
+              </span>
+              <span className="text-[10px] font-semibold uppercase tracking-widest text-cyan-500 dark:text-cyan-400">
+                Faculty Panel
+              </span>
+            </div>
+          </Link>
+          {isMobile && (
+            <button
+              onClick={() => setMobileOpen(false)}
+              className="rounded-lg p-1.5 text-portal-muted hover:bg-portal-card"
+            >
+              <X className="h-5 w-5" />
+            </button>
+          )}
+        </div>
+
+        {faculty && (
+          <div className="mb-4 mx-1 rounded-xl border border-portal-border bg-portal-card p-3">
+            <div className="flex items-center gap-2.5">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-cyan-500 text-xs font-bold text-white">
+                {faculty.full_name
+                  .split(' ')
+                  .map((n) => n[0])
+                  .join('')
+                  .slice(0, 2)}
+              </div>
+              <div className="min-w-0">
+                <p className="truncate text-xs font-bold text-portal-text">
+                  {faculty.full_name}
+                </p>
+                <p className="truncate text-[11px] text-portal-muted">{faculty.role}</p>
+              </div>
+            </div>
+          </div>
+        )}
+
+        <nav className="space-y-1">
+          {FACULTY_NAV.map(({ to, label, icon: Icon, end }) => (
+            <NavLink
+              key={to}
+              to={to}
+              end={end}
+              onClick={() => isMobile && setMobileOpen(false)}
+              className={({ isActive }) =>
+                `group flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-medium transition-all ${
+                  isActive
+                    ? 'bg-portal-accentSoft text-indigo-600 dark:text-indigo-300 ring-1 ring-portal-accentBorder font-semibold shadow-sm'
+                    : 'text-portal-muted hover:bg-portal-cardHover hover:text-portal-text'
+                }`
+              }
+            >
+              {({ isActive }) => (
+                <>
+                  <Icon
+                    className={`h-[18px] w-[18px] shrink-0 ${
+                      isActive
+                        ? 'text-indigo-500 dark:text-indigo-400'
+                        : 'text-portal-faint group-hover:text-portal-text'
+                    }`}
+                  />
+                  <span>{label}</span>
+                </>
+              )}
+            </NavLink>
+          ))}
+        </nav>
+      </div>
+
+      <div className="space-y-2 border-t border-portal-border p-3">
+        <button
+          type="button"
+          onClick={toggleTheme}
+          className="flex w-full items-center justify-center gap-2.5 rounded-xl border border-portal-border bg-portal-card px-3 py-2.5 text-xs font-semibold text-portal-text transition-all hover:bg-portal-cardHover"
+        >
+          {theme === 'dark' ? (
+            <>
+              <Sun className="h-4 w-4 text-amber-400" />
+              <span>Light mode</span>
+            </>
+          ) : (
+            <>
+              <Moon className="h-4 w-4 text-indigo-600" />
+              <span>Dark mode</span>
+            </>
+          )}
+        </button>
+
+        <Link
+          to="/"
+          className="flex w-full items-center justify-center gap-2 rounded-xl border border-indigo-500/20 bg-indigo-500/5 px-3 py-2 text-[11.5px] font-semibold text-indigo-500 dark:text-indigo-300 transition-all hover:bg-indigo-500/15"
+        >
+          <GraduationCap className="h-3.5 w-3.5" />
+          <span>Student Portal</span>
+        </Link>
+
+        <button
+          type="button"
+          onClick={handleLogout}
+          className="flex w-full items-center justify-center gap-2.5 rounded-xl border border-portal-border bg-portal-card px-3 py-2.5 text-xs font-semibold text-rose-500 transition-all hover:border-rose-500/30 hover:bg-rose-500/10"
+        >
+          <LogOut className="h-4 w-4" />
+          <span>Log out</span>
+        </button>
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="flex min-h-screen bg-portal-bg text-portal-text">
+      <aside className="hidden md:block w-[256px] shrink-0">
+        <div className="sticky top-0 h-screen">
+          <SidebarInner />
+        </div>
+      </aside>
+
+      <div className="flex flex-1 flex-col min-w-0">
+        <header className="sticky top-0 z-30 flex items-center justify-between border-b border-portal-border bg-portal-sidebar/90 px-4 py-3 backdrop-blur-md md:hidden">
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => setMobileOpen(true)}
+              className="rounded-lg p-1.5 text-portal-text hover:bg-portal-card"
+            >
+              <Menu className="h-5 w-5" />
+            </button>
+            <BrandMark size="sm" />
+            <span className="text-sm font-bold">Faculty Panel</span>
+          </div>
+          <Link
+            to="/"
+            className="rounded-lg border border-portal-border bg-portal-card px-2.5 py-1.5 text-xs font-semibold"
+          >
+            Student View
+          </Link>
+        </header>
+
+        {mobileOpen && (
+          <div className="fixed inset-0 z-50 flex md:hidden">
+            <div
+              className="fixed inset-0 bg-black/60"
+              onClick={() => setMobileOpen(false)}
+            />
+            <div className="relative z-10 w-64 max-w-[82vw]">
+              <SidebarInner isMobile />
+            </div>
+          </div>
+        )}
+
+        <main className="relative flex-1 overflow-x-hidden">
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-gradient-to-b from-cyan-500/[0.05] via-indigo-500/[0.03] to-transparent" />
+          <div className="relative mx-auto w-full max-w-6xl px-4 py-7 sm:px-8 sm:py-9">
+            <Outlet />
+          </div>
+        </main>
+      </div>
+    </div>
+  );
+}

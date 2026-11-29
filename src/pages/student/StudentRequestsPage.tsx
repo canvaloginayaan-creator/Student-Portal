@@ -205,11 +205,34 @@ export function StudentRequestsPage() {
                 {r.current_value} → {r.requested_value}
               </p>
               <p className="text-xs text-portal-muted">{r.reason}</p>
-              {r.reviewer_notes && (
-                <div className="rounded-xl border border-portal-borderStrong bg-portal-accentSoft/40 p-3 text-xs text-portal-text">
-                  <strong>Coordinator Note:</strong> {r.reviewer_notes}
-                </div>
-              )}
+              {(() => {
+                if (!r.reviewer_notes) return null;
+                let normalizedNote = r.reviewer_notes;
+                if (
+                  r.status === 'Approved' &&
+                  /^Request rejected by Academic Coordinator\.$/i.test(normalizedNote.trim())
+                ) {
+                  normalizedNote = 'Request approved by Academic Coordinator.';
+                } else if (
+                  r.status === 'Rejected' &&
+                  /^Request approved by Academic Coordinator\.$/i.test(normalizedNote.trim())
+                ) {
+                  normalizedNote = 'Request rejected by Academic Coordinator.';
+                }
+                return (
+                  <div
+                    className={`rounded-xl border p-3 text-xs text-portal-text ${
+                      r.status === 'Approved'
+                        ? 'border-emerald-500/25 bg-emerald-500/10'
+                        : r.status === 'Rejected'
+                        ? 'border-rose-500/25 bg-rose-500/10'
+                        : 'border-portal-borderStrong bg-portal-accentSoft/40'
+                    }`}
+                  >
+                    <strong>Coordinator Note:</strong> {normalizedNote}
+                  </div>
+                );
+              })()}
             </div>
           ))}
         </div>

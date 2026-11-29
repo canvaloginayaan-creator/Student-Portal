@@ -22,6 +22,10 @@ import {
   resetStudentPin,
   verifyStudentId,
 } from '../../lib/portalApi';
+import {
+  FRONTEND_WEB_DEV_COURSE_URL,
+  getSwitchToFacultyLogin,
+} from '../../lib/portalUrls';
 
 type AuthMode = 'id_step' | 'pin_step' | 'register' | 'issued_credentials' | 'forgot_pin';
 
@@ -264,13 +268,22 @@ export function StudentLoginPage() {
             </div>
           </div>
 
-          <Link
-            to="/faculty/login"
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#EAE2D3]/25 bg-[#EAE2D3]/10 px-3.5 py-1.5 text-xs font-semibold text-[#F3EFE6] backdrop-blur-sm hover:border-[#EAE2D3]/45 hover:bg-[#EAE2D3]/20"
-          >
-            <ShieldCheck className="h-3.5 w-3.5 text-[#EAE2D3]" />
-            Faculty Portal
-          </Link>
+          {(() => {
+            const facultyLogin = getSwitchToFacultyLogin();
+            const linkCls =
+              'inline-flex items-center gap-1.5 rounded-full border border-[#EAE2D3]/25 bg-[#EAE2D3]/10 px-3.5 py-1.5 text-xs font-semibold text-[#F3EFE6] backdrop-blur-sm hover:border-[#EAE2D3]/45 hover:bg-[#EAE2D3]/20';
+            return facultyLogin.external ? (
+              <a href={facultyLogin.href} className={linkCls}>
+                <ShieldCheck className="h-3.5 w-3.5 text-[#EAE2D3]" />
+                Faculty Portal
+              </a>
+            ) : (
+              <Link to={facultyLogin.href} className={linkCls}>
+                <ShieldCheck className="h-3.5 w-3.5 text-[#EAE2D3]" />
+                Faculty Portal
+              </Link>
+            );
+          })()}
         </div>
 
         <div className="relative z-10 my-12 max-w-md">
@@ -290,13 +303,18 @@ export function StudentLoginPage() {
           </p>
 
           {/* Course Preview Two-Tone Obsidian + Champagne Card */}
-          <div className="mt-8 flex items-center justify-between gap-4 rounded-2xl border border-[#EAE2D3]/15 bg-[#0B0B0C]/95 p-4 shadow-2xl backdrop-blur-md">
+          <a
+            href={FRONTEND_WEB_DEV_COURSE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group mt-8 flex items-center justify-between gap-4 rounded-2xl border border-[#EAE2D3]/15 bg-[#0B0B0C]/95 p-4 shadow-2xl backdrop-blur-md transition-all hover:border-[#EAE2D3]/40 hover:bg-[#121214]"
+          >
             <div className="flex items-center gap-3.5">
-              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#EAE2D3] text-[#0B0A09] shadow-sm">
+              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#EAE2D3] text-[#0B0A09] shadow-sm transition-transform duration-200 group-hover:scale-105">
                 <GraduationCap className="h-5 w-5" />
               </div>
               <div>
-                <p className="text-sm font-bold text-[#F3EFE6]">
+                <p className="text-sm font-bold text-[#F3EFE6] group-hover:underline underline-offset-4">
                   Frontend Web Development
                 </p>
                 <p className="text-xs text-[#B0AAA0]">
@@ -307,7 +325,7 @@ export function StudentLoginPage() {
             <span className="inline-flex items-center gap-1 rounded-full bg-[#EAE2D3]/12 px-3 py-1 text-[11px] font-semibold text-[#EAE2D3] ring-1 ring-[#EAE2D3]/25">
               <Flame className="h-3.5 w-3.5" /> 4 day streak
             </span>
-          </div>
+          </a>
         </div>
 
         <div className="relative z-10 flex items-center justify-between text-xs text-[#7D786F]">

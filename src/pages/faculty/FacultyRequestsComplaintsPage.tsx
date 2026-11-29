@@ -9,6 +9,20 @@ import {
 } from '../../lib/portalApi';
 import type { ChangeRequest, Complaint } from '../../types/portal';
 
+function isAutoRequestNote(note?: string | null): boolean {
+  if (!note) return true;
+  return /^Request (approved|rejected|pending) by Academic Coordinator\.$/i.test(
+    note.trim()
+  );
+}
+
+function isAutoComplaintNote(note?: string | null): boolean {
+  if (!note) return true;
+  return /^(Reviewed and addressed|Marked in review) by Faculty Office\.$/i.test(
+    note.trim()
+  );
+}
+
 export function FacultyRequestsComplaintsPage() {
   const { showToast } = usePortal();
   const [complaints, setComplaints] = useState<Complaint[]>([]);
@@ -24,12 +38,19 @@ export function FacultyRequestsComplaintsPage() {
   }, []);
 
   const handleResolveComplaint = async (c: Complaint, status: string) => {
-    const response = (replyText[c.id] ?? c.faculty_response ?? '').trim();
-    const updated = await respondToComplaint(
-      c.id,
-      status,
-      response || 'Reviewed and addressed by Faculty Office.'
-    );
+    const customTyped =
+      replyText[c.id] !== undefined
+        ? replyText[c.id].trim()
+        : !isAutoComplaintNote(c.faculty_response)
+        ? (c.faculty_response || '').trim()
+        : '';
+
+    const defaultNote =
+      status === 'In Review'
+        ? 'Marked in review by Faculty Office.'
+        : 'Reviewed and addressed by Faculty Office.';
+
+    const updated = await respondToComplaint(c.id, status, customTyped || defaultNote);
     setComplaints((prev) =>
       prev.map((item) => (item.id === c.id ? { ...item, ...updated } : item))
     );
@@ -37,15 +58,27 @@ export function FacultyRequestsComplaintsPage() {
   };
 
   const handleDecision = async (r: ChangeRequest, status: 'Approved' | 'Rejected') => {
-    const notes = (reqNotes[r.id] ?? r.reviewer_notes ?? '').trim();
-    const updated = await reviewChangeRequest(
-      r.id,
-      status,
-      notes || `Request ${status.toLowerCase()} by Academic Coordinator.`
-    );
+    const customTyped =
+      reqNotes[r.id] !== undefined
+        ? reqNotes[r.id].trim()
+        : !isAutoRequestNote(r.reviewer_notes)
+        ? (r.reviewer_notes || '').trim()
+        : '';
+
+    const finalNotes =
+      customTyped || `Request ${status.toLowerCase()} by Academic Coordinator.`;
+
+    const updated = await reviewChangeRequest(r.id, status, finalNotes);
     setRequests((prev) =>
       prev.map((item) => (item.id === r.id ? { ...item, ...updated } : item))
     );
+    if (!customTyped) {
+      setReqNotes((prev) => {
+        const next = { ...prev };
+        delete next[r.id];
+        return next;
+      });
+    }
     showToast(`Change request ${status}!`);
   };
 
@@ -75,57 +108,80 @@ export function FacultyRequestsComplaintsPage() {
             No pending student transfer requests right now.
           </div>
         ) : (
-          requests.map((r) => (
-            <div
-              key={r.id}
-              className="rounded-2xl border border-portal-border bg-portal-card p-5 space-y-3 shadow-portal text-xs"
-            >
-              <div className="flex items-center justify-between">
-                <div>
-                  <span className="font-bold text-portal-text">
-                    {r.student?.full_name || 'Student'}
-                  </span>{' '}
-                  <span className="font-mono text-portal-text">
-                    #{r.student?.student_id}
-                  </span>{' '}
-                  · <span className="text-portal-text font-semibold">{r.request_type}</span>
-                </div>
-                <span className="rounded-full bg-portal-accentSoft px-3 py-0.5 font-bold text-portal-text">
-                  {r.status}
-                </span>
-              </div>
-              <p className="font-bold text-portal-text">
-                {r.current_value} → {r.requested_value}
-              </p>
-              <p className="text-portal-muted">{r.reason}</p>
+          requests.map((r) => {
+            const inputValue =
+              reqNotes[r.id] !== undefined
+                ? reqNotes[r.id]
+                : isAutoRequestNote(r.reviewer_notes)
+                ? ''
+                : r.reviewer_notes || '';
 
-              <div className="flex flex-wrap items-center gap-2 pt-1">
-                <input
-                  type="text"
-                  value={reqNotes[r.id] ?? r.reviewer_notes ?? ''}
-                  onChange={(e) =>
-                    setReqNotes((prev) => ({ ...prev, [r.id]: e.target.value }))
-                  }
-                  placeholder="Add coordinator remarks..."
-                  className="flex-1 rounded-xl border border-portal-border bg-portal-bg px-3 py-2 text-portal-text"
-                />
-                <button
-                  type="button"
-                  onClick={() => handleDecision(r, 'Approved')}
-                  className="inline-flex items-center gap-1 rounded-xl bg-emerald-600 px-3.5 py-2 font-bold text-white"
-                >
-                  <Check className="h-3.5 w-3.5" /> Approve
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleDecision(r, 'Rejected')}
-                  className="inline-flex items-center gap-1 rounded-xl bg-rose-600 px-3.5 py-2 font-bold text-white"
-                >
-                  <X className="h-3.5 w-3.5" /> Reject
-                </button>
+            return (
+              <div
+                key={r.id}
+                className="rounded-2xl border border-portal-border bg-portal-card p-5 space-y-3 shadow-portal text-xs"
+              >
+                <div className="flex items-center justify-between">
+                  <div>
+                    <span className="font-bold text-portal-text">
+                      {r.student?.full_name || 'Student'}
+                    </span>{' '}
+                    <span className="font-mono text-portal-text">
+                      #{r.student?.student_id}
+                    </span>{' '}
+                    · <span className="text-portal-text font-semibold">{r.request_type}</span>
+                  </div>
+                  <span
+                    className={`rounded-full px-3 py-0.5 font-bold ${
+                      r.status === 'Approved'
+                        ? 'bg-emerald-500/15 text-emerald-500 dark:text-emerald-400'
+                        : r.status === 'Rejected'
+                        ? 'bg-rose-500/15 text-rose-500 dark:text-rose-400'
+                        : 'bg-amber-500/15 text-amber-500 dark:text-amber-400'
+                    }`}
+                  >
+                    {r.status}
+                  </span>
+                </div>
+                <p className="font-bold text-portal-text">
+                  {r.current_value} → {r.requested_value}
+                </p>
+                <p className="text-portal-muted">{r.reason}</p>
+
+                {r.reviewer_notes && (
+                  <p className="text-[11px] text-portal-muted">
+                    Current note: <span className="text-portal-text">{r.reviewer_notes}</span>
+                  </p>
+                )}
+
+                <div className="flex flex-wrap items-center gap-2 pt-1">
+                  <input
+                    type="text"
+                    value={inputValue}
+                    onChange={(e) =>
+                      setReqNotes((prev) => ({ ...prev, [r.id]: e.target.value }))
+                    }
+                    placeholder="Add custom coordinator remarks (optional)..."
+                    className="flex-1 rounded-xl border border-portal-border bg-portal-bg px-3 py-2 text-portal-text"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => handleDecision(r, 'Approved')}
+                    className="inline-flex items-center gap-1 rounded-xl bg-emerald-600 px-3.5 py-2 font-bold text-white hover:bg-emerald-500"
+                  >
+                    <Check className="h-3.5 w-3.5" /> Approve
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleDecision(r, 'Rejected')}
+                    className="inline-flex items-center gap-1 rounded-xl bg-rose-600 px-3.5 py-2 font-bold text-white hover:bg-rose-500"
+                  >
+                    <X className="h-3.5 w-3.5" /> Reject
+                  </button>
+                </div>
               </div>
-            </div>
-          ))
+            );
+          })
         )}
       </section>
 
@@ -139,55 +195,64 @@ export function FacultyRequestsComplaintsPage() {
             No student complaints filed yet.
           </div>
         ) : (
-          complaints.map((c) => (
-            <div
-              key={c.id}
-              className="rounded-2xl border border-portal-border bg-portal-card p-5 space-y-3 shadow-portal text-xs"
-            >
-              <div className="flex items-center justify-between">
-                <div>
-                  <span className="font-bold text-portal-text">
-                    {c.student?.full_name || 'Student'}
-                  </span>{' '}
-                  <span className="font-mono text-portal-text">
-                    #{c.student?.student_id}
-                  </span>{' '}
-                  · <span className="text-amber-400 font-semibold">{c.category}</span>
-                </div>
-                <span className="rounded-full bg-portal-accentSoft px-3 py-0.5 font-bold text-portal-text">
-                  {c.status}
-                </span>
-              </div>
-              <p className="font-bold text-portal-text">{c.subject}</p>
-              <p className="text-portal-muted">{c.description}</p>
+          complaints.map((c) => {
+            const inputValue =
+              replyText[c.id] !== undefined
+                ? replyText[c.id]
+                : isAutoComplaintNote(c.faculty_response)
+                ? ''
+                : c.faculty_response || '';
 
-              <div className="flex flex-wrap items-center gap-2 pt-1">
-                <input
-                  type="text"
-                  value={replyText[c.id] ?? c.faculty_response ?? ''}
-                  onChange={(e) =>
-                    setReplyText((prev) => ({ ...prev, [c.id]: e.target.value }))
-                  }
-                  placeholder="Write official faculty response..."
-                  className="flex-1 rounded-xl border border-portal-border bg-portal-bg px-3 py-2 text-portal-text"
-                />
-                <button
-                  type="button"
-                  onClick={() => handleResolveComplaint(c, 'In Review')}
-                  className="rounded-xl border border-amber-500/30 bg-amber-500/15 px-3.5 py-2 font-bold text-amber-400"
-                >
-                  Mark In Review
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleResolveComplaint(c, 'Resolved')}
-                  className="rounded-xl bg-emerald-600 px-4 py-2 font-bold text-white"
-                >
-                  Resolve &amp; Reply
-                </button>
+            return (
+              <div
+                key={c.id}
+                className="rounded-2xl border border-portal-border bg-portal-card p-5 space-y-3 shadow-portal text-xs"
+              >
+                <div className="flex items-center justify-between">
+                  <div>
+                    <span className="font-bold text-portal-text">
+                      {c.student?.full_name || 'Student'}
+                    </span>{' '}
+                    <span className="font-mono text-portal-text">
+                      #{c.student?.student_id}
+                    </span>{' '}
+                    · <span className="text-amber-500 dark:text-amber-400 font-semibold">{c.category}</span>
+                  </div>
+                  <span className="rounded-full bg-portal-accentSoft px-3 py-0.5 font-bold text-portal-text">
+                    {c.status}
+                  </span>
+                </div>
+                <p className="font-bold text-portal-text">{c.subject}</p>
+                <p className="text-portal-muted">{c.description}</p>
+
+                <div className="flex flex-wrap items-center gap-2 pt-1">
+                  <input
+                    type="text"
+                    value={inputValue}
+                    onChange={(e) =>
+                      setReplyText((prev) => ({ ...prev, [c.id]: e.target.value }))
+                    }
+                    placeholder="Write official faculty response..."
+                    className="flex-1 rounded-xl border border-portal-border bg-portal-bg px-3 py-2 text-portal-text"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => handleResolveComplaint(c, 'In Review')}
+                    className="rounded-xl border border-amber-500/30 bg-amber-500/15 px-3.5 py-2 font-bold text-amber-500 dark:text-amber-400"
+                  >
+                    Mark In Review
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleResolveComplaint(c, 'Resolved')}
+                    className="rounded-xl bg-emerald-600 px-4 py-2 font-bold text-white hover:bg-emerald-500"
+                  >
+                    Resolve &amp; Reply
+                  </button>
+                </div>
               </div>
-            </div>
-          ))
+            );
+          })
         )}
       </section>
     </div>

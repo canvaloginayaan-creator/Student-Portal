@@ -12,6 +12,7 @@ import {
   Clock,
   CheckCircle2,
   AlertCircle,
+  ExternalLink,
 } from 'lucide-react';
 import { usePortal } from '../../context/PortalContext';
 import {
@@ -22,6 +23,7 @@ import {
   fetchAttendanceForBatch,
   fetchQuizzes,
 } from '../../lib/portalApi';
+import { facultyPath, getCourseExternalUrl } from '../../lib/portalUrls';
 import type { Assignment, Submission } from '../../types/portal';
 
 export function FacultyDashboardPage() {
@@ -85,10 +87,10 @@ export function FacultyDashboardPage() {
     <div className="space-y-8">
       {/* Faculty Hero Banner */}
       <div className="relative overflow-hidden rounded-2xl border border-portal-border bg-portal-card p-6 sm:p-8 shadow-portal">
-        <div className="pointer-events-none absolute -right-14 -top-14 h-64 w-64 rounded-full bg-gradient-to-br from-white/[0.06] via-zinc-400/[0.03] to-transparent blur-2xl" />
+        <div className="pointer-events-none absolute -right-14 -top-14 h-64 w-64 rounded-full bg-gradient-to-br from-[#EAE2D3]/[0.07] via-[#C8B99E]/[0.03] to-transparent blur-2xl" />
         <div className="relative flex flex-wrap items-center justify-between gap-6">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-portal-accentSoft px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-portal-text ring-1 ring-zinc-900/15 dark:ring-white/20">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-portal-accentSoft px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-portal-text ring-1 ring-portal-borderStrong">
               {faculty?.role || 'Instructor'} · {faculty?.department || 'Academic Faculty'}
             </span>
             <h1 className="mt-3 font-display text-2xl sm:text-3xl font-bold text-portal-text">
@@ -107,13 +109,13 @@ export function FacultyDashboardPage() {
 
           <div className="flex flex-wrap gap-2.5">
             <Link
-              to="/faculty/assignments"
+              to={facultyPath('/assignments')}
               className="inline-flex items-center gap-2 rounded-xl btn-platinum px-4 py-2.5 text-xs font-bold "
             >
               <PlusCircle className="h-4 w-4" /> Upload Assignment
             </Link>
             <Link
-              to="/faculty/quizzes"
+              to={facultyPath('/quizzes')}
               className="inline-flex items-center gap-2 rounded-xl border border-portal-borderStrong bg-portal-elevated px-4 py-2.5 text-xs font-bold text-portal-text hover:bg-portal-accentSoft"
             >
               <HelpCircle className="h-4 w-4" /> Create Quiz
@@ -125,7 +127,7 @@ export function FacultyDashboardPage() {
       {/* 4 Live KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <Link
-          to="/faculty/batches"
+          to={facultyPath('/batches')}
           className="rounded-2xl border border-portal-border bg-portal-card p-5 shadow-portal transition hover:border-portal-borderStrong"
         >
           <div className="flex items-center justify-between">
@@ -143,7 +145,7 @@ export function FacultyDashboardPage() {
         </Link>
 
         <Link
-          to="/faculty/assignments"
+          to={facultyPath('/assignments')}
           className="rounded-2xl border border-amber-500/25 bg-portal-card p-5 shadow-portal transition hover:border-amber-500/50"
         >
           <div className="flex items-center justify-between">
@@ -161,7 +163,7 @@ export function FacultyDashboardPage() {
         </Link>
 
         <Link
-          to="/faculty/quizzes"
+          to={facultyPath('/quizzes')}
           className="rounded-2xl border border-portal-border bg-portal-card p-5 shadow-portal transition hover:border-portal-borderStrong"
         >
           <div className="flex items-center justify-between">
@@ -179,7 +181,7 @@ export function FacultyDashboardPage() {
         </Link>
 
         <Link
-          to="/faculty/attendance"
+          to={facultyPath('/attendance')}
           className="rounded-2xl border border-portal-border bg-portal-card p-5 shadow-portal transition hover:border-portal-borderStrong"
         >
           <div className="flex items-center justify-between">
@@ -209,7 +211,7 @@ export function FacultyDashboardPage() {
               </p>
             </div>
             <Link
-              to="/faculty/assignments"
+              to={facultyPath('/assignments')}
               className="inline-flex items-center gap-1 text-xs font-bold text-portal-text hover:underline"
             >
               Open Grading Studio <ArrowRight className="h-3.5 w-3.5" />
@@ -225,7 +227,7 @@ export function FacultyDashboardPage() {
               {recentUngraded.map((sub) => (
                 <Link
                   key={sub.id}
-                  to={`/faculty/assignments?assignment=${sub.assignment_id}`}
+                  to={`${facultyPath('/assignments')}?assignment=${sub.assignment_id}`}
                   className="flex items-center justify-between gap-3 rounded-xl border border-portal-border bg-portal-bg/60 px-4 py-3 transition hover:border-portal-borderStrong"
                 >
                   <div className="min-w-0">
@@ -259,7 +261,7 @@ export function FacultyDashboardPage() {
             <div className="flex items-center justify-between">
               <h2 className="text-base font-bold text-portal-text">Teaching Register</h2>
               <Link
-                to="/faculty/attendance"
+                to={facultyPath('/attendance')}
                 className="text-xs font-bold text-portal-text hover:underline"
               >
                 Mark Attendance →
@@ -277,36 +279,51 @@ export function FacultyDashboardPage() {
                         room: 'Lab 204',
                       },
                     ]
-              ).map((slot, i) => (
-                <div
-                  key={i}
-                  className="flex items-center justify-between rounded-xl border border-portal-border bg-portal-bg/60 px-4 py-3 text-xs"
-                >
-                  <div className="flex items-center gap-2.5">
-                    <Clock className="h-4 w-4 text-portal-text" />
-                    <div>
-                      <p className="font-bold text-portal-text">{slot.course}</p>
-                      <p className="text-[11px] text-portal-muted">{slot.room}</p>
+              ).map((slot, i) => {
+                const courseUrl = getCourseExternalUrl(slot.course);
+                return (
+                  <div
+                    key={i}
+                    className="flex items-center justify-between rounded-xl border border-portal-border bg-portal-bg/60 px-4 py-3 text-xs"
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <Clock className="h-4 w-4 text-portal-text" />
+                      <div>
+                        {courseUrl ? (
+                          <a
+                            href={courseUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 font-bold text-portal-text hover:underline underline-offset-4"
+                          >
+                            <span>{slot.course}</span>
+                            <ExternalLink className="h-3 w-3 text-portal-muted" />
+                          </a>
+                        ) : (
+                          <p className="font-bold text-portal-text">{slot.course}</p>
+                        )}
+                        <p className="text-[11px] text-portal-muted">{slot.room}</p>
+                      </div>
                     </div>
+                    <span className="font-mono text-[11px] font-semibold text-portal-text">
+                      {slot.time}
+                    </span>
                   </div>
-                  <span className="font-mono text-[11px] font-semibold text-portal-text">
-                    {slot.time}
-                  </span>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
 
           {/* Faculty Quick Shortcuts */}
           <div className="grid grid-cols-2 gap-3">
             <Link
-              to="/faculty/study-guides"
+              to={facultyPath('/study-guides')}
               className="flex items-center gap-2.5 rounded-xl border border-portal-border bg-portal-card p-3.5 text-xs font-bold text-portal-text hover:border-portal-borderStrong"
             >
               <BookOpen className="h-4 w-4 text-amber-400" /> Study Guides
             </Link>
             <Link
-              to="/faculty/announcements"
+              to={facultyPath('/announcements')}
               className="flex items-center gap-2.5 rounded-xl border border-portal-border bg-portal-card p-3.5 text-xs font-bold text-portal-text hover:border-portal-borderStrong"
             >
               <Megaphone className="h-4 w-4 text-portal-text" /> Broadcast Alert

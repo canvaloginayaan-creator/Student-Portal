@@ -50,6 +50,9 @@ export function StudentQuizDetailPage() {
       .then(([allQuizzes, qList, myAttempts]) => {
         const found = allQuizzes.find((q) => q.id === id) || null;
         setQuiz(found);
+        if (found?.title) {
+          document.title = `${found.title} - Bano Qabil`;
+        }
         setQuestions(qList);
         const att = myAttempts.find((a) => a.quiz_id === id) || null;
         setAttempt(att);

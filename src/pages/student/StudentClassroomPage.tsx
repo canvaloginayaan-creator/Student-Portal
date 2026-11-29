@@ -12,8 +12,10 @@ import {
   MessageSquare,
   FileBarChart2,
   BookMarked,
+  ExternalLink,
 } from 'lucide-react';
 import { usePortal } from '../../context/PortalContext';
+import { getCourseExternalUrl } from '../../lib/portalUrls';
 import {
   fetchAssignments,
   fetchAttendanceForBatch,
@@ -200,17 +202,44 @@ export function StudentClassroomPage() {
           </div>
         </div>
 
-        <div className="flex items-center gap-4 p-5">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl badge-obsidian ">
-            <BookOpen className="h-5 w-5" />
-          </div>
-          <div>
-            <p className="text-xs text-portal-muted">Course</p>
-            <p className="text-sm font-bold text-zinc-800 dark:text-zinc-200">
-              {currentBatch?.course_title || 'Frontend Web Development'}
-            </p>
-          </div>
-        </div>
+        {(() => {
+          const courseTitle = currentBatch?.course_title || 'Frontend Web Development';
+          const courseUrl = getCourseExternalUrl(courseTitle);
+          if (courseUrl) {
+            return (
+              <a
+                href={courseUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center justify-between gap-4 p-5 transition-colors hover:bg-portal-cardHover rounded-b-2xl"
+              >
+                <div className="flex items-center gap-4">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl badge-obsidian transition-transform duration-200 group-hover:scale-105">
+                    <BookOpen className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <p className="text-xs text-portal-muted">Course</p>
+                    <p className="inline-flex items-center gap-1.5 text-sm font-bold text-portal-text group-hover:underline underline-offset-4">
+                      <span>{courseTitle}</span>
+                      <ExternalLink className="h-3.5 w-3.5 text-portal-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-portal-text" />
+                    </p>
+                  </div>
+                </div>
+              </a>
+            );
+          }
+          return (
+            <div className="flex items-center gap-4 p-5">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl badge-obsidian ">
+                <BookOpen className="h-5 w-5" />
+              </div>
+              <div>
+                <p className="text-xs text-portal-muted">Course</p>
+                <p className="text-sm font-bold text-portal-text">{courseTitle}</p>
+              </div>
+            </div>
+          );
+        })()}
       </div>
 
       {/* 6-Tile Classroom Action Grid */}

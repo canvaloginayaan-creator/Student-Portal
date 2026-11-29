@@ -12,9 +12,11 @@ import {
   ChevronDown,
   MapPin,
   User,
+  ExternalLink,
 } from 'lucide-react';
 import { usePortal } from '../../context/PortalContext';
 import { fetchAttendanceForBatch } from '../../lib/portalApi';
+import { getCourseExternalUrl } from '../../lib/portalUrls';
 
 export function StudentHomePage() {
   const { student, currentBatch } = usePortal();
@@ -181,9 +183,24 @@ export function StudentHomePage() {
                       <span className="block text-[10px] uppercase text-portal-faint">
                         Course
                       </span>
-                      <span className="font-semibold text-portal-text">
-                        {currentBatch.course_title}
-                      </span>
+                      {(() => {
+                        const courseUrl = getCourseExternalUrl(currentBatch.course_title);
+                        return courseUrl ? (
+                          <a
+                            href={courseUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 font-semibold text-portal-text hover:underline underline-offset-4"
+                          >
+                            <span>{currentBatch.course_title}</span>
+                            <ExternalLink className="h-3 w-3 text-portal-muted" />
+                          </a>
+                        ) : (
+                          <span className="font-semibold text-portal-text">
+                            {currentBatch.course_title}
+                          </span>
+                        );
+                      })()}
                     </div>
                   </div>
                   <div className="flex items-center gap-2 text-portal-muted">

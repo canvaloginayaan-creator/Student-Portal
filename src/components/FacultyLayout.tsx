@@ -21,18 +21,19 @@ import {
 import { usePortal } from '../context/PortalContext';
 import { BrandMark } from './BrandMark';
 import { PageTransition } from './ClickMotionSystem';
+import { facultyPath, getSwitchToStudentPortal } from '../lib/portalUrls';
 
-const FACULTY_NAV = [
-  { to: '/faculty', label: 'Overview', icon: LayoutDashboard, end: true },
-  { to: '/faculty/batches', label: 'Batches & Students', icon: Users },
-  { to: '/faculty/assignments', label: 'Assignments & Grading', icon: FileCheck2 },
-  { to: '/faculty/quizzes', label: 'Quizzes & Builder', icon: HelpCircle },
-  { to: '/faculty/attendance', label: 'Attendance Register', icon: CalendarCheck2 },
-  { to: '/faculty/study-guides', label: 'Study Guides', icon: BookOpen },
-  { to: '/faculty/forum', label: 'Class Forum', icon: MessageSquare },
-  { to: '/faculty/announcements', label: 'Announcements', icon: Megaphone },
-  { to: '/faculty/requests', label: 'Requests & Complaints', icon: Inbox },
-  { to: '/faculty/team', label: 'Faculty Team', icon: UserCog },
+const FACULTY_NAV_DEFS = [
+  { sub: '', label: 'Overview', icon: LayoutDashboard, end: true },
+  { sub: '/batches', label: 'Batches & Students', icon: Users },
+  { sub: '/assignments', label: 'Assignments & Grading', icon: FileCheck2 },
+  { sub: '/quizzes', label: 'Quizzes & Builder', icon: HelpCircle },
+  { sub: '/attendance', label: 'Attendance Register', icon: CalendarCheck2 },
+  { sub: '/study-guides', label: 'Study Guides', icon: BookOpen },
+  { sub: '/forum', label: 'Class Forum', icon: MessageSquare },
+  { sub: '/announcements', label: 'Announcements', icon: Megaphone },
+  { sub: '/requests', label: 'Requests & Complaints', icon: Inbox },
+  { sub: '/team', label: 'Faculty Team', icon: UserCog },
 ];
 
 export function FacultyLayout() {
@@ -40,16 +41,18 @@ export function FacultyLayout() {
   const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  const studentSwitch = getSwitchToStudentPortal();
+
   const handleLogout = () => {
     logoutFaculty();
-    navigate('/faculty/login');
+    navigate(facultyPath('/login'));
   };
 
   const SidebarInner = ({ isMobile = false }: { isMobile?: boolean }) => (
     <div className="flex h-full flex-col justify-between bg-portal-sidebar border-r border-portal-border select-none">
       <div className="flex flex-col overflow-y-auto px-3 pt-5 pb-3">
         <div className="mb-5 flex items-center justify-between px-2">
-          <Link to="/faculty" className="flex items-center gap-3 group">
+          <Link to={facultyPath('')} className="flex items-center gap-3 group">
             <BrandMark size="md" />
             <div className="flex flex-col">
               <span className="text-[15px] font-bold tracking-tight text-portal-text">
@@ -91,34 +94,37 @@ export function FacultyLayout() {
         )}
 
         <nav className="space-y-1">
-          {FACULTY_NAV.map(({ to, label, icon: Icon, end }) => (
-            <NavLink
-              key={to}
-              to={to}
-              end={end}
-              onClick={() => isMobile && setMobileOpen(false)}
-              className={({ isActive }) =>
-                `group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-medium transition-all duration-200 ${
-                  isActive
-                    ? 'pill-silk'
-                    : 'text-portal-muted hover:bg-portal-cardHover hover:text-portal-text hover:translate-x-0.5'
-                }`
-              }
-            >
-              {({ isActive }) => (
-                <>
-                  <Icon
-                    className={`h-[18px] w-[18px] shrink-0 transition-transform duration-200 group-hover:scale-105 ${
-                      isActive
-                        ? 'text-portal-secondaryInk'
-                        : 'text-portal-faint group-hover:text-portal-text'
-                    }`}
-                  />
-                  <span>{label}</span>
-                </>
-              )}
-            </NavLink>
-          ))}
+          {FACULTY_NAV_DEFS.map(({ sub, label, icon: Icon, end }) => {
+            const to = facultyPath(sub);
+            return (
+              <NavLink
+                key={to}
+                to={to}
+                end={end}
+                onClick={() => isMobile && setMobileOpen(false)}
+                className={({ isActive }) =>
+                  `group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-medium transition-all duration-200 ${
+                    isActive
+                      ? 'pill-silk'
+                      : 'text-portal-muted hover:bg-portal-cardHover hover:text-portal-text hover:translate-x-0.5'
+                  }`
+                }
+              >
+                {({ isActive }) => (
+                  <>
+                    <Icon
+                      className={`h-[18px] w-[18px] shrink-0 transition-transform duration-200 group-hover:scale-105 ${
+                        isActive
+                          ? 'text-portal-secondaryInk'
+                          : 'text-portal-faint group-hover:text-portal-text'
+                      }`}
+                    />
+                    <span>{label}</span>
+                  </>
+                )}
+              </NavLink>
+            );
+          })}
         </nav>
       </div>
 
@@ -141,13 +147,23 @@ export function FacultyLayout() {
           )}
         </button>
 
-        <Link
-          to="/"
-          className="flex w-full items-center justify-center gap-2 rounded-xl border border-portal-border bg-portal-elevated/60 px-3 py-2 text-[11.5px] font-semibold text-portal-muted transition-all hover:border-portal-borderStrong hover:text-portal-text"
-        >
-          <GraduationCap className="h-3.5 w-3.5" />
-          <span>Student Portal</span>
-        </Link>
+        {studentSwitch.external ? (
+          <a
+            href={studentSwitch.href}
+            className="flex w-full items-center justify-center gap-2 rounded-xl border border-portal-border bg-portal-elevated/60 px-3 py-2 text-[11.5px] font-semibold text-portal-muted transition-all hover:border-portal-borderStrong hover:text-portal-text"
+          >
+            <GraduationCap className="h-3.5 w-3.5" />
+            <span>Student Portal</span>
+          </a>
+        ) : (
+          <Link
+            to={studentSwitch.href}
+            className="flex w-full items-center justify-center gap-2 rounded-xl border border-portal-border bg-portal-elevated/60 px-3 py-2 text-[11.5px] font-semibold text-portal-muted transition-all hover:border-portal-borderStrong hover:text-portal-text"
+          >
+            <GraduationCap className="h-3.5 w-3.5" />
+            <span>Student Portal</span>
+          </Link>
+        )}
 
         <button
           type="button"
@@ -182,12 +198,21 @@ export function FacultyLayout() {
             <BrandMark size="sm" />
             <span className="text-sm font-bold">Faculty Panel</span>
           </div>
-          <Link
-            to="/"
-            className="rounded-lg border border-portal-border bg-portal-card px-2.5 py-1.5 text-xs font-semibold"
-          >
-            Student View
-          </Link>
+          {studentSwitch.external ? (
+            <a
+              href={studentSwitch.href}
+              className="rounded-lg border border-portal-border bg-portal-card px-2.5 py-1.5 text-xs font-semibold"
+            >
+              Student View
+            </a>
+          ) : (
+            <Link
+              to={studentSwitch.href}
+              className="rounded-lg border border-portal-border bg-portal-card px-2.5 py-1.5 text-xs font-semibold"
+            >
+              Student View
+            </Link>
+          )}
         </header>
 
         {mobileOpen && (

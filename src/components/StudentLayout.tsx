@@ -24,6 +24,7 @@ import {
 import { usePortal } from '../context/PortalContext';
 import { BrandMark } from './BrandMark';
 import { PageTransition } from './ClickMotionSystem';
+import { getSwitchToFacultyPortal } from '../lib/portalUrls';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Home', icon: Home, end: true },
@@ -152,14 +153,30 @@ export function StudentLayout() {
           )}
         </button>
 
-        <Link
-          to="/faculty"
-          className="flex w-full items-center justify-center gap-2 rounded-xl border border-portal-border bg-portal-elevated/60 px-3 py-2 text-[11.5px] font-semibold text-portal-muted transition-all hover:border-portal-borderStrong hover:text-portal-text"
-          title="Open Faculty Portal"
-        >
-          <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
-          {(!collapsed || isMobile) && <span>Faculty Portal</span>}
-        </Link>
+        {(() => {
+          const switchTarget = getSwitchToFacultyPortal();
+          const btnClass =
+            'flex w-full items-center justify-center gap-2 rounded-xl border border-portal-border bg-portal-elevated/60 px-3 py-2 text-[11.5px] font-semibold text-portal-muted transition-all hover:border-portal-borderStrong hover:text-portal-text';
+          return switchTarget.external ? (
+            <a
+              href={switchTarget.href}
+              className={btnClass}
+              title="Open Faculty Portal"
+            >
+              <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
+              {(!collapsed || isMobile) && <span>Faculty Portal</span>}
+            </a>
+          ) : (
+            <Link
+              to={switchTarget.href}
+              className={btnClass}
+              title="Open Faculty Portal"
+            >
+              <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
+              {(!collapsed || isMobile) && <span>Faculty Portal</span>}
+            </Link>
+          );
+        })()}
 
         <button
           type="button"

@@ -48,6 +48,9 @@ export function StudentAssignmentDetailPage() {
       .then(([allAssignments, mySubs]) => {
         const found = allAssignments.find((a) => a.id === id) || null;
         setAssignment(found);
+        if (found?.title) {
+          document.title = `${found.title} - Bano Qabil`;
+        }
         const sub = mySubs.find((s) => s.assignment_id === id) || null;
         setSubmission(sub);
         if (sub) {

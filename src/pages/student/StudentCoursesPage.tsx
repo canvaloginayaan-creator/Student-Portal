@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { BookOpen, MonitorPlay } from 'lucide-react';
+import { BookOpen, MonitorPlay, ExternalLink } from 'lucide-react';
 import { usePortal } from '../../context/PortalContext';
 import { fetchStudentEnrollments } from '../../lib/portalApi';
+import { getCourseExternalUrl } from '../../lib/portalUrls';
 import type { Enrollment } from '../../types/portal';
 
 export function StudentCoursesPage() {
@@ -83,7 +84,22 @@ export function StudentCoursesPage() {
                         {b.start_date} – {b.end_date} · {b.status}
                       </p>
                       <p className="text-xs text-portal-muted">
-                        {b.course_title}
+                        {(() => {
+                          const courseUrl = getCourseExternalUrl(b.course_title);
+                          return courseUrl ? (
+                            <a
+                              href={courseUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 font-semibold text-portal-text hover:underline underline-offset-4"
+                            >
+                              <span>{b.course_title}</span>
+                              <ExternalLink className="h-3 w-3 text-portal-muted" />
+                            </a>
+                          ) : (
+                            <span>{b.course_title}</span>
+                          );
+                        })()}
                         {b.course_code ? ` · ${b.course_code}` : ''} · {b.campus} ·{' '}
                         {b.class_time_short}
                       </p>

@@ -4,6 +4,11 @@ import { Mail, Lock, Eye, EyeOff, GraduationCap } from 'lucide-react';
 import { BrandMark } from '../../components/BrandMark';
 import { usePortal } from '../../context/PortalContext';
 import { loginFaculty } from '../../lib/portalApi';
+import {
+  FRONTEND_WEB_DEV_COURSE_URL,
+  facultyPath,
+  getSwitchToStudentLogin,
+} from '../../lib/portalUrls';
 
 export function FacultyLoginPage() {
   const navigate = useNavigate();
@@ -32,7 +37,7 @@ export function FacultyLoginPage() {
       }
       setFaculty(res.faculty);
       showToast(`Signed in as ${res.faculty.full_name} (${res.faculty.role})`);
-      navigate('/faculty');
+      navigate(facultyPath(''));
     } catch {
       setError('Unable to sign in right now. Please try again.');
     } finally {
@@ -60,13 +65,22 @@ export function FacultyLoginPage() {
               Bano Qabil
             </span>
           </div>
-          <Link
-            to="/login"
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#EAE2D3]/25 bg-[#EAE2D3]/10 px-3.5 py-1.5 text-xs font-semibold text-[#F3EFE6] hover:border-[#EAE2D3]/45 hover:bg-[#EAE2D3]/20"
-          >
-            <GraduationCap className="h-3.5 w-3.5 text-[#EAE2D3]" />
-            Student Portal
-          </Link>
+          {(() => {
+            const studentLogin = getSwitchToStudentLogin();
+            const linkCls =
+              'inline-flex items-center gap-1.5 rounded-full border border-[#EAE2D3]/25 bg-[#EAE2D3]/10 px-3.5 py-1.5 text-xs font-semibold text-[#F3EFE6] hover:border-[#EAE2D3]/45 hover:bg-[#EAE2D3]/20';
+            return studentLogin.external ? (
+              <a href={studentLogin.href} className={linkCls}>
+                <GraduationCap className="h-3.5 w-3.5 text-[#EAE2D3]" />
+                Student Portal
+              </a>
+            ) : (
+              <Link to={studentLogin.href} className={linkCls}>
+                <GraduationCap className="h-3.5 w-3.5 text-[#EAE2D3]" />
+                Student Portal
+              </Link>
+            );
+          })()}
         </div>
 
         <div className="relative z-10 my-12 max-w-md animate-page-enter">
@@ -95,7 +109,14 @@ export function FacultyLoginPage() {
             </div>
             <div className="flex items-center gap-4 text-[#7D786F]">
               <span className="text-[#B0AAA0]">18:00–20:00</span>
-              <span>Frontend Web Development · Lab 204</span>
+              <a
+                href={FRONTEND_WEB_DEV_COURSE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[#EAE2D3] hover:underline transition-colors"
+              >
+                Frontend Web Development · Lab 204
+              </a>
             </div>
           </div>
         </div>

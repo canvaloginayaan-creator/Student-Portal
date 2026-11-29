@@ -1,9 +1,15 @@
-import React from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { PortalProvider, usePortal } from './context/PortalContext';
 import { StudentLayout } from './components/StudentLayout';
 import { FacultyLayout } from './components/FacultyLayout';
 import { GlobalClickFeedback } from './components/ClickMotionSystem';
+import { DocumentTitleManager } from './components/DocumentTitleManager';
+import {
+  FACULTY_PORTAL_URL,
+  facultyPath,
+  getPortalHostMode,
+} from './lib/portalUrls';
 
 // Student Pages
 import { StudentLoginPage } from './pages/student/StudentLoginPage';
@@ -50,81 +56,154 @@ function RequireStudent({ children }: { children: React.ReactElement }) {
 function RequireFaculty({ children }: { children: React.ReactElement }) {
   const { faculty } = usePortal();
   if (!faculty) {
-    return <Navigate to="/faculty/login" replace />;
+    return <Navigate to={facultyPath('/login')} replace />;
   }
   return children;
 }
 
+/**
+ * On `students-banoqabil.vercel.app`, redirect any `/faculty*` path to `https://faculty-banoqabil.vercel.app/*`.
+ */
+function RedirectToExternalFacultyHost() {
+  const location = useLocation();
+  useEffect(() => {
+    const stripped =
+      location.pathname === '/faculty'
+        ? '/'
+        : location.pathname.replace(/^\/faculty/, '') || '/';
+    window.location.replace(`${FACULTY_PORTAL_URL}${stripped}${location.search}`);
+  }, [location.pathname, location.search]);
+  return null;
+}
+
+/**
+ * On `faculty-banoqabil.vercel.app`, strip `/faculty` prefix so URLs stay clean (`/`, `/login`, `/batches`, ...).
+ */
+function StripFacultyPrefixRedirect() {
+  const location = useLocation();
+  const cleanTarget =
+    location.pathname === '/faculty'
+      ? '/'
+      : location.pathname.replace(/^\/faculty/, '') || '/';
+  return <Navigate to={`${cleanTarget}${location.search}`} replace />;
+}
+
 export function App() {
+  const hostMode = getPortalHostMode();
+
   return (
     <PortalProvider>
       <GlobalClickFeedback />
       <BrowserRouter>
-        <Routes>
-          {/* Public Auth Routes */}
-          <Route path="/login" element={<StudentLoginPage />} />
-          <Route path="/register" element={<StudentLoginPage />} />
-          <Route path="/faculty/login" element={<FacultyLoginPage />} />
+        <DocumentTitleManager />
 
-          {/* Protected Student Portal */}
-          <Route
-            path="/"
-            element={
-              <RequireStudent>
-                <StudentLayout />
-              </RequireStudent>
-            }
-          >
-            <Route index element={<StudentHomePage />} />
-            <Route path="classroom" element={<StudentClassroomPage />} />
-            <Route path="classroom/assignments" element={<StudentAssignmentsPage />} />
+        {hostMode === 'faculty' ? (
+          /* Dedicated Faculty Domain (`faculty-banoqabil.vercel.app`) */
+          <Routes>
+            <Route path="/login" element={<FacultyLoginPage />} />
+            <Route path="/faculty/*" element={<StripFacultyPrefixRedirect />} />
+            <Route path="/faculty" element={<StripFacultyPrefixRedirect />} />
+
             <Route
-              path="classroom/assignments/:id"
-              element={<StudentAssignmentDetailPage />}
-            />
-            <Route path="classroom/quizzes" element={<StudentQuizzesPage />} />
-            <Route path="classroom/quizzes/:id" element={<StudentQuizDetailPage />} />
+              path="/"
+              element={
+                <RequireFaculty>
+                  <FacultyLayout />
+                </RequireFaculty>
+              }
+            >
+              <Route index element={<FacultyDashboardPage />} />
+              <Route path="batches" element={<FacultyBatchesPage />} />
+              <Route path="assignments" element={<FacultyAssignmentsPage />} />
+              <Route path="quizzes" element={<FacultyQuizzesPage />} />
+              <Route path="attendance" element={<FacultyAttendancePage />} />
+              <Route path="study-guides" element={<FacultyStudyGuidesPage />} />
+              <Route path="forum" element={<FacultyForumPage />} />
+              <Route path="announcements" element={<FacultyAnnouncementsPage />} />
+              <Route path="requests" element={<FacultyRequestsComplaintsPage />} />
+              <Route path="team" element={<FacultyTeamPage />} />
+            </Route>
+
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        ) : (
+          /* Dedicated Student Domain (`students-banoqabil.vercel.app`) or Combined Local Preview */
+          <Routes>
+            {/* Public Auth Routes */}
+            <Route path="/login" element={<StudentLoginPage />} />
+            <Route path="/register" element={<StudentLoginPage />} />
+
+            {hostMode === 'student' ? (
+              <>
+                <Route path="/faculty" element={<RedirectToExternalFacultyHost />} />
+                <Route path="/faculty/*" element={<RedirectToExternalFacultyHost />} />
+              </>
+            ) : (
+              <Route path="/faculty/login" element={<FacultyLoginPage />} />
+            )}
+
+            {/* Protected Student Portal */}
             <Route
-              path="classroom/progress-report"
-              element={<StudentProgressReportPage />}
-            />
-            <Route path="classroom/attendance" element={<StudentAttendancePage />} />
-            <Route path="classroom/forum" element={<StudentForumPage />} />
-            <Route path="study-guides" element={<StudentStudyGuidesPage />} />
-            <Route path="courses" element={<StudentCoursesPage />} />
-            <Route path="complaints" element={<StudentComplaintsPage />} />
-            <Route path="fees" element={<StudentBalancePage />} />
-            <Route path="id-card" element={<StudentIdCardPage />} />
-            <Route path="refund" element={<StudentRefundPage />} />
-            <Route path="requests" element={<StudentRequestsPage />} />
-            <Route path="profile" element={<StudentProfilePage />} />
-            <Route path="notifications" element={<StudentNotificationsPage />} />
-          </Route>
+              path="/"
+              element={
+                <RequireStudent>
+                  <StudentLayout />
+                </RequireStudent>
+              }
+            >
+              <Route index element={<StudentHomePage />} />
+              <Route path="classroom" element={<StudentClassroomPage />} />
+              <Route path="classroom/assignments" element={<StudentAssignmentsPage />} />
+              <Route
+                path="classroom/assignments/:id"
+                element={<StudentAssignmentDetailPage />}
+              />
+              <Route path="classroom/quizzes" element={<StudentQuizzesPage />} />
+              <Route path="classroom/quizzes/:id" element={<StudentQuizDetailPage />} />
+              <Route
+                path="classroom/progress-report"
+                element={<StudentProgressReportPage />}
+              />
+              <Route path="classroom/attendance" element={<StudentAttendancePage />} />
+              <Route path="classroom/forum" element={<StudentForumPage />} />
+              <Route path="study-guides" element={<StudentStudyGuidesPage />} />
+              <Route path="courses" element={<StudentCoursesPage />} />
+              <Route path="complaints" element={<StudentComplaintsPage />} />
+              <Route path="fees" element={<StudentBalancePage />} />
+              <Route path="id-card" element={<StudentIdCardPage />} />
+              <Route path="refund" element={<StudentRefundPage />} />
+              <Route path="requests" element={<StudentRequestsPage />} />
+              <Route path="profile" element={<StudentProfilePage />} />
+              <Route path="notifications" element={<StudentNotificationsPage />} />
+            </Route>
 
-          {/* Protected Faculty Panel */}
-          <Route
-            path="/faculty"
-            element={
-              <RequireFaculty>
-                <FacultyLayout />
-              </RequireFaculty>
-            }
-          >
-            <Route index element={<FacultyDashboardPage />} />
-            <Route path="batches" element={<FacultyBatchesPage />} />
-            <Route path="assignments" element={<FacultyAssignmentsPage />} />
-            <Route path="quizzes" element={<FacultyQuizzesPage />} />
-            <Route path="attendance" element={<FacultyAttendancePage />} />
-            <Route path="study-guides" element={<FacultyStudyGuidesPage />} />
-            <Route path="forum" element={<FacultyForumPage />} />
-            <Route path="announcements" element={<FacultyAnnouncementsPage />} />
-            <Route path="requests" element={<FacultyRequestsComplaintsPage />} />
-            <Route path="team" element={<FacultyTeamPage />} />
-          </Route>
+            {/* Combined Local Preview Faculty Routes */}
+            {hostMode === 'combined' && (
+              <Route
+                path="/faculty"
+                element={
+                  <RequireFaculty>
+                    <FacultyLayout />
+                  </RequireFaculty>
+                }
+              >
+                <Route index element={<FacultyDashboardPage />} />
+                <Route path="batches" element={<FacultyBatchesPage />} />
+                <Route path="assignments" element={<FacultyAssignmentsPage />} />
+                <Route path="quizzes" element={<FacultyQuizzesPage />} />
+                <Route path="attendance" element={<FacultyAttendancePage />} />
+                <Route path="study-guides" element={<FacultyStudyGuidesPage />} />
+                <Route path="forum" element={<FacultyForumPage />} />
+                <Route path="announcements" element={<FacultyAnnouncementsPage />} />
+                <Route path="requests" element={<FacultyRequestsComplaintsPage />} />
+                <Route path="team" element={<FacultyTeamPage />} />
+              </Route>
+            )}
 
-          {/* Fallback */}
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
+            {/* Fallback */}
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        )}
       </BrowserRouter>
     </PortalProvider>
   );

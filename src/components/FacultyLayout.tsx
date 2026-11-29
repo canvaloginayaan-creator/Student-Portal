@@ -100,20 +100,17 @@ export function FacultyLayout() {
               className={({ isActive }) =>
                 `group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-medium transition-all duration-200 ${
                   isActive
-                    ? 'bg-zinc-900 text-white dark:bg-white/[0.09] dark:text-white ring-1 ring-black/10 dark:ring-white/15 font-semibold shadow-sm'
+                    ? 'pill-silk'
                     : 'text-portal-muted hover:bg-portal-cardHover hover:text-portal-text hover:translate-x-0.5'
                 }`
               }
             >
               {({ isActive }) => (
                 <>
-                  {isActive && (
-                    <span className="absolute left-0 top-1/2 h-4 w-[3px] -translate-y-1/2 rounded-r-full bg-white dark:bg-white" />
-                  )}
                   <Icon
                     className={`h-[18px] w-[18px] shrink-0 transition-transform duration-200 group-hover:scale-105 ${
                       isActive
-                        ? 'text-white'
+                        ? 'text-portal-secondaryInk'
                         : 'text-portal-faint group-hover:text-portal-text'
                     }`}
                   />
@@ -133,13 +130,13 @@ export function FacultyLayout() {
         >
           {theme === 'dark' ? (
             <>
-              <Sun className="h-4 w-4 text-zinc-300 transition-transform duration-300 hover:rotate-45" />
-              <span>Light mode</span>
+              <Sun className="h-4 w-4 text-silk-200 transition-transform duration-300 hover:rotate-45" />
+              <span>Silk light mode</span>
             </>
           ) : (
             <>
-              <Moon className="h-4 w-4 text-zinc-900 transition-transform duration-300 hover:-rotate-12" />
-              <span>Black mode</span>
+              <Moon className="h-4 w-4 text-portal-text transition-transform duration-300 hover:-rotate-12" />
+              <span>OLED black mode</span>
             </>
           )}
         </button>
@@ -155,7 +152,7 @@ export function FacultyLayout() {
         <button
           type="button"
           onClick={handleLogout}
-          className="flex w-full items-center justify-center gap-2.5 rounded-xl border border-portal-border bg-portal-card px-3 py-2.5 text-xs font-semibold text-rose-500 transition-all hover:border-rose-500/30 hover:bg-rose-500/10"
+          className="flex w-full items-center justify-center gap-2.5 rounded-xl border border-portal-border bg-portal-card px-3 py-2.5 text-xs font-semibold text-rose-400 transition-all hover:border-rose-500/30 hover:bg-rose-500/10"
         >
           <LogOut className="h-4 w-4" />
           <span>Log out</span>
@@ -206,7 +203,7 @@ export function FacultyLayout() {
         )}
 
         <main className="relative flex-1 overflow-x-hidden">
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-[radial-gradient(ellipse_60%_50%_at_50%_-15%,rgba(255,255,255,0.055),transparent)]" />
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-[radial-gradient(ellipse_60%_50%_at_50%_-15%,rgba(234,226,211,0.065),transparent)]" />
           <div className="relative mx-auto w-full max-w-6xl px-4 py-7 sm:px-8 sm:py-9">
             <PageTransition>
               <Outlet />

@@ -86,7 +86,7 @@ export function StudentNotificationsPage() {
           onClick={() => setTab('all')}
           className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
             tab === 'all'
-              ? 'bg-portal-elevated text-zinc-900 dark:text-zinc-100 ring-1 ring-portal-accentBorder'
+              ? 'pill-silk'
               : 'text-portal-muted hover:bg-portal-card'
           }`}
         >
@@ -97,7 +97,7 @@ export function StudentNotificationsPage() {
           onClick={() => setTab('unread')}
           className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
             tab === 'unread'
-              ? 'bg-portal-elevated text-zinc-900 dark:text-zinc-100 ring-1 ring-portal-accentBorder'
+              ? 'pill-silk'
               : 'text-portal-muted hover:bg-portal-card'
           }`}
         >

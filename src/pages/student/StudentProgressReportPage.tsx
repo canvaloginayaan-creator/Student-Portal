@@ -215,7 +215,7 @@ export function StudentProgressReportPage() {
                   />
                   <defs>
                     <linearGradient id="scoreGrad" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stopColor="#e4e4e7" />
+                      <stop offset="0%" stopColor="#EAE2D3" />
                       <stop offset="100%" stopColor="#10b981" />
                     </linearGradient>
                   </defs>

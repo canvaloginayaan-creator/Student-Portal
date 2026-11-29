@@ -83,7 +83,7 @@ export function StudentAssignmentsPage() {
             onClick={() => setFilter(tab.key as 'all' | 'pending' | 'submitted')}
             className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-all ${
               filter === tab.key
-                ? 'bg-portal-elevated text-zinc-900 dark:text-white ring-1 ring-portal-accentBorder'
+                ? 'pill-silk'
                 : 'text-portal-muted hover:bg-portal-card hover:text-portal-text'
             }`}
           >

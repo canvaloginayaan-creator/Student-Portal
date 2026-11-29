@@ -88,27 +88,29 @@ export function StudentIdCardPage() {
         </div>
       </div>
 
-      {/* Centered Vertical Official ID Card — Executive Jet Black & Platinum Edition */}
+      {/* Centered Vertical Official ID Card — Executive OLED Black & Silk Ivory Edition */}
       <div className="flex flex-col items-center">
         <div
           ref={cardRef}
-          className="w-full max-w-[360px] overflow-hidden rounded-3xl border border-white/15 bg-white text-zinc-900 shadow-2xl transition-transform duration-300 hover:scale-[1.01]"
+          className="w-full max-w-[360px] overflow-hidden rounded-3xl border border-[#EAE2D3]/25 bg-[#FAF7F0] text-[#141311] shadow-2xl transition-transform duration-300 hover:scale-[1.01]"
         >
-          {/* Card Top Jet-Black Banner */}
-          <div className="flex items-center justify-between bg-gradient-to-r from-[#050505] via-[#111113] to-[#1f1f23] px-6 py-5 text-white">
+          {/* Card Top OLED-Black + Champagne Accent Banner */}
+          <div className="flex items-center justify-between border-b border-[#EAE2D3]/20 bg-[#060607] px-6 py-5 text-[#F3EFE6]">
             <BrandMark variant="white" size="lg" />
             <div className="text-right">
-              <h2 className="text-lg font-extrabold tracking-tight">Student ID Card</h2>
-              <p className="text-xs text-zinc-400">Bano Qabil</p>
-              <span className="mt-1.5 inline-block rounded-full bg-white/10 px-3 py-0.5 text-[10px] font-bold text-white ring-1 ring-white/20">
+              <h2 className="text-lg font-extrabold tracking-tight text-[#F3EFE6]">
+                Student ID Card
+              </h2>
+              <p className="text-xs text-[#B0AAA0]">Bano Qabil</p>
+              <span className="mt-1.5 inline-block rounded-full bg-[#EAE2D3] px-3 py-0.5 text-[10px] font-bold text-[#0B0A09]">
                 {currentBatch?.batch_name || 'BanoQabil 5.0 Fall Session'}
               </span>
             </div>
           </div>
 
           {/* Student Photo & ID Row */}
-          <div className="flex items-center gap-4 bg-zinc-50 px-6 py-4 border-b border-zinc-200/80">
-            <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-100 text-zinc-800">
+          <div className="flex items-center gap-4 bg-[#F2ECE0] px-6 py-4 border-b border-[#141311]/10">
+            <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-[#141311]/12 bg-[#FAF7F0] text-[#141311]">
               {student?.avatar_url ? (
                 <img
                   src={student.avatar_url}
@@ -189,10 +191,10 @@ export function StudentIdCardPage() {
             </div>
           </div>
 
-          {/* Card Bottom Jet-Black Banner */}
-          <div className="bg-gradient-to-r from-[#050505] via-[#111113] to-[#1f1f23] px-5 py-3.5 text-center text-[10px] text-zinc-200">
+          {/* Card Bottom OLED-Black Banner */}
+          <div className="border-t border-[#EAE2D3]/20 bg-[#060607] px-5 py-3.5 text-center text-[10px] text-[#EAE2D3]">
             <p>Generated on {generatedDate}</p>
-            <p className="mt-0.5 text-zinc-400">
+            <p className="mt-0.5 text-[#B0AAA0]">
               www.banoqabil.pk | banoqabil.khi@alkhidmat.com
             </p>
           </div>

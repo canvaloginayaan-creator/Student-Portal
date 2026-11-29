@@ -3,56 +3,69 @@
 @tailwind utilities;
 
 @layer base {
+  /* Daytime Warm Cashmere Paper Reading Mode */
   :root {
-    --portal-bg: #f8f8f9;
-    --portal-sidebar: #ffffff;
-    --portal-card: #ffffff;
-    --portal-card-hover: #f4f4f5;
-    --portal-elevated: #f1f1f3;
-    --portal-border: rgba(9, 9, 11, 0.085);
-    --portal-border-strong: rgba(9, 9, 11, 0.24);
-    --portal-text: #09090b;
-    --portal-muted: #52525b;
-    --portal-faint: #a1a1aa;
-    --portal-accent: #09090b;
-    --portal-accent-hover: #27272a;
-    --portal-accent-soft: rgba(9, 9, 11, 0.06);
-    --portal-accent-border: rgba(9, 9, 11, 0.18);
-    --portal-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.08);
-    --portal-ripple: rgba(9, 9, 11, 0.12);
-    --portal-ring-pulse: rgba(9, 9, 11, 0.35);
+    --portal-bg: #f5f1e8;
+    --portal-sidebar: #faf7f0;
+    --portal-card: #fcfbf7;
+    --portal-card-hover: #f0ebe0;
+    --portal-elevated: #eae3d4;
+    --portal-secondary: #0b0a09;
+    --portal-secondary-hover: #1f1d1a;
+    --portal-secondary-ink: #f5f1e8;
+    --portal-border: rgba(20, 19, 17, 0.09);
+    --portal-border-strong: rgba(20, 19, 17, 0.24);
+    --portal-text: #141311;
+    --portal-muted: #57524a;
+    --portal-faint: #8a8378;
+    --portal-accent: #0b0a09;
+    --portal-accent-hover: #24211e;
+    --portal-accent-soft: rgba(20, 19, 17, 0.065);
+    --portal-accent-border: rgba(20, 19, 17, 0.18);
+    --portal-shadow: 0 14px 34px -12px rgba(20, 18, 14, 0.08);
+    --portal-ripple: rgba(20, 19, 17, 0.12);
+    --portal-ring-pulse: rgba(20, 19, 17, 0.36);
   }
 
+  /* Signature OLED Black + Warm Champagne Silk Luxury Mode (Zero Halation / Eye-Comfort) */
   .dark {
     --portal-bg: #000000;
     --portal-sidebar: #050505;
-    --portal-card: #0a0a0b;
-    --portal-card-hover: #121215;
-    --portal-elevated: #17171b;
-    --portal-border: rgba(255, 255, 255, 0.09);
-    --portal-border-strong: rgba(255, 255, 255, 0.25);
-    --portal-text: #fafafa;
-    --portal-muted: #a1a1aa;
-    --portal-faint: #71717a;
-    --portal-accent: #ffffff;
-    --portal-accent-hover: #e4e4e7;
-    --portal-accent-soft: rgba(255, 255, 255, 0.075);
-    --portal-accent-border: rgba(255, 255, 255, 0.22);
-    --portal-shadow: 0 22px 48px -14px rgba(0, 0, 0, 0.92),
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.045);
-    --portal-ripple: rgba(255, 255, 255, 0.16);
-    --portal-ring-pulse: rgba(255, 255, 255, 0.55);
+    --portal-card: #0b0b0c;
+    --portal-card-hover: #121213;
+    --portal-elevated: #181715;
+    --portal-secondary: #eae2d3;
+    --portal-secondary-hover: #f4efe4;
+    --portal-secondary-ink: #0b0a09;
+    --portal-border: rgba(234, 226, 211, 0.1);
+    --portal-border-strong: rgba(234, 226, 211, 0.27);
+    --portal-text: #f3efe6;
+    --portal-muted: #b0aaa0;
+    --portal-faint: #7d786f;
+    --portal-accent: #eae2d3;
+    --portal-accent-hover: #f4efe4;
+    --portal-accent-soft: rgba(234, 226, 211, 0.085);
+    --portal-accent-border: rgba(234, 226, 211, 0.24);
+    --portal-shadow: 0 22px 50px -14px rgba(0, 0, 0, 0.92),
+      inset 0 1px 0 0 rgba(234, 226, 211, 0.055);
+    --portal-ripple: rgba(234, 226, 211, 0.18);
+    --portal-ring-pulse: rgba(234, 226, 211, 0.55);
   }
 
   html {
     background-color: var(--portal-bg);
     scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   body {
     background-color: var(--portal-bg);
     color: var(--portal-text);
     font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+    line-height: 1.58;
+    letter-spacing: -0.005em;
     transition: background-color 280ms cubic-bezier(0.16, 1, 0.3, 1),
       color 220ms cubic-bezier(0.16, 1, 0.3, 1);
   }
@@ -84,7 +97,6 @@
     transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  /* Larger clickable cards compress more subtly so layout feels weighted & luxurious */
   a.rounded-2xl:active,
   button.rounded-2xl:active,
   a.rounded-3xl:active,
@@ -92,7 +104,6 @@
     transform: scale(0.985) translateY(1px);
   }
 
-  /* Smooth hover elevation for interactive cards */
   a.rounded-2xl:hover,
   button.rounded-2xl:hover {
     transform: translateY(-2px);
@@ -103,7 +114,6 @@
     transform: scale(0.985) translateY(0.5px);
   }
 
-  /* Smooth focus transition on text inputs & textareas */
   input:not([type='checkbox']):not([type='radio']),
   textarea {
     transition:
@@ -115,14 +125,26 @@
 }
 
 @layer components {
-  /* Signature Monochrome High-Contrast Primary CTA Button */
+  /* Secondary Light Champagne Silk Primary Button (Soft Eye-Comfort Luxury Contrast) */
   .btn-platinum {
-    @apply bg-zinc-950 text-white hover:bg-zinc-800 dark:bg-white dark:text-black dark:hover:bg-zinc-200 font-semibold shadow-[0_10px_28px_-8px_rgba(0,0,0,0.4)] dark:shadow-[0_0_26px_-5px_rgba(255,255,255,0.28)];
+    background-color: var(--portal-secondary);
+    color: var(--portal-secondary-ink);
+    @apply font-semibold shadow-[0_10px_28px_-8px_rgba(20,18,14,0.28)] dark:shadow-[0_8px_28px_-6px_rgba(234,226,211,0.22)];
+  }
+  .btn-platinum:hover:not(:disabled) {
+    background-color: var(--portal-secondary-hover);
   }
 
-  /* Brushed Obsidian / Titanium Icon Tile */
+  /* Secondary Light Champagne Pill (Active Sidebar / Active Filter Pill) */
+  .pill-silk {
+    background-color: var(--portal-secondary);
+    color: var(--portal-secondary-ink);
+    @apply font-semibold shadow-sm;
+  }
+
+  /* Warm Obsidian + Champagne Rim Icon Tile */
   .badge-obsidian {
-    @apply bg-gradient-to-br from-zinc-800 via-zinc-900 to-black text-white ring-1 ring-black/10 dark:ring-white/15 shadow-md;
+    @apply bg-[#141311] text-[#EAE2D3] ring-1 ring-[#EAE2D3]/20 shadow-md;
   }
 }
 
@@ -228,7 +250,6 @@
   animation: portalToastIn 320ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 
-/* Staggered cascade for direct blocks inside pages */
 .portal-page-shell > div > * {
   animation: portalChildCascade 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
@@ -251,7 +272,6 @@
   animation-delay: 200ms;
 }
 
-/* Automatic smooth spring animation on all modal overlays & dialogs */
 div.fixed.inset-0.z-50,
 div.fixed.inset-0.z-40 {
   animation: portalBackdropIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -262,7 +282,6 @@ div.fixed.inset-0.z-40 > div:not(.absolute) {
   animation: portalModalIn 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-/* Pointer click shockwave & inner element ripple */
 .portal-click-ring {
   position: fixed;
   width: 34px;
@@ -286,11 +305,6 @@ div.fixed.inset-0.z-40 > div:not(.absolute) {
   animation: portalClickCore 320ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.portal-ripple-host {
-  position: relative;
-  overflow: hidden;
-}
-
 .portal-surface-ripple {
   position: absolute;
   border-radius: 9999px;
@@ -304,7 +318,6 @@ div.fixed.inset-0.z-40 > div:not(.absolute) {
   animation: portalSurfaceRipple 560ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Subtle diagonal stripe pattern for "Awaiting grading" bars & placeholders */
 .bg-awaiting-stripes {
   background-image: repeating-linear-gradient(
     -45deg,
@@ -320,19 +333,17 @@ div.fixed.inset-0.z-40 > div:not(.absolute) {
     to bottom,
     transparent,
     transparent 43px,
-    rgba(255, 255, 255, 0.04) 44px
+    rgba(234, 226, 211, 0.045) 44px
   );
 }
 
-/* Subtle architectural carbon grid for auth showcase panels */
 .bg-carbon-grid {
   background-size: 36px 36px;
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    linear-gradient(to right, rgba(234, 226, 211, 0.038) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(234, 226, 211, 0.038) 1px, transparent 1px);
 }
 
-/* Custom sleek scrollbars */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
@@ -343,12 +354,12 @@ div.fixed.inset-0.z-40 > div:not(.absolute) {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(161, 161, 170, 0.22);
+  background: rgba(234, 226, 211, 0.18);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(161, 161, 170, 0.42);
+  background: rgba(234, 226, 211, 0.35);
 }
 
 @media (prefers-reduced-motion: reduce) {

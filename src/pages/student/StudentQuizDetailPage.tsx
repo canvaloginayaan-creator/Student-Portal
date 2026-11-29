@@ -234,7 +234,7 @@ export function StudentQuizDetailPage() {
                   onClick={() => setReviewFilter(key)}
                   className={`rounded-lg px-3 py-1 text-xs font-semibold transition ${
                     reviewFilter === key
-                      ? 'bg-portal-elevated text-zinc-900 dark:text-zinc-100 ring-1 ring-portal-accentBorder'
+                      ? 'pill-silk'
                       : 'text-portal-muted hover:bg-portal-card'
                   }`}
                 >

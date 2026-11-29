@@ -88,9 +88,9 @@ export function StudentHomePage() {
     <div className="space-y-8">
       {/* Greeting Hero Card */}
       <div className="relative overflow-hidden rounded-2xl border border-portal-border bg-portal-card p-6 sm:p-8 shadow-portal">
-        <div className="pointer-events-none absolute -right-12 -top-12 h-56 w-56 rounded-full bg-white/[0.045] blur-2xl" />
+        <div className="pointer-events-none absolute -right-12 -top-12 h-56 w-56 rounded-full bg-[#EAE2D3]/[0.06] blur-2xl" />
         <div className="relative flex flex-col sm:flex-row sm:items-center gap-5">
-          <div className="relative h-16 w-16 shrink-0 rounded-full bg-gradient-to-tr from-zinc-700 via-zinc-400 to-white p-[2px] shadow-glow">
+          <div className="relative h-16 w-16 shrink-0 rounded-full bg-gradient-to-tr from-[#8C7E65] via-[#DFD3BE] to-[#F5F1E8] p-[2px] shadow-glow">
             {student?.avatar_url ? (
               <img
                 src={student.avatar_url}
@@ -250,9 +250,9 @@ export function StudentHomePage() {
             </div>
           </div>
 
-          <div className="mt-5 h-2.5 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-white/10">
+          <div className="mt-5 h-2.5 w-full overflow-hidden rounded-full bg-portal-elevated">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-zinc-500 via-zinc-300 to-white dark:from-zinc-500 dark:via-zinc-200 dark:to-white transition-all duration-700 ease-out-expo"
+              className="h-full rounded-full bg-gradient-to-r from-[#9E8E72] via-[#DFD3BE] to-[#F5F1E8] transition-all duration-700 ease-out-expo"
               style={{ width: `${Math.min(100, attendanceStats.pct)}%` }}
             />
           </div>

@@ -100,7 +100,7 @@ export function StudentQuizzesPage() {
             onClick={() => setFilter(key)}
             className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-all ${
               filter === key
-                ? 'bg-portal-elevated text-zinc-900 dark:text-white ring-1 ring-portal-accentBorder'
+                ? 'pill-silk'
                 : 'text-portal-muted hover:bg-portal-card hover:text-portal-text'
             }`}
           >

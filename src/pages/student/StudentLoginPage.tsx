@@ -237,26 +237,28 @@ export function StudentLoginPage() {
   const activeBatches = batches.filter((b) => b.is_active);
 
   const inputBase =
-    'w-full rounded-xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-[#050505] text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-zinc-600 focus:border-zinc-900 dark:focus:border-white/50 focus:outline-none focus:ring-2 focus:ring-zinc-900/10 dark:focus:ring-white/15';
+    'w-full rounded-xl border border-portal-border bg-portal-bg/70 dark:bg-[#050505] text-portal-text placeholder:text-portal-faint focus:border-portal-borderStrong focus:outline-none focus:ring-2 focus:ring-[#EAE2D3]/15';
 
   return (
     <div className="flex min-h-screen flex-col lg:flex-row bg-portal-bg">
-      {/* Left Obsidian Showcase Panel */}
-      <div className="relative flex flex-col justify-between overflow-hidden border-b lg:border-b-0 lg:border-r border-white/10 bg-[#030303] p-8 text-white lg:w-[46%] lg:p-14 bg-carbon-grid">
-        {/* Subtle platinum spotlight glows */}
-        <div className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-white/[0.06] blur-3xl" />
-        <div className="pointer-events-none absolute bottom-6 right-6 h-72 w-72 rounded-full bg-zinc-400/[0.05] blur-3xl" />
-        <GraduationCap className="pointer-events-none absolute left-10 top-16 h-16 w-16 -rotate-12 text-white/[0.035]" />
-        <Star className="pointer-events-none absolute right-16 top-28 h-10 w-10 rotate-12 text-white/[0.06]" />
-        <Sparkles className="pointer-events-none absolute right-24 bottom-44 h-8 w-8 text-white/[0.07]" />
-        <BookOpen className="pointer-events-none absolute left-8 bottom-24 h-14 w-14 -rotate-6 text-white/[0.035]" />
+      {/* Left OLED Black + Champagne Silk Showcase Panel */}
+      <div className="relative flex flex-col justify-between overflow-hidden border-b lg:border-b-0 lg:border-r border-[#EAE2D3]/12 bg-black p-8 text-[#F3EFE6] lg:w-[46%] lg:p-14 bg-carbon-grid">
+        {/* Soft Warm Champagne ambient glows (zero harsh blue glare) */}
+        <div className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-[#EAE2D3]/[0.07] blur-3xl" />
+        <div className="pointer-events-none absolute bottom-6 right-6 h-72 w-72 rounded-full bg-[#C8B99E]/[0.06] blur-3xl" />
+        <GraduationCap className="pointer-events-none absolute left-10 top-16 h-16 w-16 -rotate-12 text-[#EAE2D3]/[0.04]" />
+        <Star className="pointer-events-none absolute right-16 top-28 h-10 w-10 rotate-12 text-[#EAE2D3]/[0.07]" />
+        <Sparkles className="pointer-events-none absolute right-24 bottom-44 h-8 w-8 text-[#EAE2D3]/[0.08]" />
+        <BookOpen className="pointer-events-none absolute left-8 bottom-24 h-14 w-14 -rotate-6 text-[#EAE2D3]/[0.04]" />
 
         <div className="relative z-10 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <BrandMark variant="white" size="md" />
             <div>
-              <span className="text-base font-bold tracking-tight">Bano Qabil</span>
-              <span className="block text-[10px] uppercase tracking-[0.22em] text-zinc-500">
+              <span className="text-base font-bold tracking-tight text-[#F3EFE6]">
+                Bano Qabil
+              </span>
+              <span className="block text-[10px] uppercase tracking-[0.22em] text-[#B0AAA0]">
                 Academic Cloud
               </span>
             </div>
@@ -264,49 +266,51 @@ export function StudentLoginPage() {
 
           <Link
             to="/faculty/login"
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-xs font-semibold text-zinc-200 backdrop-blur-sm hover:border-white/30 hover:bg-white/[0.12]"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#EAE2D3]/25 bg-[#EAE2D3]/10 px-3.5 py-1.5 text-xs font-semibold text-[#F3EFE6] backdrop-blur-sm hover:border-[#EAE2D3]/45 hover:bg-[#EAE2D3]/20"
           >
-            <ShieldCheck className="h-3.5 w-3.5 text-white" />
+            <ShieldCheck className="h-3.5 w-3.5 text-[#EAE2D3]" />
             Faculty Portal
           </Link>
         </div>
 
         <div className="relative z-10 my-12 max-w-md">
           <div className="mb-4 flex items-center gap-3">
-            <span className="h-1.5 w-1.5 rounded-full bg-white" />
-            <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-zinc-400">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#EAE2D3]" />
+            <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#EAE2D3]">
               Student Access
             </span>
-            <span className="h-px flex-1 bg-white/10" />
+            <span className="h-px flex-1 bg-[#EAE2D3]/15" />
           </div>
 
-          <h1 className="font-display text-3xl font-bold leading-tight tracking-tight text-white sm:text-[40px]">
+          <h1 className="font-display text-3xl font-bold leading-tight tracking-tight text-[#F3EFE6] sm:text-[40px]">
             Pick up where you left off.
           </h1>
-          <p className="mt-4 text-[15px] leading-relaxed text-zinc-400">
+          <p className="mt-4 text-[15px] leading-relaxed text-[#B0AAA0]">
             Your courses, your classroom, your progress — all waiting on the other side.
           </p>
 
-          {/* Course Preview Carbon Glass Card */}
-          <div className="mt-8 flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-[#0b0b0d]/90 p-4 shadow-2xl backdrop-blur-md">
+          {/* Course Preview Two-Tone Obsidian + Champagne Card */}
+          <div className="mt-8 flex items-center justify-between gap-4 rounded-2xl border border-[#EAE2D3]/15 bg-[#0B0B0C]/95 p-4 shadow-2xl backdrop-blur-md">
             <div className="flex items-center gap-3.5">
-              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-white/[0.07] ring-1 ring-white/20">
-                <GraduationCap className="h-5 w-5 text-white" />
+              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#EAE2D3] text-[#0B0A09] shadow-sm">
+                <GraduationCap className="h-5 w-5" />
               </div>
               <div>
-                <p className="text-sm font-bold text-white">Frontend Web Development</p>
-                <p className="text-xs text-zinc-400">
+                <p className="text-sm font-bold text-[#F3EFE6]">
+                  Frontend Web Development
+                </p>
+                <p className="text-xs text-[#B0AAA0]">
                   BanoQabil 5.0 · Class Enrolled
                 </p>
               </div>
             </div>
-            <span className="inline-flex items-center gap-1 rounded-full bg-amber-400/10 px-3 py-1 text-[11px] font-semibold text-amber-300 ring-1 ring-amber-400/25">
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#EAE2D3]/12 px-3 py-1 text-[11px] font-semibold text-[#EAE2D3] ring-1 ring-[#EAE2D3]/25">
               <Flame className="h-3.5 w-3.5" /> 4 day streak
             </span>
           </div>
         </div>
 
-        <div className="relative z-10 flex items-center justify-between text-xs text-zinc-500">
+        <div className="relative z-10 flex items-center justify-between text-xs text-[#7D786F]">
           <span>© 2026 Bano Qabil · Powered by Supabase</span>
           <span>Karachi Campuses</span>
         </div>
@@ -314,9 +318,12 @@ export function StudentLoginPage() {
 
       {/* Right Interactive Auth Panel */}
       <div className="relative flex flex-1 items-center justify-center p-6 sm:p-12 bg-portal-bg">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(255,255,255,0.04),transparent_60%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(234,226,211,0.055),transparent_62%)]" />
         <div className="relative w-full max-w-[430px]">
-          <div className="rounded-3xl border border-portal-border bg-portal-card p-7 sm:p-9 shadow-portal">
+          <div className="overflow-hidden rounded-3xl border border-portal-border bg-portal-card shadow-portal">
+            {/* Subtle Champagne Silk Top Accent Line */}
+            <div className="h-1 w-full bg-gradient-to-r from-transparent via-[#EAE2D3]/70 to-transparent" />
+            <div className="p-7 sm:p-9">
             <div key={mode} className="animate-step-enter">
               {/* STEP 1: STUDENT ID */}
               {mode === 'id_step' && (
@@ -447,7 +454,7 @@ export function StudentLoginPage() {
                             value={digit}
                             onChange={(e) => handlePinChange(idx, e.target.value)}
                             onKeyDown={(e) => handlePinKeyDown(idx, e)}
-                            className="h-14 w-full rounded-xl border border-zinc-300 dark:border-white/15 bg-zinc-50 dark:bg-[#050505] text-center font-mono text-xl font-bold text-portal-text focus:border-zinc-900 dark:focus:border-white focus:scale-[1.03] focus:outline-none focus:ring-2 focus:ring-zinc-900/10 dark:focus:ring-white/20"
+                            className="h-14 w-full rounded-xl border border-portal-borderStrong bg-portal-bg/70 dark:bg-[#050505] text-center font-mono text-xl font-bold text-portal-text focus:border-portal-secondary focus:scale-[1.03] focus:outline-none focus:ring-2 focus:ring-[#EAE2D3]/20"
                           />
                         ))}
                       </div>
@@ -820,6 +827,7 @@ export function StudentLoginPage() {
                   </button>
                 </div>
               )}
+              </div>
             </div>
           </div>
         </div>

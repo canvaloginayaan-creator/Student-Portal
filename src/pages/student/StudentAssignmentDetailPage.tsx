@@ -355,16 +355,18 @@ export function StudentAssignmentDetailPage() {
 
             {/* File Upload Dropzone */}
             <label className="flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-portal-borderStrong bg-portal-bg/50 px-6 py-6 text-center transition hover:border-portal-borderStrong hover:bg-portal-accentSoft/30">
-              <UploadCloud className="h-8 w-8 text-zinc-800 dark:text-zinc-200" />
+              <UploadCloud className="h-8 w-8 text-portal-text" />
               <span className="mt-2 text-xs font-semibold text-portal-text">
                 {uploading
-                  ? 'Uploading file to Supabase Storage...'
+                  ? 'Uploading file...'
                   : uploadedFile
                   ? `Attached: ${uploadedFile.name}`
-                  : 'Click to upload file (ZIP, PDF, PNG, JS, SQL)'}
+                  : 'Click to upload file (ZIP, PDF, PNG, GIF, JS, SQL)'}
               </span>
               <span className="mt-1 text-[11px] text-portal-faint">
-                Stored securely in Supabase Cloud Storage
+                {uploadedFile
+                  ? `${Math.max(1, Math.round(uploadedFile.size / 1024))} KB · Ready to submit (click to replace)`
+                  : 'Supports ZIP archives, PDFs, screenshots, and source files'}
               </span>
               <input
                 type="file"

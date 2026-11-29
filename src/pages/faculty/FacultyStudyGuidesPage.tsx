@@ -14,7 +14,7 @@ export function FacultyStudyGuidesPage() {
     category: 'FULL-STACK ENGINEERING',
     title: '',
     subtitle: '',
-    tags: '#nextjs, #supabase, #typescript',
+    tags: '#react, #javascript, #typescript',
   });
 
   const [topicForm, setTopicForm] = useState({

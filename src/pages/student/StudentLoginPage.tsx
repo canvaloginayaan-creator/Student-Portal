@@ -193,7 +193,7 @@ export function StudentLoginPage() {
         setPinDigits(res.pin.split(''));
       }
       setMode('issued_credentials');
-      showToast(`Student ID ${res.student_id} generated in Supabase!`);
+      showToast(`Account created! Your Student ID is ${res.student_id}.`);
     } catch {
       setError('Could not complete registration. Please try again.');
     } finally {
@@ -329,7 +329,7 @@ export function StudentLoginPage() {
         </div>
 
         <div className="relative z-10 flex items-center justify-between text-xs text-[#7D786F]">
-          <span>© 2026 Bano Qabil · Powered by Supabase</span>
+          <span>© 2026 Bano Qabil. All rights reserved.</span>
           <span>Karachi Campuses</span>
         </div>
       </div>

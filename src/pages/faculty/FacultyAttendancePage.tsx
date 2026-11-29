@@ -66,7 +66,7 @@ export function FacultyAttendancePage() {
       });
       setSessions((prev) => [created, ...prev]);
       setTopic('');
-      showToast(`Session #${nextNum} attendance logged to Supabase!`);
+      showToast(`Session #${nextNum} attendance saved!`);
     } catch {
       showToast('Failed to save attendance session', 'error');
     } finally {
@@ -142,7 +142,7 @@ export function FacultyAttendancePage() {
               required
               value={topic}
               onChange={(e) => setTopic(e.target.value)}
-              placeholder="e.g. Custom Hooks, Context API & Supabase Auth"
+              placeholder="e.g. Custom Hooks, Context API & State Management"
               className="w-full rounded-xl border border-portal-border bg-portal-bg px-3.5 py-2.5 text-portal-text"
             />
           </div>

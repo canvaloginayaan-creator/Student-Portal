@@ -95,7 +95,7 @@ export function StudentAssignmentsPage() {
       {/* List */}
       {loading ? (
         <div className="rounded-2xl border border-portal-border bg-portal-card p-10 text-center text-sm text-portal-muted">
-          Loading assignments from Supabase...
+          Loading assignments...
         </div>
       ) : filtered.length === 0 ? (
         <div className="rounded-2xl border border-portal-border bg-portal-card p-12 text-center">

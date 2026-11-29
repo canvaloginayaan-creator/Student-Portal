@@ -301,7 +301,7 @@ export function FacultyBatchesPage() {
 
         {loading ? (
           <div className="p-10 text-center text-sm text-portal-muted">
-            Loading students from Supabase...
+            Loading students...
           </div>
         ) : (
           <div className="overflow-x-auto">

@@ -72,7 +72,7 @@ export function StudentProfilePage() {
       }
       setStudent(updated);
       setEditing(false);
-      showToast('Profile saved to Supabase!');
+      showToast('Profile updated successfully!');
     } catch {
       showToast('Failed to update profile', 'error');
     } finally {
